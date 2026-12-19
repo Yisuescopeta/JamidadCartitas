@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://dlb442gsrw2mh"]
+
+[ext_resource type="Script" path="res://characters/warrior/cards/weak.gd" id="1_bfcmd"]
+
+[resource]
+script = ExtResource("1_bfcmd")
+id = "weak"
+type = 0
+rarity = 1
+target = 1
+cost = 1
+costeExtra = 0
+dueno = 0
+exhausts = true
+tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage and apply 2 [color=\"ffdf00\"]Exposed[/color].[/center]"

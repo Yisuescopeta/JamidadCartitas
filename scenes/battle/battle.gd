@@ -14,6 +14,7 @@ extends Node2D
 	Card.Propietario.ARRIBA: $Player2,
 	Card.Propietario.ABAJO: $Player,
 }
+var num_changes: int
 
 func _ready() -> void:
 	enemy_handler.child_order_changed.connect(_on_enemies_child_order_changed)
@@ -23,6 +24,7 @@ func _ready() -> void:
 	Events.player_hand_discarded.connect(enemy_handler.start_turn)
 	Events.player_died.connect(_on_player_died)
 	Events.cambiar_enemigo.connect(cambiar_enemigo)
+	
 
 
 func start_battle() -> void:
@@ -53,6 +55,7 @@ func cambiar_enemigo(enemigo: Enemy) -> void:
 	cambiar_objetivo_enemigo(enemigo)
 
 func cambiar_objetivo_enemigo(enemigo: Enemy) -> void:
+	num_changes += 1
 	if enemigo.esta_en_b:
 		enemigo.enemy_action_picker.target = $Player2
 	else:

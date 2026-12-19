@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://3mv1nsshemaq"]
+
+[ext_resource type="Script" path="res://characters/warrior/cards/Bola du fogo.gd" id="1_d3sir"]
+
+[resource]
+script = ExtResource("1_d3sir")
+id = "bola du fogo"
+type = 0
+rarity = 0
+target = 2
+cost = 1
+costeExtra = 1
+dueno = 0
+exhausts = false
+tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage.[/center]"
