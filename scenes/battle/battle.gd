@@ -19,6 +19,7 @@ func _ready() -> void:
 	Events.player_turn_ended.connect(player_handler.end_turn)
 	Events.player_hand_discarded.connect(enemy_handler.start_turn)
 	Events.player_died.connect(_on_player_died)
+	Events.cambiar_enemigo.connect(cambiar_enemigo)
 
 
 func start_battle() -> void:
@@ -38,6 +39,21 @@ func start_battle() -> void:
 func _on_enemies_child_order_changed() -> void:
 	if enemy_handler.get_child_count() == 0 and is_instance_valid(relics):
 		relics.activate_relics_by_type(Relic.Type.END_OF_COMBAT)
+
+func cambiar_enemigo(enemigo: Enemy) -> void:
+	var destino: Marker2D = $PosicionEnemigoB
+	if enemigo.esta_en_b:
+		destino = $PosicionEnemigoA
+
+	enemigo.global_position = destino.global_position + enemigo.posicion_inicial
+	enemigo.esta_en_b = not enemigo.esta_en_b
+	cambiar_objetivo_enemigo(enemigo)
+
+func cambiar_objetivo_enemigo(enemigo: Enemy) -> void:
+	if enemigo.esta_en_b:
+		enemigo.enemy_action_picker.target = $Player2
+	else:
+		enemigo.enemy_action_picker.target = $Player
 
 
 func _on_enemy_turn_ended() -> void:
