@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ExposedStatus" load_steps=2 format=3 uid="uid://4g1lff2cqa0y"]
+
+[ext_resource type="Script" path="res://statuses/weak.gd" id="1_aimlp"]
+
+[resource]
+script = ExtResource("1_aimlp")
+id = "weak"
+type = 1
+stack_type = 2
+can_expire = true
+duration = 1
+stacks = 0
+tooltip = "Exposed: takes 50%% more damage for %s turns."
