@@ -12,13 +12,16 @@ const WHITE_SPRITE_MATERIAL := preload("res://art/white_sprite_material.tres")
 @onready var intent_ui: IntentUI = $IntentUI
 @onready var status_handler: StatusHandler = $StatusHandler
 @onready var modifier_handler: ModifierHandler = $ModifierHandler
+@onready var posicion_inicial: Vector2 = position
 
+var esta_en_b := false
 var enemy_action_picker: EnemyActionPicker
 var current_action: EnemyAction : set = set_current_action
 
 
 func _ready() -> void:
 	status_handler.status_owner = self
+	
 
 
 func set_current_action(value: EnemyAction) -> void:
@@ -105,11 +108,13 @@ func take_damage(damage: int, which_modifier: Modifier.Type) -> void:
 	tween.finished.connect(
 		func():
 			sprite_2d.material = null
-			
 			if stats.health <= 0:
 				Events.enemy_died.emit(self)
 				queue_free()
+			else:
+				Events.cambiar_enemigo.emit(self)
 	)
+	
 
 
 func _on_area_entered(_area: Area2D) -> void:
