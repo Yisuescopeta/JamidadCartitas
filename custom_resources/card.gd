@@ -3,7 +3,7 @@ extends Resource
 
 enum Type {ATTACK, SKILL, POWER}
 enum Rarity {COMMON, UNCOMMON, RARE}
-enum Target {SELF, SINGLE_ENEMY, ALL_ENEMIES, EVERYONE}
+enum Target {SELF, SINGLE_ENEMY, ALL_ENEMIES, EVERYONE, ALIADO_CARTA_DROPEADA}
 
 const RARITY_COLORS := {
 	Card.Rarity.COMMON: Color.GRAY,
@@ -40,6 +40,8 @@ func _get_targets(targets: Array[Node]) -> Array[Node]:
 			return tree.get_nodes_in_group("player")
 		Target.ALL_ENEMIES:
 			return tree.get_nodes_in_group("enemies")
+		Target.ALIADO_CARTA_DROPEADA:
+			return targets
 		Target.EVERYONE:
 			return tree.get_nodes_in_group("player") + tree.get_nodes_in_group("enemies")
 		_:
