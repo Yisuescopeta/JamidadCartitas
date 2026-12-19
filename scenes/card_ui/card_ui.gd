@@ -40,12 +40,9 @@ func animate_to_position(new_position: Vector2, duration: float) -> void:
 	tween.tween_property(self, "global_position", new_position, duration)
 
 
-func play() -> void:
-	if not card:
-		return
-	
-	card.play(targets, char_stats, player_modifiers)
-	queue_free()
+func play(aliado: Player = null) -> void:
+	if card and card.play(targets, char_stats, player_modifiers, aliado):
+		queue_free()
 
 
 func get_active_enemy_modifiers() -> ModifierHandler:

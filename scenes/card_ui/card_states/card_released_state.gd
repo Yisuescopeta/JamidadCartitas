@@ -2,26 +2,26 @@ extends CardState
 
 
 func enter() -> void:
+	var aliado := aliado_bajo_el_cursor()
+
 	if card_ui.card.target == Card.Target.ALIADO_CARTA_DROPEADA:
-		var aliado := aliado_bajo_el_cursor()
 		if aliado == null:
 			return
 
 		card_ui.targets.clear()
 		card_ui.targets.append(aliado)
 
-
 	if card_ui.targets.is_empty():
 		return
 
 	var single_targeted := card_ui.card.is_single_targeted()
 	var first_target_is_enemy := card_ui.targets[0] is Enemy
-	
+
 	if single_targeted and not first_target_is_enemy:
 		return
-		
+
 	Events.tooltip_hide_requested.emit()
-	card_ui.play()
+	card_ui.play(aliado)
 
 
 func post_enter() -> void:

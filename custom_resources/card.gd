@@ -4,6 +4,8 @@ extends Resource
 enum Type {ATTACK, SKILL, POWER}
 enum Rarity {COMMON, UNCOMMON, RARE}
 enum Target {SELF, SINGLE_ENEMY, ALL_ENEMIES, EVERYONE, ALIADO_CARTA_DROPEADA}
+enum Propietario { ARRIBA, ABAJO }
+
 
 const RARITY_COLORS := {
 	Card.Rarity.COMMON: Color.GRAY,
@@ -17,6 +19,8 @@ const RARITY_COLORS := {
 @export var rarity: Rarity
 @export var target: Target
 @export var cost: int
+@export var costeExtra: int
+@export var dueno: Propietario = Propietario.ARRIBA
 @export var exhausts: bool = false
 
 @export_group("Card Visuals")
@@ -48,14 +52,26 @@ func _get_targets(targets: Array[Node]) -> Array[Node]:
 			return []
 
 
-func play(targets: Array[Node], char_stats: CharacterStats, modifiers: ModifierHandler) -> void:
+func play(targets: Array[Node],char_stats: CharacterStats,modifiers: ModifierHandler,aliado: Player = null) -> bool:
+	var coste_total := cost + costeExtra
+
+	if aliado != null:
+		var batalla := aliado.get_parent() as Battle
+		if batalla != null and aliado == batalla.jugador_por_propietario.get(dueno):
+			coste_total = cost
+
+	if char_stats.mana < coste_total:
+		return false
+
 	Events.card_played.emit(self)
-	char_stats.mana -= cost
-	
+	char_stats.mana -= coste_total
+
 	if is_single_targeted():
 		apply_effects(targets, modifiers)
 	else:
 		apply_effects(_get_targets(targets), modifiers)
+
+	return true
 
 
 func apply_effects(_targets: Array[Node], _modifiers: ModifierHandler) -> void:

@@ -10,7 +10,10 @@ extends Node2D
 @onready var player_handler: PlayerHandler = $PlayerHandler
 @onready var enemy_handler: EnemyHandler = $EnemyHandler
 @onready var player: Player = $Player
-
+@onready var jugador_por_propietario := {
+	Card.Propietario.ARRIBA: $Player2,
+	Card.Propietario.ABAJO: $Player,
+}
 
 func _ready() -> void:
 	enemy_handler.child_order_changed.connect(_on_enemies_child_order_changed)
