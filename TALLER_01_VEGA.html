@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vega, la centinela · Taller de Godot 01</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1d2634;--sub:#4c596b;--green:#006552;--line:#d5d9d8;--paper:#fffefa;--nav:#1b2335;--mint:#99efd1}
+body{margin:0;background:#f1f0eb;color:var(--ink);font:16px/1.53 "Segoe UI",system-ui,sans-serif}
+button,select{font:inherit;cursor:pointer;color:inherit}
+button{border:1px solid #b1b8bf;border-radius:8px;background:var(--paper);padding:.55rem .85rem;font-weight:600}
+button:hover{background:#e2eee9}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #db871c;outline-offset:3px}
+a{color:var(--green);text-underline-offset:.18em}
+img{image-rendering:pixelated;vertical-align:middle}
+.page{max-width:1120px;margin:auto;display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh;box-shadow:0 0 42px #2030460b}
+aside{background:var(--nav);color:#f5f6fb;padding:25px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand strong{display:block;font-size:1.28rem;letter-spacing:-.03em}
+small,.kicker,nav b{font-weight:700;font-size:.74rem;letter-spacing:.09em;text-transform:uppercase}
+small{color:var(--mint)}
+progress{display:block;width:100%;height:8px;margin:18px 0 5px;accent-color:var(--mint);border:0;background:#40495b;border-radius:8px}
+progress::-webkit-progress-bar{background:#40495b;border-radius:8px}
+progress::-webkit-progress-value{background:var(--mint);border-radius:8px}
+#count{color:#c6d1de;font-size:.85rem}
+nav b{display:block;color:#aab8cf;margin:1.25rem 0 .4rem}
+nav a{display:flex;gap:.55rem;text-decoration:none;color:#e8eaf0;padding:7px 8px;border-radius:6px;align-items:baseline;font-size:.9rem}
+nav a span{color:#aab8cf;font-size:.78rem;font-weight:600;min-width:1.3rem}
+nav a[data-done] span{color:var(--mint)}
+nav a:hover,nav a[aria-current]{background:#354359}
+nav a[aria-current]{color:var(--mint);font-weight:650}
+main{min-width:0;background:var(--paper);padding:clamp(20px,4vw,48px);overflow-wrap:anywhere}
+.kicker{color:var(--green)}
+h1,h2,h3{line-height:1.17;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(1.7rem,3vw,2.32rem);margin:.55rem 0 1rem}
+h2{font-size:1.2rem;margin:1.45rem 0 .35rem}
+p{margin:.65rem 0}
+.lead{font-size:1.06rem;color:var(--sub);margin-bottom:1.25rem}
+ol,ul{padding-left:1.45rem}
+li{margin:.65rem 0;padding-left:.2rem}
+ol li::marker{font-weight:700;color:var(--green)}
+code,kbd,pre{font: .92em/1.5 Consolas,"Cascadia Mono",monospace}
+code,kbd{background:#edf0f3;color:#303f5c;padding:.08em .25em;border-radius:4px}
+kbd{display:inline-block;font-weight:bold;border:1px solid #c5cbd1;border-bottom-width:2px;white-space:nowrap}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;padding:1rem;background:#202c40;color:#eff8ff;border-radius:8px;margin:.6rem 0}
+pre code{font:inherit;color:inherit;background:none;padding:0}
+.copy{font-size:.82rem;padding:.27rem .66rem;display:block;margin-left:auto}
+table{width:100%;border-collapse:collapse;font-size:.96rem;margin:.9rem 0}
+th,td{text-align:left;padding:.53rem .4rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:650;color:var(--sub)}
+td:first-child{width:36%}
+.note,.goal{background:#fff1d4;border-left:4px solid #d88a21;padding:.85rem 1rem;margin:1.1rem 0;border-radius:0 8px 8px 0}
+.goal{background:#e5f5ee;border-color:#1d8066}
+.goal b{color:#005a49}
+.goal p,.note p{margin:0}
+summary{cursor:pointer;font-weight:650;color:var(--green)}
+details{padding:.75rem 0;border-top:1px solid var(--line)}
+.docks{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:3px;background:#1f293d;border:4px solid #1f293d;border-radius:9px;color:#f6fafc;font-size:.89rem}
+.docks div{background:#344359;padding:12px;min-width:0}
+.docks b,.docks span{display:block}
+.docks span{color:#ced9e9;font-size:.85rem;margin-top:3px}
+.docks div:nth-child(2){grid-area:1/2/3/3;background:#273346}
+.docks div:nth-child(3){grid-area:1/3/3/4}
+.docks div:last-child{grid-column:1/-1}
+.docks b{color:#abf2dc}
+.lineup{display:flex;flex-wrap:wrap;gap:8px;margin:1rem 0}
+.lineup figure{flex:1;min-width:82px;margin:0;padding:12px 4px;background:#edf0f4;text-align:center;border-radius:7px}
+figcaption{font-size:.82rem;margin-top:4px;color:#31415a}
+footer{margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--line)}
+.row{display:flex;gap:.65rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.check{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:600;color:var(--green);margin-bottom:1rem}
+input{width:1.13rem;height:1.13rem;accent-color:var(--green);flex:none}
+#next{background:var(--green);color:white;border-color:var(--green)}
+#next:hover{background:#004b3f}
+#jump,.mini{display:none}
+.fine{font-size:.84rem;color:var(--sub);margin-top:1.25rem}
+[hidden]{display:none!important}
+@media(max-width:800px){
+ .page{display:block}
+ aside{padding:14px 20px}
+ .brand img{width:38px;height:38px}
+ .brand strong{font-size:1rem}
+ nav{display:none}
+ .mini{display:block;font-size:.85rem;color:#c6d1de;margin-top:10px}
+ #jump{display:block;color:#14243a;width:100%;padding:8px;border-radius:6px;margin-top:5px}
+ progress{margin:10px 0 2px}
+ main{padding:22px 18px}
+}
+@media(max-width:480px){
+ .docks div{padding:8px}
+ .docks,.docks span{font-size:.76rem}
+ table{font-size:.87rem;table-layout:fixed}
+}
+@media print{
+ .page{display:block}
+ body,main{background:white}
+ aside,footer,.copy{display:none}
+ article[hidden]{display:block!important}
+ article{break-before:page}
+ article:first-of-type{break-before:auto}
+ .goal,.note,table,pre,.docks,.lineup{break-inside:avoid}
+ *{print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<aside>
+ <div class="brand"><img src="art/tile_0096.png" alt="" width="50" height="50"><div><small>Godot 4.7 · Taller 01</small><strong>Vega, la centinela</strong></div></div>
+ <progress value="0" max="12" aria-label="Pasos completados"></progress>
+ <div id="count" aria-live="polite"></div>
+ <nav aria-label="Pasos del taller"></nav>
+ <label class="mini" for="jump">Ir al paso</label><select id="jump"></select>
+</aside>
+<main>
+<article id="orientacion" data-menu="Ubícate en el editor" data-day="14 dic · Personaje">
+<h1>Encuentra al Guerrero</h1>
+<p class="lead">Tu primera meta es abrir una ficha y reconocer qué datos usa el juego. Después crearás a Vega con tres cartas y una pasiva. Haz cada paso en Godot y usa la casilla de abajo para recordar dónde te quedaste.</p>
+<div class="note"><b>Antes de pulsar F5, conserva tu partida.</b> Esta copia arranca una partida nueva y guarda al generar el mapa. Con el juego detenido pulsa <kbd>Win + R</kbd>, pega la ruta de abajo y pulsa Intro. Copia <code>savegame.tres</code> a otra carpeta, por ejemplo el Escritorio. Para recuperarlo después, detén el juego y devuelve la copia a su sitio. Usa <b>Continue</b> desde el menú antes de iniciar otra partida.</div>
+<pre><code>%APPDATA%\Godot\app_userdata\Deck Builder Tutorial</code></pre>
+<ol>
+<li>Abre <b>Deck Builder Tutorial</b> en Godot 4.7.2. Si no está en la lista, usa <b>Importar / Import</b> y elige el <code>project.godot</code> que está junto a esta guía. Si ya ves el editor, sigue ahí.</li>
+<li>Si ves una batalla en el centro, déjala abierta. Abajo a la izquierda busca <b>Sistema de archivos / FileSystem</b>. Vacía el buscador si hay un filtro. <code>res://</code> es la carpeta que contiene <code>project.godot</code>.</li>
+<li>Despliega las flechas de <b>res:// → characters → warrior</b>. Haz doble clic en <img src="art/tile_0087.png" width="22" alt=""> <code>warrior.tres</code>. Mira a la derecha. Si el centro sigue igual, vas bien.</li>
+</ol>
+<div class="docks" role="group" aria-label="Esquema orientativo del editor y equivalencias con Unity">
+<div><b>Escena</b><span>Hierarchy · nodos</span></div>
+<div><b>2D · Script</b><span>Vista de la escena o código del archivo .gd</span></div>
+<div><b>Inspector</b><span>Propiedades de la selección</span></div>
+<div><b>Sistema de archivos</b><span>Project · carpetas</span></div>
+<div><b>Salida · Depurador</b><span>Mensajes y errores, como en Console</span></div>
+</div>
+<p>Un <code>.tres</code> es un recurso de datos parecido a un <b>ScriptableObject</b>. Un <code>.tscn</code> guarda nodos, como una escena o un prefab. Un <code>.gd</code> es código GDScript. Aquí la escena <code>player.tscn</code> sirve para varios personajes.</p>
+<div class="goal"><b>Comprueba</b> que ves <b>Character Name</b> con Warrior, <b>Max Health</b> con 35, <b>Max Mana</b> con 3 y <b>Cards Per Turn</b> con 4. De momento, solo míralos.</div>
+<details><summary>Me faltan campos o veo otras etiquetas</summary>
+<p>En Inspector borra el filtro de propiedades, despliega <b>Visuals</b> y <b>Gameplay Data</b> y baja hasta <b>Stats</b>. Si el Inspector está fijado, suelta la chincheta. Si falta el panel, búscalo en <b>Editor → Editor Docks → Inspector</b>. Según el idioma y el estilo puedes ver <code>max_health</code> en lugar de <b>Max Health</b>.</p></details>
+</article>
+
+<article id="copia" data-menu="Crea la ficha de Vega">
+<h1>Haz una copia independiente</h1>
+<p class="lead">El Guerrero ya trae mazo, recompensas y reliquia. En esta versión, el Mago y el Asesino tienen referencias pendientes. Por eso partimos del Guerrero.</p>
+<ol>
+<li>En <b>Sistema de archivos</b>, clic derecho sobre la carpeta <code>characters</code> → <b>Crear nuevo / Create New → Carpeta / Folder</b>. Escribe <code>vega</code>. Dentro crea otra carpeta llamada <code>cards</code>.</li>
+<li>Vuelve a <code>characters/warrior</code>. Clic derecho sobre <code>warrior.tres</code> → <b>Duplicar / Duplicate</b> o <kbd>Ctrl + D</kbd> con el archivo seleccionado. Escribe <code>vega.tres</code>. Conserva una sola extensión. Arrastra la copia a <code>characters/vega</code> dentro de Godot y confirma el traslado si te lo pide.</li>
+<li>Repite el proceso con las otras dos filas. En adelante «duplica» significa crear la copia, ponerle nombre y mover <b>la copia</b> a su destino dentro del editor.</li>
+</ol>
+<table><thead><tr><th>Origen en warrior/</th><th>Destino en vega/</th></tr></thead><tbody>
+<tr><td><code>warrior.tres</code></td><td><code>vega.tres</code> · ficha</td></tr>
+<tr><td><code>warrior_starting_deck.tres</code></td><td><code>vega_inicio.tres</code> · mano y mazo inicial</td></tr>
+<tr><td><code>warrior_draftable_cards.tres</code></td><td><code>vega_recompensas.tres</code> · ofertas de tienda y premios</td></tr>
+</tbody></table>
+<p>Abre <code>vega.tres</code>. En <b>Visuals → Character Name</b> escribe <b>Vega</b>. En <b>Description</b> escribe «Defiende y golpea.». Arriba del Inspector usa el icono del disquete y <b>Guardar / Save</b> para guardar el recurso. Repite este gesto cada vez que termines con un <code>.tres</code>.</p>
+<div class="goal"><b>Comprueba</b> que al abrir el original sigue poniendo Warrior. Vuelve a abrir la copia y confirma que pone Vega.</div>
+<details><summary>¿Por qué duplicamos tres archivos?</summary><p>Duplicar la ficha conserva los enlaces a los mazos originales. Los dos mazos nuevos siguen conteniendo cartas compartidas con el Guerrero. Cambiar una entrada del mazo propio es seguro. Editar el recurso de una carta compartida cambia esa carta para todos sus usuarios.</p></details>
+</article>
+
+<article id="enlaces" data-menu="Asigna datos y mazos">
+<h1>Conecta la ficha con sus mazos</h1>
+<p class="lead">Haz doble clic en <code>res://characters/vega/vega.tres</code>. Trabaja en el Inspector de la derecha. Mantén el nombre de la ficha a la vista.</p>
+<ol>
+<li>En los números, haz clic en el valor, escribe y confirma con Intro. En un campo de recurso, arrastra el archivo desde <b>Sistema de archivos</b> hasta la casilla a la derecha de la propiedad y suelta. Si el Inspector cambia de selección, vuelve a abrir la ficha y usa la chincheta para fijarla mientras arrastras.</li>
+<li>Rellena la tabla. Para encontrar el dibujo, escribe <code>tile_0096</code> en el buscador de archivos. Borra el filtro después.</li>
+</ol>
+<table><thead><tr><th>Campo</th><th>Valor y función</th></tr></thead><tbody>
+<tr><td>Portrait</td><td><img src="art/tile_0096.png" width="26" alt=""> <code>res://art/tile_0096.png</code> para el selector</td></tr>
+<tr><td>Starting Deck</td><td><code>vega_inicio.tres</code></td></tr>
+<tr><td>Draftable Cards</td><td><code>vega_recompensas.tres</code></td></tr>
+<tr><td>Cards Per Turn</td><td><b>4</b> cartas al empezar cada turno</td></tr>
+<tr><td>Max Mana</td><td><b>3</b> puntos para jugar cartas</td></tr>
+<tr><td>Starting Relic</td><td>Conserva <code>healing_potion.tres</code> hasta crear Coraza.</td></tr>
+<tr><td>Max Health</td><td><b>32</b> puntos de vida</td></tr>
+<tr><td>Art</td><td><img src="art/tile_0096.png" width="26" alt=""> <code>res://art/tile_0096.png</code> para el combate</td></tr>
+</tbody></table>
+<p>Guarda la ficha y desactiva la chincheta si la usaste. Si un campo solo muestra <code>CardPile</code>, pasa el ratón por el recurso para ver su ruta o usa el menú del campo para localizarlo en el sistema de archivos.</p>
+<div class="goal"><b>Comprueba</b> que los dos mazos señalan archivos de <code>characters/vega/</code> y que <b>Script</b> sigue siendo <code>character_stats.gd</code>. El juego crea una instancia con vida y maná completos.</div>
+</article>
+
+<article id="prueba" data-menu="Prueba con F5">
+<h1>Entra al mapa con Vega</h1>
+<p class="lead">Primero cambia solo el personaje. Si falla algo, tendrás menos sitios donde buscar.</p>
+<div class="note">Verifica que guardaste la copia de tu partida del <a href="#orientacion">paso 1</a>. Una partida nueva escribe en <code>user://savegame.tres</code> al abrir el mapa, incluso si sales enseguida.</div>
+<ol>
+<li>Abre <code>res://scenes/run/run_startup.tres</code>. El archivo de nombre parecido <code>run_init_data.tres</code> no controla esta escena.</li>
+<li>En <b>Type</b> elige <b>New Run</b>. Arrastra <code>vega.tres</code> a <b>Picked Character</b>. Guarda el recurso.</li>
+<li>Pulsa <kbd>F5</kbd> para ejecutar el proyecto. La escena principal es <code>scenes/run/run.tscn</code>. En la barra superior busca <b>32/32</b> y el icono <img src="art/deck.png" width="21" alt="del mazo">. Púlsalo y comprueba que aún tienes las diez cartas que copiaste. Cierra la vista con su botón de vuelta.</li>
+<li>Haz clic en una sala disponible de la primera fila del mapa. Espera al reparto. Busca el casco de Vega, cuatro cartas y tres puntos de maná. Pulsa <kbd>F8</kbd> para detener el juego.</li>
+</ol>
+<div class="goal"><b>Primera victoria del taller.</b> Ya tienes otro personaje jugable. Que todavía use las cartas y la poción del Guerrero es lo esperado.</div>
+<details><summary>Sale el Guerrero o aparece una batalla sin inicializar</summary><p><kbd>F6</kbd> ejecuta la escena abierta. Si abres <code>battle.tscn</code> así, te saltas la configuración del mapa. Detén la ejecución y usa <kbd>F5</kbd>. Si sale 35 de vida, repasa <b>Picked Character</b> y <b>Type</b> y comprueba que guardaste ambos recursos.</p></details>
+<details><summary>¿Cómo vuelvo al Guerrero?</summary><p>En ese mismo <code>run_startup.tres</code> deja <b>Type</b> en <b>New Run</b>, arrastra <code>res://characters/warrior/warrior.tres</code> a <b>Picked Character</b> y guarda. Eso cambia el personaje de la próxima partida nueva. Para recuperar tu partida anterior, sigue el paso 1 y abre <code>scenes/ui/main_menu.tscn</code> con <kbd>F6</kbd> → <b>Continue</b>.</p></details>
+</article>
+<article id="estocada" data-menu="Crea Estocada" data-day="15 dic · Cartas">
+<h1><img src="art/tile_0119.png" width="38" alt=""> Haz que Estocada inflija 8</h1>
+<p class="lead">El coste del ataque original está en el recurso. Su daño está en el código. Vas a hacer que ambos se puedan ajustar desde el Inspector.</p>
+<ol>
+<li>Abre <code>res://characters/warrior/cards/warrior_axe_attack.tres</code>. En <b>Card Attributes</b> localiza <b>Cost</b> con valor 1 y <b>Target</b> con <b>Single Enemy</b>. No cambies el original.</li>
+<li>En esa misma carpeta duplica <code>warrior_axe_attack.gd</code> como <code>estocada.gd</code> y <code>warrior_axe_attack.tres</code> como <code>estocada.tres</code>. Mueve ambas copias a <code>res://characters/vega/cards/</code>.</li>
+<li>Haz doble clic en <b>estocada.gd</b>. Arriba se activa <b>Script</b>. Busca con <kbd>Ctrl + F</kbd> la línea <code>var base_damage := 6</code>. Sustituye <b>solo esa línea</b> por la siguiente y guarda con <kbd>Ctrl + S</kbd>.</li>
+</ol>
+<pre><code>@export var base_damage := 8</code></pre>
+<p><code>@export</code> hace visible el valor en el Inspector, parecido a <code>[SerializeField]</code> en Unity. El resto del script ya calcula los modificadores de ataque, actualiza el texto y aplica el daño.</p>
+<ol start="4">
+<li>Haz doble clic en <b>estocada.tres</b>. Al final del Inspector, en <b>Script</b>, arrastra <code>estocada.gd</code> sobre el script anterior. También puedes usar la flecha del campo → <b>Cargar / Load</b>. Aparece <b>Base Damage</b>. Si el cambio de script reinicia valores, usa la tabla para reponerlos.</li>
+<li>Configura estos datos y guarda el recurso con el disquete del Inspector.</li>
+</ol>
+<table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody>
+<tr><td>Base Damage</td><td>8</td></tr>
+<tr><td>Id</td><td><code>vega_estocada</code></td></tr>
+<tr><td>Type · Rarity</td><td>Attack · Common</td></tr>
+<tr><td>Target</td><td>Single Enemy</td></tr>
+<tr><td>Cost · Exhausts</td><td>1 · desmarcado</td></tr>
+<tr><td>Icon · Sound</td><td><code>art/tile_0119.png</code> · <code>art/axe.ogg</code></td></tr>
+</tbody></table>
+<p>En <b>Card Visuals → Tooltip Text</b> pega el texto completo. La carta muestra su nombre en la descripción. <b>Id</b> es un identificador interno.</p>
+<pre><code>[center]Estocada. Inflige %s de daño.[/center]</code></pre>
+<div class="goal"><b>Comprueba</b> que <b>Script</b> termina en <code>estocada.gd</code> y que <b>Base Damage</b> vale 8 al reabrir el recurso. La carta aparecerá en el juego al añadirla al mazo.</div>
+<details><summary>¿Qué hace %s? ¿Dónde se resta el maná?</summary>
+<p>El script sustituye <code>%s</code> por el daño. Usa un solo marcador. <code>get_default_tooltip()</code> muestra el daño base. <code>get_updated_tooltip()</code> incorpora los modificadores. <code>apply_effects()</code> ejecuta el efecto real.</p>
+<p>En <code>custom_resources/card.gd</code>, <code>play()</code> emite la señal, resta <code>cost</code> al maná y llama a <code>apply_effects()</code>. Si vuelves a restar el coste en tu carta, cobrarás dos veces.</p></details>
+</article>
+
+<article id="guardia" data-menu="Crea Guardia">
+<h1><img src="art/tile_0102.png" width="38" alt=""> Gana 7 de bloqueo</h1>
+<p class="lead">Practica el mismo proceso con una defensa. Antes de abrir el archivo, piensa qué objetivo elegirías para proteger al jugador.</p>
+<ol>
+<li>En <code>characters/warrior/cards/</code>, duplica <code>warrior_block.gd</code> y <code>warrior_block.tres</code>. Lleva las copias a <code>characters/vega/cards/</code> como <code>guardia.gd</code> y <code>guardia.tres</code>.</li>
+<li>Abre <b>guardia.gd</b> y cambia solo <code>var base_block := 5</code> por la línea de abajo. Guarda el script.</li>
+</ol>
+<pre><code>@export var base_block := 7</code></pre>
+<ol start="3">
+<li>Abre <b>guardia.tres</b>. En <b>Script</b> asigna <code>guardia.gd</code>. Verifica <b>Base Block</b> en 7.</li>
+<li>En <b>Id</b> escribe <code>vega_guardia</code>. Elige <b>Type → Skill</b>, <b>Rarity → Common</b>, <b>Target → Self</b> y <b>Cost → 1</b>. Deja <b>Exhausts</b> desmarcado.</li>
+<li>Conserva <code>art/tile_0102.png</code> en <b>Icon</b> y <code>art/block.ogg</code> en <b>Sound</b>. Pega esto en <b>Tooltip Text</b> y guarda.</li>
+</ol>
+<pre><code>[center]Guardia. Gana %s de bloqueo.[/center]</code></pre>
+<div class="goal"><b>Comprueba</b> que puedes pasar de <b>Base Block</b> 7 a 9 en el Inspector y volver a 7. Guarda con 7. El Guerrero conserva su valor de 5.</div>
+<details><summary>¿Cambiar Type a Skill convierte un ataque en defensa?</summary>
+<p>El efecto lo decide el código. <code>guardia.gd</code> crea un <code>BlockEffect</code>. <code>Target</code> decide quién lo recibe. Con <b>Single Enemy</b> darías bloqueo al enemigo. Con <b>Self</b> se aplica al jugador. La clase <code>Card</code> también admite <b>All Enemies</b> y <b>Everyone</b>.</p></details>
+</article>
+
+<article id="pulso" data-menu="Crea Pulso">
+<h1><img src="art/tile_0127.png" width="38" alt=""> Juega un poder que dure todo el combate</h1>
+<p class="lead">Pulso cuesta 1 de maná. Tras jugarlo, al inicio de cada turno tuyo ganas 2 de <b>Muscle</b>, el estado que suma daño a tus ataques.</p>
+<ol>
+<li>En <code>characters/warrior/cards/</code> duplica solo <code>warrior_true_strength.tres</code>. Mueve la copia a <code>characters/vega/cards/pulso.tres</code>.</li>
+<li>Deja <b>Script</b> apuntando a <code>warrior_true_strength.gd</code>. Esta vez queremos compartir la mecánica y cambiar únicamente los datos.</li>
+<li>En <b>Id</b> pon <code>vega_pulso</code>. Elige <b>Type → Power</b>, <b>Rarity → Rare</b> y <b>Target → Self</b>. Baja <b>Cost</b> de 3 a <b>1</b>. Deja <b>Exhausts</b> desmarcado y conserva el icono y el sonido.</li>
+<li>En <b>Tooltip Text</b> escribe el texto de abajo y guarda. Este script usa un texto fijo, sin marcador.</li>
+</ol>
+<pre><code>[center]Pulso. Gana 2 de Muscle al inicio de cada turno.[/center]</code></pre>
+<div class="goal"><b>Comprueba</b> que Pulso cuesta 1 y la carta original sigue costando 3. La primera bonificación llega al inicio de tu <b>siguiente</b> turno.</div>
+<details><summary>¿Cómo funciona por dentro?</summary><p>El script de la carta aplica una copia de <code>statuses/true_strength_form.tres</code>. Su script añade dos acumulaciones de <code>muscle.tres</code> en cada inicio de turno. <code>statuses/muscle.gd</code> modifica <code>DMG_DEALT</code>, el mismo valor que consulta Estocada.</p>
+<p>En <code>scenes/player/player_handler.gd</code>, <code>_on_card_played()</code> deja fuera del descarte las cartas <b>Power</b> y las de <b>Exhausts</b>. El efecto persiste gracias al estado. El gestor ignora una segunda aplicación de este mismo estado único.</p></details>
+<details><summary>¿Y si quiero cambiar de 2 a 3 solo para Vega?</summary><p>Como ampliación, duplica <code>warrior_true_strength.gd</code> como <code>pulso.gd</code> dentro de <code>characters/vega/cards/</code> y asígnalo a <code>pulso.tres</code>. En esa copia, inmediatamente después de <code>var true_strength := TRUE_STRENGTH_FORM_STATUS.duplicate()</code>, añade <code>true_strength.stacks_per_turn = 3</code> con la misma sangría. Actualiza el texto de la carta. El texto del estado compartido aún diría 2. Para cambiarlo también en esta instancia, añade debajo <code>true_strength.tooltip = "Pulso. Gana 3 de Muscle cada turno."</code>. Para la prueba del taller conserva 2.</p></details>
+</article>
+
+<article id="coraza" data-menu="Equipa la pasiva" data-day="16 dic · Combate">
+<h1><img src="art/tile_0074.png" width="38" alt=""> Equipa Coraza desde el inicio</h1>
+<p class="lead">Vega ganará dos puntos de bloqueo al empezar cada turno, incluso el primero. Esta pasiva se equipa como <b>Starting Relic</b>. No consume maná ni ocupa un hueco de la mano.</p>
+<ol>
+<li>En <code>res://relics/</code> duplica <code>reinforced_armor.tres</code> como <code>vega_coraza.tres</code> en esa misma carpeta.</li>
+<li>Abre la copia. Deja <b>Script</b> en <code>reinforced_armor.gd</code>. El script ya expone la cantidad con <code>@export</code> y aplica bloqueo. Ajusta estos valores.</li>
+</ol>
+<table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody>
+<tr><td>Relic Name · Id</td><td>Coraza · <code>vega_coraza</code></td></tr>
+<tr><td>Block Bonus</td><td>2</td></tr>
+<tr><td>Type</td><td><b>Start Of Turn</b> para activar la pasiva al empezar cada turno.</td></tr>
+<tr><td>Character Type</td><td><b>All</b>. Esta propiedad filtra las recompensas.</td></tr>
+<tr><td>Starter Relic</td><td><b>Activado</b> para excluirla de las recompensas normales.</td></tr>
+<tr><td>Icon</td><td><code>art/tile_0074.png</code></td></tr>
+<tr><td>Tooltip</td><td>Coraza. Gana 2 de bloqueo al inicio de cada turno.</td></tr>
+</tbody></table>
+<ol start="3">
+<li>Guarda la reliquia. Abre <code>characters/vega/vega.tres</code>. En <b>Gameplay Data → Starting Relic</b> sustituye la poción por <code>vega_coraza.tres</code>. Guarda la ficha.</li>
+<li>Con tu partida anterior a salvo, pulsa <kbd>F5</kbd>, entra en un combate y espera a que se reparta la mano. Observa el bloqueo antes de jugar nada. Detén la prueba con <kbd>F8</kbd>.</li>
+</ol>
+<div class="goal"><b>Comprueba</b> que ves la armadura en la barra y un 2 de bloqueo al lado del personaje. <b>Starting Relic</b> en la ficha equipa el objeto. Marcar solo <b>Starter Relic</b> en la reliquia no lo equipa.</div>
+<details><summary>¿Por qué Start Of Turn?</summary><p>En <code>player_handler.gd</code>, <code>start_turn()</code> pone el bloqueo a cero, repone el maná y activa las reliquias de inicio de turno. Tras ellas se aplican los estados y se roba la mano. Con <b>Start Of Combat</b> el primer reinicio borraría el bloqueo.</p></details>
+</article>
+
+<article id="mazos" data-menu="Construye los mazos">
+<h1>Prepara una mano para practicar</h1>
+<p class="lead">Con cinco cartas y un robo de cuatro, siempre empezarás con al menos un ataque y una defensa. Si Pulso se queda en el mazo, será la primera carta del próximo turno.</p>
+<ol>
+<li>Abre <code>characters/vega/vega_inicio.tres</code>. Verifica el nombre antes de tocar nada. En el Inspector pulsa el valor de <b>Cards</b> para abrir su lista.</li>
+<li>Cambia <b>Tamaño / Size</b> de 10 a <b>5</b> y pulsa Intro. Verás índices del 0 al 4. Si tu versión muestra botones por fila, también puedes quitar las cinco últimas entradas de la copia.</li>
+<li>Desde <code>characters/vega/cards/</code>, arrastra los archivos <b>.tres</b> hasta cada casilla numerada. Para repetir una carta, arrastra el mismo archivo otra vez. Sustituye las cinco entradas y guarda.</li>
+</ol>
+<div class="lineup" aria-label="Orden de las cinco entradas del mazo inicial">
+<figure><img src="art/tile_0119.png" width="36" alt=""><figcaption>0 · Estocada</figcaption></figure>
+<figure><img src="art/tile_0119.png" width="36" alt=""><figcaption>1 · Estocada</figcaption></figure>
+<figure><img src="art/tile_0102.png" width="36" alt=""><figcaption>2 · Guardia</figcaption></figure>
+<figure><img src="art/tile_0102.png" width="36" alt=""><figcaption>3 · Guardia</figcaption></figure>
+<figure><img src="art/tile_0127.png" width="36" alt=""><figcaption>4 · Pulso</figcaption></figure>
+</div>
+<p>Al jugar Pulso quedan cuatro cartas que pueden volver a la mano. Si empezaras con cuatro y gastaras un poder, el código intentaría completar el próximo robo de cuatro con solo tres cartas disponibles.</p>
+<h2>Añade las tres al catálogo de premios</h2>
+<ol start="4">
+<li>Abre <code>vega_recompensas.tres</code>. Conserva las 19 entradas que heredaste para que haya variedad. En <b>Cards</b> cambia el tamaño a <b>22</b> o pulsa <b>Añadir elemento / Add Element</b> tres veces.</li>
+<li>En los huecos <b>19, 20 y 21</b> arrastra <code>estocada.tres</code>, <code>guardia.tres</code> y <code>pulso.tres</code>, respectivamente. Si el Inspector divide la lista en páginas, avanza hasta los últimos índices. Guarda.</li>
+</ol>
+<div class="goal"><b>Comprueba</b> que Inicio tiene 5 entradas, Recompensas tiene 22 y ningún hueco dice <b>vacío / empty</b>. El Guerrero debe conservar sus 10 cartas iniciales.</div>
+<details><summary>¿Puedo quitar todas las cartas del Guerrero de las recompensas?</summary><p>Sí. Primero prepara reemplazos. <code>battle_reward.gd</code> sortea la rareza y retira cada entrada elegida. En esta versión hay tres ofertas y puede salir tres veces la misma rareza. Mantén al menos tres entradas de cada rareza, incluidas las <b>Uncommon</b>. Si se acaba una categoría, <code>RNG.array_pick_random()</code> devuelve <code>null</code>. La tienda mezcla la lista y toma hasta tres. Que una carta pueda aparecer no garantiza que salga.</p></details>
+</article>
+
+<article id="combate" data-menu="Comprueba los efectos">
+<h1>Juega dos turnos y lee el resultado</h1>
+<p class="lead">Guarda los cambios y pulsa <kbd>F5</kbd>. Abre el icono del mazo en la barra superior. Pulsa una carta para leer su descripción y cierra con <b>Back</b> cuando termines. Entra en un combate del mapa.</p>
+<ol>
+<li><b>Espera al reparto.</b> Ves 4 cartas, 3/3 de maná y 2 de bloqueo de Coraza. El orden de la mano cambia porque el mazo se baraja.</li>
+<li><b>Juega Guardia.</b> Arrástrala con el botón izquierdo desde la mano hasta la zona de combate, por encima de las cartas, y suelta. El bloqueo pasa de <b>2 a 9</b> y el maná de <b>3 a 2</b>.</li>
+<li><b>Juega Estocada.</b> Pasa el ratón por ella para leer el texto. Arrástrala hacia arriba hasta entrar en modo de apuntado. Apunta al enemigo y suelta cuando veas la flecha. Con el botón derecho puedes cancelar. Sin bloqueo ni modificadores en el objetivo, pierde <b>8 de vida</b>. Te queda 1 de maná.</li>
+<li><b>Juega Pulso</b> en la misma zona que Guardia. Te quedan 0 de maná y un estado activo. Si no te salió, pulsa <b>End Turn</b>, espera la nueva mano y juega Pulso entonces. Para observar su efecto, deja al menos un enemigo vivo.</li>
+<li>Pulsa <b>End Turn</b> después de jugar Pulso. Al recuperar el control, Coraza vuelve a dar <b>2</b> de bloqueo. Pasa el ratón sobre Estocada en la mano sin apuntar. Con solo Muscle activo, el texto pasa de <b>8 a 10</b>. En el turno posterior será 12. Pulso ya no vuelve a la mano en este combate.</li>
+<li>Gana el combate, abre <b>Add New Card</b> y comprueba que hay tres ofertas. Para acabar la prueba usa <kbd>F8</kbd>.</li>
+</ol>
+<div class="goal"><b>Haz una predicción.</b> Con el juego detenido, cambia <b>Base Damage</b> de Estocada a 9 en su <code>.tres</code>. ¿Qué valor mostrará después del primer aumento de Muscle?</div>
+<details><summary>Comprobar la respuesta</summary><p>11 sin otros modificadores. Guarda, repite el combate y luego devuelve el daño a 8. En la vista general del mazo puedes seguir viendo el daño base. La mano en combate usa el valor actualizado.</p></details>
+<details><summary>No coincide mi resultado</summary>
+<ul><li><b>Sigue haciendo 6.</b> Comprueba el campo <b>Script</b> de Estocada, su <b>Base Damage</b> y qué archivo arrastraste al mazo.</li>
+<li><b>El texto falla.</b> Revisa que Estocada y Guardia tengan un <code>%s</code> cada una y Pulso ninguno.</li>
+<li><b>No aparece el 2.</b> Comprueba <b>Starting Relic</b> de Vega y <b>Type</b> de Coraza. Si aparece solo al terminar, sigue en <b>End Of Turn</b>.</li>
+<li><b>Veo cartas de otro personaje.</b> En el mazo inicial revisa las cinco entradas. En recompensas es normal por ahora.</li>
+<li><b>Hay errores rojos.</b> Abajo abre <b>Depurador / Debugger → Errores / Errors</b> y abre el primer error. Copia el mensaje, archivo y línea. Si al cerrar aparece un aviso sobre <code>room.gd</code> todavía en uso, también se observa en la prueba sin Vega.</li></ul></details>
+</article>
+<article id="selector" data-menu="Añade un botón" data-day="17 dic · Autonomía">
+<h1>Añade a Vega al selector</h1>
+<p class="lead">Paso opcional. Ya puedes jugar con Vega desde el mapa. Ahora vas a practicar nodos, señales y referencias para que el jugador pueda elegirla desde el menú.</p>
+<h2>1. Prepara el botón en la escena</h2>
+<ol>
+<li>Abre <code>res://scenes/ui/character_selector.tscn</code>. Arriba, pulsa <b>2D</b>. En el árbol <b>Escena</b> de la izquierda, despliega <b>CharacterSelector → CharacterButtons</b>.</li>
+<li>Selecciona <b>WizardButton</b> y pulsa <kbd>Ctrl + D</kbd>. Al tener el foco en Escena duplicas el nodo y su hijo <b>Icon</b>. Con <kbd>F2</kbd> renombra el botón nuevo como <code>VegaButton</code>. Arrástralo debajo de <b>AssassinButton</b> al mismo nivel. Los cuatro botones deben ser hermanos.</li>
+<li>Selecciona <b>VegaButton → Icon</b>. En <b>Inspector → Texture</b> arrastra <code>res://art/tile_0096.png</code>. Selecciona después el nodo <b>CharacterButtons</b>. En <b>Theme Overrides → Constants → Separation</b> cambia 15 por <b>8</b> para hacer sitio en los 256 píxeles de ancho.</li>
+</ol>
+<h2>2. Indica qué ficha debe cargar</h2>
+<p>Abre <code>scenes/ui/character_selector.gd</code>. Justo debajo de la línea que empieza por <code>const WIZARD_STATS</code>, añade esta constante sin sangría. Guarda el script.</p>
+<pre><code>const VEGA_STATS := preload("res://characters/vega/vega.tres")</code></pre>
+<h2>3. Conecta el clic con la función</h2>
+<ol>
+<li>Vuelve a <b>2D</b>. Selecciona <b>VegaButton</b>, el padre de Icon. A la derecha abre <b>Señales / Signals</b>, junto a Inspector. Localiza <b>pressed()</b> dentro de <b>BaseButton</b>. Es el equivalente al evento de clic de un botón de Unity.</li>
+<li>Si debajo de <b>pressed()</b> aparece <code>_on_wizard_button_pressed</code>, haz clic derecho en esa conexión y elige <b>Desconectar / Disconnect</b> solo en la copia. Si no aparece, continúa.</li>
+<li>Haz doble clic en <b>pressed()</b>. Elige como receptor la raíz <b>CharacterSelector</b>. En el método escribe <code>_on_vega_button_pressed</code> y pulsa <b>Conectar / Connect</b>.</li>
+<li>Godot abre el script. Reemplaza el <code>pass</code> del método nuevo por la segunda línea del ejemplo, con una tabulación. Deja una sola definición de la función. Guarda el script y la escena.</li>
+</ol>
+<pre><code>func _on_vega_button_pressed() -> void:
+	current_character = VEGA_STATS</code></pre>
+<p>La propiedad <code>current_character</code> ya actualiza título, descripción y retrato. Al pulsar <b>Start</b>, el selector escribe esa ficha en <code>run_startup.picked_character</code> y cambia a la escena de partida.</p>
+<div class="goal"><b>Comprueba</b> abriendo <code>res://scenes/ui/main_menu.tscn</code> y pulsando <kbd>F6</kbd>. Elige <b>New Run → botón del casco</b>. Debe aparecer «Vega». Prueba alternar entre el Guerrero y Vega. Con Vega elegida pulsa <b>Start</b> y busca 32/32. Usa <kbd>F8</kbd> para detener.</div>
+<details><summary>Quiero que F5 abra el menú en adelante</summary><p>Solo si quieres cambiar el arranque general, abre <b>Proyecto → Ajustes del proyecto → General → Application → Run → Main Scene</b>. Elige <code>res://scenes/ui/main_menu.tscn</code>. Para volver al mapa directo, restaura <code>res://scenes/run/run.tscn</code>. La prueba con F6 funciona sin cambiar el arranque.</p></details>
+<details><summary>Veo el botón, pero no selecciona a Vega</summary><p>Revisa que <b>pressed()</b> tenga una sola conexión al método de Vega. Si el dibujo intercepta clics, selecciona su hijo <b>Icon</b> y establece <b>Mouse → Filter → Ignore</b>. Si dos botones se quedan marcados a la vez, comprueba que <b>Toggle Mode</b> esté activo y que <b>Button Group</b> sea el mismo recurso que en los otros botones.</p></details>
+</article>
+
+<article id="reto" data-menu="Reto sin guía">
+<h1>Diseña una cuarta carta por tu cuenta</h1>
+<p class="lead">Cierra las pistas. Tu encargo es crear <b>Golpe pesado</b> para Vega. Cuesta 2 de maná, inflige 13 de daño base a un enemigo, es poco común y entra en el mazo sin cambiar Estocada.</p>
+<h2>Antes de empezar</h2>
+<ul>
+<li>¿Qué archivo duplicarías si la única diferencia de comportamiento es la cantidad de daño?</li>
+<li>¿En qué lista colocarías una copia para robarla desde el primer combate? ¿Y para que pueda comprarse?</li>
+<li>¿Qué coste y daño conservará Estocada cuando hayas terminado?</li>
+</ul>
+<details><summary>Pista 1 · Elige el archivo</summary><p>Ya convertiste <code>base_damage</code> en un dato editable con <code>@export</code>. Puedes compartir el script entre dos recursos con distintas cantidades de daño.</p></details>
+<details><summary>Pista 2 · Añade la carta al sitio correcto</summary><p>El mazo de la partida se construye a partir de <b>Starting Deck</b>. La tienda y las recompensas consultan <b>Draftable Cards</b>. Pulsa el icono del mazo para confirmar que entró, aunque no salga en la primera mano.</p></details>
+<details><summary>Ver la solución y comprobar los números</summary>
+<ol>
+<li>Duplica <code>estocada.tres</code> en la carpeta de cartas de Vega como <code>golpe_pesado.tres</code>. Deja <b>Script</b> en <code>estocada.gd</code>.</li>
+<li>Asigna <code>vega_golpe_pesado</code> a <b>Id</b>. Pon <b>Cost</b> en 2, <b>Base Damage</b> en 13 y <b>Rarity</b> en Uncommon. Conserva Attack y Single Enemy. Usa <code>[center]Golpe pesado. Inflige %s de daño.[/center]</code> en <b>Tooltip Text</b>. Guarda.</li>
+<li>En <code>vega_inicio.tres</code> cambia el tamaño de 5 a 6 y arrastra el archivo al índice 5. Si también quieres que pueda comprarse, añade una entrada al índice 22 de <code>vega_recompensas.tres</code>. Guarda ambos recursos.</li>
+<li>En el mapa comprueba que el mazo tiene seis cartas. En el primer combate, antes de ganar Muscle, compara los dos ataques. Estocada mantiene 1 de coste y 8 de daño. Golpe pesado cuesta 2 y hace 13. Tras el primer aumento de Muscle tendrán 10 y 15 de daño base modificado, antes de las defensas del enemigo.</li>
+</ol></details>
+<div class="goal"><b>Objetivo para el 17.</b> Abre el proyecto desde cero y repite el ejercicio sin mirar. Si puedes explicar cómo se conecta cada recurso, cambiar una cifra sin afectar a otra carta y comprobarla en combate, ya puedes crear variantes por tu cuenta.</div>
+<h2>Para seguir el código</h2>
+<table><thead><tr><th>Qué quieres entender</th><th>Archivo y función</th></tr></thead><tbody>
+<tr><td>La ficha se convierte en jugador</td><td><code>custom_resources/character_stats.gd</code> → <code>create_instance()</code></td></tr>
+<tr><td>Se equipa la pasiva</td><td><code>scenes/run/run.gd</code> → <code>_setup_top_bar()</code></td></tr>
+<tr><td>Empieza el turno</td><td><code>scenes/player/player_handler.gd</code> → <code>start_turn()</code></td></tr>
+<tr><td>Se juega una carta</td><td><code>scenes/card_ui/card_ui.gd</code> → <code>play()</code> → <code>custom_resources/card.gd</code> → <code>apply_effects()</code> de la carta</td></tr>
+<tr><td>Se dibuja la carta</td><td><code>scenes/ui/card_visuals.tscn</code> y <code>card_visuals.gd</code> → <code>set_card()</code></td></tr>
+</tbody></table>
+<p class="fine">Referencias de Godot para repasar la <a href="https://docs.godotengine.org/en/stable/getting_started/introduction/first_look_at_the_editor.html">interfaz</a>, el <a href="https://docs.godotengine.org/en/stable/tutorials/editor/inspector_dock.html">Inspector</a>, los <a href="https://docs.godotengine.org/en/stable/tutorials/scripting/resources.html">recursos</a>, las <a href="https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html">señales</a> y los <a href="https://docs.godotengine.org/en/4.6/tutorials/editor/default_key_mapping.html">atajos</a>. Ilustraciones del proyecto Deck Builder Tutorial, con arte de Kenney.</p>
+</article>
+<footer hidden>
+ <label class="check"><input type="checkbox" id="done"> He comprobado este paso en Godot</label>
+ <div class="row"><button id="prev">← Anterior</button><button id="next">Siguiente →</button></div>
+ <p class="fine" id="memo">La guía solo guarda tu progreso en este navegador. Los cambios del juego los haces tú en Godot.</p>
+</footer>
+</main>
+</div>
+<script>
+(() => {
+ const articles = [...document.querySelectorAll('article')];
+ const find = id => document.getElementById(id);
+ const nav = document.querySelector('nav');
+ const jump = find('jump');
+ const key = 'deck-builder-taller-vega-01';
+ let state = {checked:[], last:''};
+ let index = 0;
+ try {
+   const saved = JSON.parse(localStorage.getItem(key));
+   if (saved && Array.isArray(saved.checked)) state = saved;
+ } catch {}
+ const checked = new Set(state.checked.filter(id => articles.some(article => article.id === id)));
+ const save = () => {
+   try {
+     localStorage.setItem(key,JSON.stringify({checked:[...checked],last:articles[index].id}));
+   } catch { find('memo').textContent = 'Este navegador solo conserva tu progreso mientras la guía permanezca abierta.'; }
+ };
+ let day;
+ const links = articles.map((article,i) => {
+   if (article.dataset.day) {
+     day = article.dataset.day;
+     const title = document.createElement('b');
+     title.textContent = day;
+     nav.append(title);
+   }
+   const num = String(i+1).padStart(2,'0');
+   const header = document.createElement('div');
+   header.className = 'kicker';
+   header.textContent = day + '   /   Paso ' + num + ' de ' + articles.length;
+   article.prepend(header);
+   const a = document.createElement('a');
+   a.href = '#' + article.id;
+   a.append(document.createElement('span'),article.dataset.menu);
+   nav.append(a);
+   jump.add(new Option(num + ' · ' + article.dataset.menu, article.id));
+   return a;
+ });
+ function update(){
+   links.forEach((a,i) => {
+     const complete = checked.has(articles[i].id);
+     a.toggleAttribute('data-done',complete);
+     a.firstChild.textContent = complete ? '✓' : String(i+1).padStart(2,'0');
+     if(i===index) a.setAttribute('aria-current','step');
+     else a.removeAttribute('aria-current');
+   });
+   find('done').checked = checked.has(articles[index].id);
+   find('count').textContent = checked.size + ' de ' + articles.length + ' pasos completados';
+   document.querySelector('progress').value = checked.size;
+ }
+ function show(id){
+   index = Math.max(0,articles.findIndex(a => a.id === id));
+   articles.forEach((article,i) => {article.hidden = i!==index});
+   jump.value = articles[index].id;
+   find('prev').disabled = index===0;
+   find('next').textContent = index===articles.length-1 ? 'Volver al inicio' : 'Siguiente →';
+   document.title = articles[index].dataset.menu + ' · Vega en Godot';
+   update();
+   save();
+   window.scrollTo(0,0);
+ }
+ function go(i){ location.hash = articles[i].id; }
+ find('prev').onclick = () => go(Math.max(index-1,0));
+ find('next').onclick = () => go((index+1)%articles.length);
+ find('done').onchange = e => {
+   const id = articles[index].id;
+   if(e.target.checked) checked.add(id);
+   else checked.delete(id);
+   update();
+   save();
+ };
+ jump.onchange = () => {location.hash = jump.value};
+ window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+ document.querySelectorAll('pre').forEach(pre => {
+   const button = document.createElement('button');
+   button.className = 'copy';
+   button.textContent = 'Copiar';
+   button.onclick = async () => {
+     try {
+       await navigator.clipboard.writeText(pre.textContent);
+       button.textContent = 'Copiado';
+     } catch {
+       const range = document.createRange();
+       range.selectNodeContents(pre);
+       const selection = window.getSelection();
+       selection.removeAllRanges();
+       selection.addRange(range);
+       button.textContent = 'Texto seleccionado · Ctrl + C';
+     }
+     setTimeout(() => {button.textContent='Copiar'},2500);
+   };
+   pre.after(button);
+ });
+ document.querySelector('footer').hidden=false;
+ show(location.hash.slice(1) || state.last);
+})();
+</script>
+</body>
+</html>
