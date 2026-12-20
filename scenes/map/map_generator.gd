@@ -4,13 +4,14 @@ extends Node
 const X_DIST := 30
 const Y_DIST := 25
 const PLACEMENT_RANDOMNESS := 5
-const FLOORS := 15
+const FLOORS:int = 29
 const MAP_WIDTH := 7
 const PATHS := 6
 const MONSTER_ROOM_WEIGHT := 12.0
 const EVENT_ROOM_WEIGHT := 5.0
 const SHOP_ROOM_WEIGHT := 2.5
 const CAMPFIRE_ROOM_WEIGHT := 4.0
+const MAX_FLOORS := 28 
 
 @export var battle_stats_pool: BattleStatsPool
 @export var event_room_pool: EventRoomPool
@@ -29,11 +30,13 @@ func generate_map() -> Array[Array]:
 	map_data = _generate_initial_grid()
 	var starting_points := _get_random_starting_points()
 	
+		
 	for j in starting_points:
 		var current_j := j
-		for i in FLOORS - 1:
+		for i in FLOORS/2 - 1:
 			current_j = _setup_connection(i, current_j)
 			
+	
 	battle_stats_pool.setup()
 	
 	_setup_boss_room()
@@ -43,27 +46,43 @@ func generate_map() -> Array[Array]:
 	return map_data
 
 
+
 func _generate_initial_grid() -> Array[Array]:
+	var total_rows := MAX_FLOORS + 1
 	var result: Array[Array] = []
-	
-	for i in FLOORS:
-		var adjacent_rooms: Array[Room]= []
-		
+	result.resize(total_rows)
+	for r in total_rows:
+		var row_arr: Array[Room] = []
+		row_arr.resize(MAP_WIDTH)
+		result[r] = row_arr
+
+	var boss_row := MAX_FLOORS / 2 # 14
+
+	for i in range(boss_row + 1):
+		var mirror_i := MAX_FLOORS - i
 		for j in MAP_WIDTH:
-			var current_room := Room.new()
 			var offset := Vector2(randf(), randf()) * PLACEMENT_RANDOMNESS
+
+			var current_room := Room.new()
 			current_room.position = Vector2(j * X_DIST, i * -Y_DIST) + offset
 			current_room.row = i
 			current_room.column = j
 			current_room.next_rooms = []
-			
+
 			# Boss room has a non-random Y
-			if i == FLOORS - 1:
-				current_room.position.y = (i + 1) * -Y_DIST
-			
-			adjacent_rooms.append(current_room)
-			
-		result.append(adjacent_rooms)
+			if i == boss_row:
+				current_room.position.y = i * -Y_DIST
+
+			result[i][j] = current_room
+
+			if mirror_i != i:
+				var mirrowed_room: Room = current_room.duplicate()
+				mirrowed_room.row = mirror_i
+				mirrowed_room.position = Vector2(j * X_DIST, mirror_i * -Y_DIST) + offset
+				mirrowed_room.next_rooms = []
+				current_room.mirror_room=mirrowed_room
+				mirrowed_room.mirror_room=current_room
+				result[mirror_i][j] = mirrowed_room
 
 	return result
 
@@ -88,14 +107,17 @@ func _get_random_starting_points() -> Array[int]:
 
 func _setup_connection(i: int, j: int) -> int:
 	var next_room: Room = null
+	var next_mirrowed_room: Room = null
 	var current_room := map_data[i][j] as Room
+	var mirrowed_room := map_data[MAX_FLOORS-i][j] as Room
 	
 	while not next_room or _would_cross_existing_path(i, j, next_room):
 		var random_j := clampi(randi_range(j - 1, j + 1), 0, MAP_WIDTH - 1)
 		next_room = map_data[i + 1][random_j]
+		next_mirrowed_room=map_data[MAX_FLOORS-i - 1][random_j]
 		
 	current_room.next_rooms.append(next_room)
-	
+	mirrowed_room.next_rooms.append(next_mirrowed_room) 
 	return next_room.column
 
 
@@ -127,14 +149,19 @@ func _would_cross_existing_path(i: int, j: int, room: Room) -> bool:
 
 func _setup_boss_room() -> void:
 	var middle := floori(MAP_WIDTH * 0.5)
-	var boss_room := map_data[FLOORS - 1][middle] as Room
+	var boss_room := map_data[14][middle] as Room
 	
 	for j in MAP_WIDTH:
-		var current_room = map_data[FLOORS - 2][j] as Room
-		if current_room.next_rooms:
-			current_room.next_rooms = [] as Array[Room]
-			current_room.next_rooms.append(boss_room)
+		var current_room = map_data[14- 2][j] as Room
+		if !current_room.next_rooms.is_empty():
+			for room in current_room.next_rooms:
+				var mirroed_room=map_data[14+1][room.column]
+				room.next_rooms = [] as Array[Room]
+				mirroed_room.next_rooms = [] as Array[Room]
+				room.next_rooms.append(boss_room)
+				mirroed_room.next_rooms.append(boss_room)
 			
+		
 	boss_room.type = Room.Type.BOSS
 	boss_room.battle_stats = battle_stats_pool.get_random_battle_for_tier(2)
 
@@ -152,18 +179,26 @@ func _setup_room_types() -> void:
 	# first floor is always a battle
 	for room: Room in map_data[0]:
 		if room.next_rooms.size() > 0:
+				var mirrowed_room: Room=map_data[MAX_FLOORS][room.column]
 				room.type = Room.Type.MONSTER
-				room.battle_stats = battle_stats_pool.get_random_battle_for_tier(0)
+				var battle_stats=battle_stats_pool.get_random_battle_for_tier(0)
+				room.battle_stats = battle_stats
+				mirrowed_room.type =Room.Type.MONSTER
+				mirrowed_room.battle_stats = battle_stats
 
 	# 9th floor is always a treasure
 	for room: Room in map_data[8]:
 		if room.next_rooms.size() > 0:
+				var mirrowed_room: Room=map_data[MAX_FLOORS-8][room.column]
 				room.type = Room.Type.TREASURE
+				mirrowed_room.type =Room.Type.TREASURE
 				
 	# last floor before the boss is always a campfire
 	for room: Room in map_data[13]:
 		if room.next_rooms.size() > 0:
+				var mirrowed_room: Room=map_data[15][room.column]
 				room.type = Room.Type.CAMPFIRE
+				mirrowed_room.type=Room.Type.CAMPFIRE
 	
 	# rest of rooms
 	for current_floor in map_data:
@@ -178,6 +213,8 @@ func _set_room_randomly(room_to_set: Room) -> void:
 	var consecutive_campfire := true
 	var consecutive_shop := true
 	var campfire_on_13 := true
+	
+	var mirrowed_room:Room=map_data[MAX_FLOORS-room_to_set.row][room_to_set.column]
 	
 	var type_candidate: Room.Type
 	
@@ -195,6 +232,8 @@ func _set_room_randomly(room_to_set: Room) -> void:
 		campfire_on_13 = is_campfire and room_to_set.row == 12
 		
 	room_to_set.type = type_candidate
+	mirrowed_room.type= type_candidate
+	
 
 	if type_candidate == Room.Type.MONSTER:
 		var tier_for_monster_rooms := 0
@@ -202,10 +241,14 @@ func _set_room_randomly(room_to_set: Room) -> void:
 		if room_to_set.row > 2:
 			tier_for_monster_rooms = 1
 			
-		room_to_set.battle_stats = battle_stats_pool.get_random_battle_for_tier(tier_for_monster_rooms)
+		var battle_stats=battle_stats_pool.get_random_battle_for_tier(tier_for_monster_rooms)
+		room_to_set.battle_stats = battle_stats
+		mirrowed_room.battle_stats=battle_stats
 	
 	if type_candidate == Room.Type.EVENT:
-		room_to_set.event_scene = event_room_pool.get_random()
+		var event_scene=event_room_pool.get_random()
+		room_to_set.event_scene = event_scene
+		mirrowed_room.event_scene=event_scene
 
 
 func _room_has_parent_of_type(room: Room, type: Room.Type) -> bool:
