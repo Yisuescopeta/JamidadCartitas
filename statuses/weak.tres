@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ExposedStatus" load_steps=2 format=3 uid="uid://4g1lff2cqa0y"]
+[gd_resource type="Resource" script_class="WeakStatus" load_steps=2 format=3 uid="uid://4g1lff2cqa0y"]
 
 [ext_resource type="Script" path="res://statuses/weak.gd" id="1_aimlp"]
 

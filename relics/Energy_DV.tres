@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://b3fl7u5yvv2rm"]
+
+[ext_resource type="Script" path="res://relics/Energy_DV.gd" id="1_tm1v2"]
+
+[resource]
+script = ExtResource("1_tm1v2")
+energy_bonus = 1
+applications_required = 1
+relic_name = "Bloque_DV"
+id = "Bloque_DV"
+type = 4
+character_type = 0
+starter_relic = false
+tooltip = "Randomize the cost of your cards between 0 and 3."

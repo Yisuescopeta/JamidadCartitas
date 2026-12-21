@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://ds78780bprv4q"]
+
+[ext_resource type="Script" path="res://relics/Cambios_cartas.gd" id="1_sslmh"]
+
+[resource]
+script = ExtResource("1_sslmh")
+change_required = 1
+card = 1
+relic_name = "Cambios_cartas"
+id = "Cambios_cartas"
+type = 4
+character_type = 0
+starter_relic = false
+tooltip = "Whenever you play 3 skills during your turn, deal 5 damage to all enemies."

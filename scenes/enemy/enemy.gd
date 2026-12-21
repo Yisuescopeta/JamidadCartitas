@@ -24,6 +24,11 @@ var nun_changes=0
 func _ready() -> void:
 	status_handler.status_owner = self
 	
+	var damage_modifier := modifier_handler.get_modifier(Modifier.Type.DMG_DEALT)
+	
+	if damage_modifier:
+		damage_modifier.child_order_changed.connect(update_intent, CONNECT_DEFERRED)
+	
 
 
 func set_current_action(value: EnemyAction) -> void:
