@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://d2m0idpwph1b2"]
+
+[ext_resource type="Script" path="res://characters/warrior/cards/aumenta_bloqueo_y_daño_por_veces_enemigo_movido.gd" id="1_rj8cm"]
+
+[resource]
+script = ExtResource("1_rj8cm")
+id = "warrior_axe_attack"
+type = 2
+rarity = 0
+target = 1
+cost = 0
+costeExtra = 0
+dueno = 0
+exhausts = false
+tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage.[/center]"

@@ -1,7 +1,7 @@
 extends Card
 
 var base_block := 7
-var exhaust_amount := 1
+
 
 func block(modifiers: ModifierHandler) -> int:
 	var battle := modifiers.get_parent().get_parent() as Battle
