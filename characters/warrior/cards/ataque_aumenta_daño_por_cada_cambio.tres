@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_qp0fn")
-id = "warrior_axe_attack"
+id = "ataque_aumenta_daño_por_cada_cambio"
 type = 0
 rarity = 0
 target = 1

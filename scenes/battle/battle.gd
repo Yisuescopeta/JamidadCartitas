@@ -16,6 +16,7 @@ extends Node2D
 }
 var num_changes: int
 var num_changes_per_turn: int =0
+var ayudas_por_turno: int
 
 func _ready() -> void:
 	enemy_handler.child_order_changed.connect(_on_enemies_child_order_changed)
@@ -25,7 +26,7 @@ func _ready() -> void:
 	Events.player_hand_discarded.connect(enemy_handler.start_turn)
 	Events.player_died.connect(_on_player_died)
 	Events.cambiar_enemigo.connect(cambiar_enemigo)
-	
+	Events.card_played.connect(_on_card_played)
 
 
 func start_battle() -> void:
@@ -66,10 +67,14 @@ func cambiar_objetivo_enemigo(enemigo: Enemy) -> void:
 	
 	enemigo.update_intent()
 
+func _on_card_played(carta: Card) -> void:
+	if carta.es_ayuda:
+		ayudas_por_turno += 1
 
 func _on_enemy_turn_ended() -> void:
 	player_handler.start_turn()
 	num_changes_per_turn=0
+	ayudas_por_turno = 0
 	enemy_handler.reset_enemy_actions()
 
 
