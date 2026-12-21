@@ -1,7 +1,7 @@
 extends Relic
 
-@export var change_required := 1
-@export var energia_extra := 1
+@export var change_required := 3
+@export var energy := 1
 
 var relic_ui: RelicUI
 var change_this_turn: int
@@ -32,6 +32,6 @@ func _on_enemy_swich(_enemigo: Enemy) -> void:
 	change_this_turn = 0
 	var run := relic_ui.get_tree().get_first_node_in_group("run")
 	if run:
-		run.character.mana += energia_extra
+		run.character.mana += energy
 		relic_ui.flash()
 	
