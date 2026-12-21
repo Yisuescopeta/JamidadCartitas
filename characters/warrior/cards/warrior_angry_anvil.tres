@@ -11,6 +11,8 @@ type = 1
 rarity = 1
 target = 0
 cost = 1
+costeExtra = 0
+dueno = 0
 exhausts = false
 icon = ExtResource("1_3oe33")
 tooltip_text = "[center]Gain [color=\"0044ff\"]%s[/color] block. Exhaust 1 random card.[/center]"
