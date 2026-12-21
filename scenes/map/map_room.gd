@@ -3,6 +3,7 @@ extends Area2D
 
 signal clicked(room: Room)
 signal selected(room: Room)
+signal room_selected_mirrored(room: Room)
 
 const ICONS := {
 	Room.Type.NOT_ASSIGNED: [null, Vector2.ONE],
@@ -41,6 +42,7 @@ func set_room(new_data: Room) -> void:
 
 func show_selected() -> void:
 	line_2d.modulate = Color.WHITE
+	
 
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
@@ -48,6 +50,8 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 		return
 
 	room.selected = true
+	room.mirror_room.selected=true
+	room_selected_mirrored.emit(room)
 	clicked.emit(room)
 	animation_player.play("select")
 

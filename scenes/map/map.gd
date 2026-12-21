@@ -30,7 +30,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("scroll_down"):
 		camera_2d.position.y += SCROLL_SPEED
 
-	camera_2d.position.y = clamp(camera_2d.position.y, -camera_edge_y, 0)
+	
 
 
 func generate_new_map() -> void:
@@ -59,7 +59,8 @@ func create_map() -> void:
 	
 	# Boss room has no next room but we need to spawn it
 	var middle := floori(MapGenerator.MAP_WIDTH * 0.5)
-	_spawn_room(map_data[MapGenerator.FLOORS-1][middle])
+	_spawn_room(map_data[MapGenerator.FLOORS/2][middle])
+	
 
 	var map_width_pixels := MapGenerator.X_DIST * (MapGenerator.MAP_WIDTH - 1)
 	visuals.position.x = (get_viewport_rect().size.x - map_width_pixels) / 2
@@ -94,10 +95,12 @@ func _spawn_room(room: Room) -> void:
 	new_map_room.room = room
 	new_map_room.clicked.connect(_on_map_room_clicked)
 	new_map_room.selected.connect(_on_map_room_selected)
+	new_map_room.room_selected_mirrored.connect(_on_map_room_mirrored)
 	_connect_lines(room)
 	
 	if room.selected and room.row < floors_climbed:
 		new_map_room.show_selected()
+		
 
 
 func _connect_lines(room: Room) -> void:
@@ -121,3 +124,11 @@ func _on_map_room_selected(room: Room) -> void:
 	last_room = room
 	floors_climbed += 1
 	Events.map_exited.emit(room)
+
+func _on_map_room_mirrored(room: Room) -> void:
+	if room.mirror_room == null:
+		return
+	for map_room: MapRoom in rooms.get_children():
+		if map_room.room == room.mirror_room:
+			map_room.show_selected()
+			break
