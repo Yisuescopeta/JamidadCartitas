@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://crqci45ocjfug"]
+
+[ext_resource type="Script" path="res://characters/warrior/cards/Aplica_debil_ayuda.gd" id="1_xkxpx"]
+
+[resource]
+script = ExtResource("1_xkxpx")
+id = "Aplica_debil_ayuda"
+type = null
+rarity = null
+target = 1
+cost = 1
+costeExtra = 1
+dueno = null
+exhausts = null
+tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage.[/center]"
