@@ -7,7 +7,7 @@ func damage_against(enemigo: Enemy) -> int:
 		return base_damage
 	
 	var estados := enemigo.status_handler
-	if estados._has_status("weak") and estados._has_status("exposed"):
+	if enemigo.status_handler.has_weak_and_exposed():
 		return base_damage + 4
 		
 	return base_damage

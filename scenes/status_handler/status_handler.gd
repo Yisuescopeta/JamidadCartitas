@@ -39,6 +39,11 @@ func add_status(status: Status) -> void:
 		new_status_ui.status = status
 		new_status_ui.status.status_applied.connect(_on_status_applied)
 		new_status_ui.status.initialize_status(status_owner)
+		
+		if status_owner is Enemy and status.id in ["weak", "exposed"]:
+			if has_weak_and_exposed():
+				Events.enemy_weak_and_exposed.emit(status_owner)
+		
 		return
 
 	# If it's unique and we already have it, we can return
@@ -54,6 +59,10 @@ func add_status(status: Status) -> void:
 	if status.stack_type == Status.StackType.INTENSITY:
 		_get_status(status.id).stacks += status.stacks
 	
+
+func has_weak_and_exposed() -> bool:
+	return _has_status("weak") and _has_status("exposed")
+
 
 func _has_status(id: String) -> bool:
 	for status_ui: StatusUI in get_children():

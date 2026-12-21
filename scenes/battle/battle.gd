@@ -60,6 +60,8 @@ func cambiar_objetivo_enemigo(enemigo: Enemy) -> void:
 		enemigo.enemy_action_picker.target = $Player2
 	else:
 		enemigo.enemy_action_picker.target = $Player
+	
+	enemigo.update_intent()
 
 
 func _on_enemy_turn_ended() -> void:
