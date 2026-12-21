@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://clgij30s62hvl"]
+
+[ext_resource type="Script" path="res://characters/warrior/cards/aumenta_bloqueo_por_cada_cambio.gd" id="1_lifmo"]
+
+[resource]
+script = ExtResource("1_lifmo")
+id = "aumenta_bloqueo_por_cada_cambio"
+type = 1
+rarity = 0
+target = 4
+cost = 1
+costeExtra = 0
+dueno = 0
+exhausts = false
+tooltip_text = "[center]Gain [color=\"0044ff\"]%s[/color] block. Exhaust 1 random card.[/center]"
