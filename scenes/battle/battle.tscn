@@ -30,73 +30,73 @@ size = Vector2(256, 45.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_thfjv"]
 size = Vector2(255, 3)
 
-[node name="Battle" type="Node2D" unique_id=1218203650]
+[node name="Battle" type="Node2D"]
 script = ExtResource("1_4s751")
 char_stats = ExtResource("4_fwb8a")
 music = ExtResource("3_nuoky")
 metadata/_edit_lock_ = true
 
-[node name="PosicionEnemigoA" type="Marker2D" parent="." unique_id=342261967]
+[node name="PosicionEnemigoA" type="Marker2D" parent="."]
 
-[node name="PosicionEnemigoB" type="Marker2D" parent="." unique_id=244151731]
+[node name="PosicionEnemigoB" type="Marker2D" parent="."]
 position = Vector2(0, -41)
 
-[node name="Background" type="Sprite2D" parent="." unique_id=2109381583]
+[node name="Background" type="Sprite2D" parent="."]
 modulate = Color(0.321569, 0.321569, 0.321569, 1)
 texture = ExtResource("1_ybkl6")
 centered = false
 metadata/_edit_lock_ = true
 
-[node name="CardDropAreaArriba" type="Area2D" parent="." unique_id=1041374335]
+[node name="CardDropAreaArriba" type="Area2D" parent="."]
 collision_layer = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CardDropAreaArriba" unique_id=584244783]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CardDropAreaArriba"]
 position = Vector2(128, 30)
 shape = SubResource("RectangleShape2D_xyg5u")
 debug_color = Color(0, 0.6, 0.701961, 0.117647)
 
-[node name="CardDropAreaAbajo" type="Area2D" parent="." unique_id=855986310]
+[node name="CardDropAreaAbajo" type="Area2D" parent="."]
 collision_layer = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CardDropAreaAbajo" unique_id=417669650]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CardDropAreaAbajo"]
 position = Vector2(128, 78.75)
 shape = SubResource("RectangleShape2D_xyg5u")
 debug_color = Color(0, 0.6, 0.701961, 0.117647)
 
-[node name="EnemyHandler" type="Node2D" parent="." unique_id=172820672]
+[node name="EnemyHandler" type="Node2D" parent="."]
 script = ExtResource("4_41vpn")
 
-[node name="BatEnemy" parent="EnemyHandler" unique_id=658498912 instance=ExtResource("2_02s5s")]
+[node name="BatEnemy" parent="EnemyHandler" instance=ExtResource("2_02s5s")]
 position = Vector2(166, 68)
 stats = ExtResource("8_d4c2d")
 
-[node name="CrabEnemy" parent="EnemyHandler" unique_id=1017153201 instance=ExtResource("2_02s5s")]
+[node name="CrabEnemy" parent="EnemyHandler" instance=ExtResource("2_02s5s")]
 position = Vector2(197, 86)
 stats = ExtResource("5_5flmk")
 
-[node name="BatEnemy2" parent="EnemyHandler" unique_id=458231007 instance=ExtResource("2_02s5s")]
+[node name="BatEnemy2" parent="EnemyHandler" instance=ExtResource("2_02s5s")]
 position = Vector2(226, 68)
 stats = ExtResource("8_d4c2d")
 
-[node name="Player" parent="." unique_id=431091419 instance=ExtResource("3_dpj45")]
+[node name="Player" parent="." instance=ExtResource("3_dpj45")]
 position = Vector2(43, 77)
 stats = ExtResource("4_fwb8a")
 
-[node name="Player2" parent="." unique_id=1399720629 instance=ExtResource("3_dpj45")]
+[node name="Player2" parent="." instance=ExtResource("3_dpj45")]
 position = Vector2(43, 30)
 stats = ExtResource("10_t3pqh")
 
-[node name="CardTargetSelector" parent="." unique_id=98205216 instance=ExtResource("3_vyv1n")]
+[node name="CardTargetSelector" parent="." instance=ExtResource("3_vyv1n")]
 
-[node name="PlayerHandler" type="Node" parent="." unique_id=1236881289 node_paths=PackedStringArray("player", "hand") groups=["player_handler"]]
+[node name="PlayerHandler" type="Node" parent="." node_paths=PackedStringArray("player", "hand") groups=["player_handler"]]
 script = ExtResource("8_3di7i")
 player = NodePath("../Player")
 hand = NodePath("../BattleUI/Hand")
 
-[node name="BattleUI" type="CanvasLayer" parent="." unique_id=376969828 groups=["ui_layer"]]
+[node name="BattleUI" type="CanvasLayer" parent="." groups=["ui_layer"]]
 script = ExtResource("7_18vit")
 
-[node name="Hand" type="HBoxContainer" parent="BattleUI" unique_id=744586959 node_paths=PackedStringArray("player")]
+[node name="Hand" type="HBoxContainer" parent="BattleUI" node_paths=PackedStringArray("player")]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -112,17 +112,17 @@ alignment = 1
 script = ExtResource("2_uaw60")
 player = NodePath("../../Player")
 
-[node name="ManaUI" parent="BattleUI" unique_id=1264307412 instance=ExtResource("11_2vu01")]
+[node name="ManaUI" parent="BattleUI" instance=ExtResource("11_2vu01")]
 offset_top = -42.0
 offset_bottom = -24.0
 
-[node name="Tooltip" parent="BattleUI" unique_id=2009220645 instance=ExtResource("12_qx741")]
+[node name="Tooltip" parent="BattleUI" instance=ExtResource("12_qx741")]
 offset_left = 51.0
 offset_top = 104.0
 offset_right = 124.0
 offset_bottom = 140.0
 
-[node name="EndTurnButton" type="Button" parent="BattleUI" unique_id=1674134940]
+[node name="EndTurnButton" type="Button" parent="BattleUI"]
 unique_name_in_owner = true
 anchors_preset = 3
 anchor_left = 1.0
@@ -140,7 +140,7 @@ disabled = true
 text = "ACABAR
 TURNO"
 
-[node name="DrawPileButton" parent="BattleUI" unique_id=1843665941 node_paths=PackedStringArray("counter") instance=ExtResource("17_djv03")]
+[node name="DrawPileButton" parent="BattleUI" node_paths=PackedStringArray("counter") instance=ExtResource("17_djv03")]
 unique_name_in_owner = true
 anchors_preset = 2
 anchor_top = 1.0
@@ -152,7 +152,7 @@ offset_bottom = -4.0
 grow_vertical = 0
 counter = NodePath("Counter")
 
-[node name="Counter" type="Label" parent="BattleUI/DrawPileButton" unique_id=1292733978]
+[node name="Counter" type="Label" parent="BattleUI/DrawPileButton"]
 layout_mode = 0
 offset_left = 10.0
 offset_top = 12.0
@@ -161,7 +161,7 @@ offset_bottom = 18.0
 text = "99"
 horizontal_alignment = 1
 
-[node name="DiscardPileButton" parent="BattleUI" unique_id=1347510135 node_paths=PackedStringArray("counter") instance=ExtResource("17_djv03")]
+[node name="DiscardPileButton" parent="BattleUI" node_paths=PackedStringArray("counter") instance=ExtResource("17_djv03")]
 unique_name_in_owner = true
 anchors_preset = 3
 anchor_left = 1.0
@@ -177,7 +177,7 @@ grow_vertical = 0
 texture_normal = ExtResource("18_g47ei")
 counter = NodePath("Counter")
 
-[node name="Counter" type="Label" parent="BattleUI/DiscardPileButton" unique_id=787464484]
+[node name="Counter" type="Label" parent="BattleUI/DiscardPileButton"]
 layout_mode = 0
 offset_left = -3.0
 offset_top = 12.0
@@ -186,11 +186,11 @@ offset_bottom = 18.0
 text = "99"
 horizontal_alignment = 1
 
-[node name="RedFlash" type="CanvasLayer" parent="." unique_id=1738004854]
+[node name="RedFlash" type="CanvasLayer" parent="."]
 layer = 2
 script = ExtResource("15_qvh8t")
 
-[node name="ColorRect" type="ColorRect" parent="RedFlash" unique_id=580712565]
+[node name="ColorRect" type="ColorRect" parent="RedFlash"]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -202,36 +202,36 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(1, 0.443137, 0.443137, 0)
 
-[node name="Timer" type="Timer" parent="RedFlash" unique_id=813701649]
+[node name="Timer" type="Timer" parent="RedFlash"]
 wait_time = 0.1
 one_shot = true
 
-[node name="BattleOverLayer" type="CanvasLayer" parent="." unique_id=2059534227]
+[node name="BattleOverLayer" type="CanvasLayer" parent="."]
 layer = 2
 
-[node name="BattleOverPanel" parent="BattleOverLayer" unique_id=2057372306 instance=ExtResource("17_xrby7")]
+[node name="BattleOverPanel" parent="BattleOverLayer" instance=ExtResource("17_xrby7")]
 visible = false
 
-[node name="CardPileViews" type="CanvasLayer" parent="." unique_id=731402894]
+[node name="CardPileViews" type="CanvasLayer" parent="."]
 layer = 4
 
-[node name="DrawPileView" parent="CardPileViews" unique_id=1032507676 instance=ExtResource("21_rnul2")]
+[node name="DrawPileView" parent="CardPileViews" instance=ExtResource("21_rnul2")]
 unique_name_in_owner = true
 visible = false
 
-[node name="DiscardPileView" parent="CardPileViews" unique_id=1854287903 instance=ExtResource("21_rnul2")]
+[node name="DiscardPileView" parent="CardPileViews" instance=ExtResource("21_rnul2")]
 unique_name_in_owner = true
 visible = false
 
-[node name="StatusViewLayer" type="CanvasLayer" parent="." unique_id=1821776485]
+[node name="StatusViewLayer" type="CanvasLayer" parent="."]
 layer = 4
 
-[node name="StatusView" parent="StatusViewLayer" unique_id=731197346 instance=ExtResource("22_kfjwu")]
+[node name="StatusView" parent="StatusViewLayer" instance=ExtResource("22_kfjwu")]
 visible = false
 
-[node name="Separacion" type="Node2D" parent="." unique_id=1154610202]
+[node name="Separacion" type="Node2D" parent="."]
 position = Vector2(106, 120)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Separacion" unique_id=1418188154]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Separacion"]
 position = Vector2(22, -65.5)
 shape = SubResource("RectangleShape2D_thfjv")

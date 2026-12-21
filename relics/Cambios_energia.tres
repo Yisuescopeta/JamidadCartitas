@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://8jrhu67cqa43"]
+
+[ext_resource type="Script" path="res://relics/Cambios_energia.gd" id="1_46j0h"]
+
+[resource]
+script = ExtResource("1_46j0h")
+skills_required = 3
+damage = 5
+relic_name = "Cambios_energia"
+id = "Cambios_energia"
+type = 4
+character_type = 0
+starter_relic = false
+tooltip = "Whenever you play 3 skills during your turn, deal 5 damage to all enemies."
