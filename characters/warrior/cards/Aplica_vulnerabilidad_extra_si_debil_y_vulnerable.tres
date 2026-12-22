@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://bexkjjcc0gv51"]
+
+[ext_resource type="Script" path="res://characters/warrior/cards/Aplica_vulnerabilidad_extra_si_debil_y_vulnerable.gd" id="1_6cl62"]
+
+[resource]
+script = ExtResource("1_6cl62")
+id = "Aplica_vulnerabilidad_si_debil__vulnerable"
+type = 1
+rarity = 0
+target = 1
+cost = 1
+costeExtra = 1
+dueno = 1
+exhausts = false
+tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage.[/center]"
