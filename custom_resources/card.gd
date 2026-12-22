@@ -28,6 +28,14 @@ const RARITY_COLORS := {
 @export_multiline var tooltip_text: String
 @export var sound: AudioStream
 
+var propietario: Player = null
+var aliado_ayudado: Player = null
+
+
+var es_ayuda: bool:
+	get:
+		return is_instance_valid(aliado_ayudado)
+
 
 func is_single_targeted() -> bool:
 	return target == Target.SINGLE_ENEMY
@@ -52,15 +60,26 @@ func _get_targets(targets: Array[Node]) -> Array[Node]:
 			return []
 
 
-func play(targets: Array[Node],char_stats: CharacterStats,modifiers: ModifierHandler,aliado: Player = null) -> bool:
+func play(targets: Array[Node], char_stats: CharacterStats, modifiers: ModifierHandler, aliado: Player = null) -> bool:
+	propietario = null
+	aliado_ayudado = null
 	var coste_total := cost + costeExtra
+	
 
 	if aliado != null:
 		var batalla := aliado.get_parent() as Battle
-		if batalla != null and aliado == batalla.jugador_por_propietario.get(dueno):
-			coste_total = cost
+
+		if batalla != null:
+			propietario = batalla.jugador_por_propietario.get(dueno)
+
+			if aliado == propietario:
+				coste_total = cost
+			elif propietario != null:
+				aliado_ayudado = aliado
 
 	if char_stats.mana < coste_total:
+		propietario = null
+		aliado_ayudado = null
 		return false
 
 	Events.card_played.emit(self)

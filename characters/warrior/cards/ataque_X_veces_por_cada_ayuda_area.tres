@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://dtw6eah0eacn2"]
+
+[ext_resource type="Script" path="res://characters/warrior/cards/ataque_X_veces_por_cada_ayuda_area.gd" id="1_6541p"]
+
+[resource]
+script = ExtResource("1_6541p")
+id = "ataque_X_veces_por_cada_ayuda"
+type = 0
+rarity = 0
+target = 2
+cost = 0
+costeExtra = 0
+dueno = 0
+exhausts = false
+tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage.[/center]"
