@@ -5,6 +5,7 @@ const ARROW_OFFSET := 5
 const WHITE_SPRITE_MATERIAL := preload("res://art/white_sprite_material.tres")
 
 @export var stats: EnemyStats : set = set_enemy_stats
+@export var escudo_frontal := false
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var arrow: Sprite2D = $Arrow
@@ -18,6 +19,7 @@ var esta_en_b := false
 var enemy_action_picker: EnemyActionPicker
 var current_action: EnemyAction : set = set_current_action
 var num_changes=0
+
 
 
 
@@ -80,6 +82,9 @@ func update_enemy() -> void:
 		await ready
 	
 	sprite_2d.texture = stats.art
+	if escudo_frontal:
+		sprite_2d.flip_h = not esta_en_b
+	
 	arrow.position = Vector2.RIGHT * (sprite_2d.get_rect().size.x / 2 + ARROW_OFFSET)
 	setup_ai()
 	update_stats()
@@ -103,22 +108,42 @@ func do_turn() -> void:
 func take_damage(damage: int, which_modifier: Modifier.Type) -> void:
 	if stats.health <= 0:
 		return
-	
+
+	var golpe := modifier_handler.get_modified_value(damage, which_modifier)
+
+	if escudo_frontal:
+		var vida_antes := stats.health
+		stats.take_damage(golpe)
+
+		if stats.health == vida_antes:
+			return
+
+		if stats.health > 0:
+			Events.cambiar_enemigo.emit(self)
+
 	sprite_2d.material = WHITE_SPRITE_MATERIAL
-	var modified_damage := modifier_handler.get_modified_value(damage, which_modifier)
-	
+
 	var tween := create_tween()
-	tween.tween_callback(Shaker.shake.bind(self, 16, 0.15))
-	tween.tween_callback(stats.take_damage.bind(modified_damage))
+
+	tween.tween_callback(
+		Shaker.shake.bind(sprite_2d if escudo_frontal else self, 16, 0.15)
+	)
+
+	if not escudo_frontal:
+		tween.tween_callback(stats.take_damage.bind(golpe))
+
 	tween.tween_interval(0.17)
 
 	tween.finished.connect(
 		func():
 			sprite_2d.material = null
+
 			if stats.health <= 0:
-				Events.enemy_died.emit(self)
-				queue_free()
-			else:
+				if not is_queued_for_deletion():
+					Events.enemy_died.emit(self)
+					queue_free()
+
+			elif not escudo_frontal:
 				Events.cambiar_enemigo.emit(self)
 	)
 	
