@@ -17,7 +17,7 @@ const WHITE_SPRITE_MATERIAL := preload("res://art/white_sprite_material.tres")
 var esta_en_b := false
 var enemy_action_picker: EnemyActionPicker
 var current_action: EnemyAction : set = set_current_action
-var nun_changes=0
+var num_changes=0
 
 
 

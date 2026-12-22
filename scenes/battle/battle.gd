@@ -55,7 +55,7 @@ func cambiar_enemigo(enemigo: Enemy) -> void:
 
 	enemigo.global_position = destino.global_position + enemigo.posicion_inicial
 	enemigo.esta_en_b = not enemigo.esta_en_b
-	enemigo.nun_changes+=1
+	enemigo.num_changes+=1
 	cambiar_objetivo_enemigo(enemigo)
 
 func cambiar_objetivo_enemigo(enemigo: Enemy) -> void:
