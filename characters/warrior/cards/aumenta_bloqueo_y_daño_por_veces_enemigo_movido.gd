@@ -25,7 +25,7 @@ func apply_effects(targets: Array[Node], _modifiers: ModifierHandler) -> void:
 		var enemy := target as Enemy
 		if enemy == null:
 			continue
-		block_effect.amount = enemy.nun_changes
+		block_effect.amount = enemy.num_changes
 		damage_effect.amount = base_dmg
 		block_effect.sound = sound
 		damage_effect.sound = sound

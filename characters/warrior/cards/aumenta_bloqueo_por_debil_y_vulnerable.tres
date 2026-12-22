@@ -9,7 +9,7 @@ type = 1
 rarity = 0
 target = 4
 cost = 1
-costeExtra = 0
+costeExtra = 1
 dueno = 0
 exhausts = false
 tooltip_text = "[center]Gain [color=\"0044ff\"]%s[/color] block. Exhaust 1 random card.[/center]"
