@@ -50,8 +50,10 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 		return
 
 	room.selected = true
-	room.mirror_room.selected=true
-	room_selected_mirrored.emit(room)
+	if room.mirror_room != null:
+		room.mirror_room.selected = true
+		room_selected_mirrored.emit(room)
+	
 	clicked.emit(room)
 	animation_player.play("select")
 
