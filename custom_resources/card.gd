@@ -31,6 +31,7 @@ const RARITY_COLORS := {
 var propietario: Player = null
 var aliado_ayudado: Player = null
 
+
 var es_ayuda: bool:
 	get:
 		return is_instance_valid(aliado_ayudado)
@@ -63,6 +64,7 @@ func play(targets: Array[Node], char_stats: CharacterStats, modifiers: ModifierH
 	propietario = null
 	aliado_ayudado = null
 	var coste_total := cost + costeExtra
+	
 
 	if aliado != null:
 		var batalla := aliado.get_parent() as Battle

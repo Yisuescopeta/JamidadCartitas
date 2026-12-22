@@ -1,8 +1,8 @@
 extends Card
 
-var base_damage := 5 
+var base_damage := 2 
 
-func damage(modifiers: ModifierHandler) -> int:
+func numero_de_golpes(modifiers: ModifierHandler) -> int:
 	var battle := modifiers.get_parent().get_parent() as Battle
 	return battle.ayudas_por_turno
 
@@ -12,19 +12,30 @@ func get_default_tooltip() -> String:
 
 
 func get_updated_tooltip(player_modifiers: ModifierHandler, enemy_modifiers: ModifierHandler) -> String:
-	var modified_dmg := player_modifiers.get_modified_value(damage(player_modifiers )* base_damage, Modifier.Type.DMG_DEALT)
+	var modified_dmg := player_modifiers.get_modified_value(numero_de_golpes(player_modifiers )* base_damage, Modifier.Type.DMG_DEALT)
 
 	if enemy_modifiers:
 		modified_dmg = enemy_modifiers.get_modified_value(modified_dmg, Modifier.Type.DMG_TAKEN)
 		
 	return tooltip_text % modified_dmg
 
-
 func apply_effects(targets: Array[Node], modifiers: ModifierHandler) -> void:
-	
-	for i in range(damage(modifiers)):
-		var damage_effect := DamageEffect.new()
-		damage_effect.amount = modifiers.get_modified_value(base_damage, Modifier.Type.DMG_DEALT)
-		damage_effect.sound = sound
-		damage_effect.execute(targets)
+	if targets.is_empty():
+		return
+
+	var enemigo := targets[0] as Enemy
+	var golpes := numero_de_golpes(modifiers)
+
+	var efecto := DamageEffect.new()
+	efecto.amount = modifiers.get_modified_value(base_damage, Modifier.Type.DMG_DEALT)
+	efecto.sound = sound
+
+	for i in range(golpes):
+		if not is_instance_valid(enemigo) or enemigo.stats.health <= 0:
+			break
+
+		efecto.execute([enemigo])
+
+		if i < golpes - 1:
+			await enemigo.get_tree().create_timer(0.25, false).timeout
 	
