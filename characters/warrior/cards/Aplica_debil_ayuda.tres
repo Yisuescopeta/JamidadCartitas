@@ -5,11 +5,11 @@
 [resource]
 script = ExtResource("1_xkxpx")
 id = "Aplica_debil_ayuda"
-type = null
-rarity = null
+type = 0
+rarity = 0
 target = 1
 cost = 1
 costeExtra = 1
-dueno = null
-exhausts = null
+dueno = 0
+exhausts = false
 tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage.[/center]"

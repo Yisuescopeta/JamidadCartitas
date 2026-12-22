@@ -46,6 +46,8 @@ func start_turn() -> void:
 
 func _start_next_enemy_turn() -> void:
 	if acting_enemies.is_empty():
+		_reset_temporary_weak_modifiers()
+		_reset_temporary_exposed_modifiers()
 		Events.enemy_turn_ended.emit()
 		return
 	
@@ -76,3 +78,22 @@ func _on_enemy_action_completed(enemy: Enemy) -> void:
 func _on_player_hand_drawn() -> void:
 	for enemy: Enemy in get_children():
 		enemy.update_intent()
+
+func _reset_temporary_weak_modifiers() -> void:
+	for enemy: Enemy in get_children():
+		if not is_instance_valid(enemy) or enemy.status_handler == null:
+			continue
+		var all_statuses: Array = enemy.status_handler._get_all_statuses()
+		for status: Status in enemy.status_handler._get_all_statuses(): 
+			if status is WeakStatus:
+				(status as WeakStatus).reset_modifier()
+
+func _reset_temporary_exposed_modifiers() -> void:
+	for enemy: Enemy in get_children():
+		if not is_instance_valid(enemy) or enemy.status_handler == null:
+			continue
+		var all_statuses: Array = enemy.status_handler._get_all_statuses()
+		for status: Status in enemy.status_handler._get_all_statuses(): 
+			if status is ExposedStatus:
+				(status as ExposedStatus).reset_modifier()
+	
