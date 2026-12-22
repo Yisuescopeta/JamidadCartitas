@@ -8,3 +8,4 @@
 [node name="Enemy" parent="." instance=ExtResource("1_1rrjk")]
 position = Vector2(207, 76)
 stats = ExtResource("2_nawdm")
+escudo_frontal = true

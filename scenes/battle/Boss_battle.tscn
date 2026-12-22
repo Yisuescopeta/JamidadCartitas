@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3 uid="uid://bop0f81r4j8bp"]
+
+[ext_resource type="PackedScene" uid="uid://cahno8aso5net" path="res://scenes/battle/battle.tscn" id="1_ee0ls"]
+[ext_resource type="Script" path="res://scenes/battle/boss_battle.gd" id="2_3cvg5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0iwwo"]
+size = Vector2(135.5, 90.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6u4dr"]
+size = Vector2(135.5, 90.75)
+
+[node name="Battle" instance=ExtResource("1_ee0ls")]
+script = ExtResource("2_3cvg5")
+char_stats = null
+music = null
+
+[node name="CollisionShape2D" parent="CardDropAreaArriba" index="0"]
+position = Vector2(188, 45)
+shape = SubResource("RectangleShape2D_0iwwo")
+
+[node name="CollisionShape2D" parent="CardDropAreaAbajo" index="0"]
+position = Vector2(52, 45)
+shape = SubResource("RectangleShape2D_6u4dr")
+
+[node name="EnemyHandler" parent="." index="5"]
+position = Vector2(-74, 0)
+
+[node name="Player2" parent="." index="7"]
+position = Vector2(218, 77)
+
+[node name="Sprite2D" parent="Player2" index="0"]
+flip_h = true
+
+[editable path="Player2"]

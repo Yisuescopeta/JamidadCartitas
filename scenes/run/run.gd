@@ -2,6 +2,7 @@ class_name Run
 extends Node
 
 const BATTLE_SCENE := preload("res://scenes/battle/battle.tscn")
+const BATTLE_SCENE_BOSS := preload("res://scenes/battle/Boss_battle.tscn")
 const BATTLE_REWARD_SCENE := preload("res://scenes/battle_reward/battle_reward.tscn")
 const CAMPFIRE_SCENE := preload("res://scenes/campfire/campfire.tscn")
 const SHOP_SCENE := preload("res://scenes/shop/shop.tscn")
@@ -57,7 +58,7 @@ func _start_run() -> void:
 	_setup_top_bar()
 	
 	map.generate_new_map()
-	map.unlock_floor(0)
+	map.unlock_floor(14)
 	
 	save_data = SaveGame.new()
 	_save_run(true)
@@ -158,11 +159,17 @@ func _show_regular_battle_rewards() -> void:
 
 
 func _on_battle_room_entered(room: Room) -> void:
-	var battle_scene: Battle = _change_view(BATTLE_SCENE) as Battle
+	var scene: PackedScene = BATTLE_SCENE
+	
+	if room.type == Room.Type.BOSS:
+		scene = BATTLE_SCENE_BOSS
+	
+	var battle_scene: Battle = _change_view(scene) as Battle
 	battle_scene.char_stats = character
 	battle_scene.battle_stats = room.battle_stats
 	battle_scene.relics = relic_handler
 	battle_scene.start_battle()
+
 
 
 func _on_treasure_room_entered() -> void:
@@ -203,7 +210,7 @@ func _on_event_room_entered(room: Room) -> void:
 
 
 func _on_battle_won() -> void:
-	if map.floors_climbed == MapGenerator.FLOORS:
+	if map.last_room.type == Room.Type.BOSS:
 		var win_screen := _change_view(WIN_SCREEN_SCENE) as WinScreen
 		win_screen.character = character
 		SaveGame.delete_data()

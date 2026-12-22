@@ -84,12 +84,14 @@ func play(targets: Array[Node], char_stats: CharacterStats, modifiers: ModifierH
 
 	Events.card_played.emit(self)
 	char_stats.mana -= coste_total
+	var anterior := DamageEffect.origen_carta
+	DamageEffect.origen_carta = aliado
 
 	if is_single_targeted():
 		apply_effects(targets, modifiers)
 	else:
 		apply_effects(_get_targets(targets), modifiers)
-
+	DamageEffect.origen_carta = anterior
 	return true
 
 

@@ -4,6 +4,27 @@ extends CardState
 func enter() -> void:
 	var aliado := aliado_bajo_el_cursor()
 
+	var capa_batalla := get_tree().get_first_node_in_group("ui_layer")
+	var batalla_boss: BossBattle = null
+
+	if capa_batalla:
+		batalla_boss = capa_batalla.get_parent() as BossBattle
+
+	
+	if batalla_boss != null and card_ui.card.target in [
+		Card.Target.SINGLE_ENEMY,
+		Card.Target.ALL_ENEMIES
+	]:
+		var boss := batalla_boss.obtener_boss()
+		aliado = batalla_boss.obtener_atacante()
+
+		if aliado == null or boss == null:
+			return
+
+		card_ui.targets.clear()
+		card_ui.targets.append(boss)
+
+	
 	if card_ui.card.target == Card.Target.ALIADO_CARTA_DROPEADA:
 		if aliado == null:
 			return
@@ -27,8 +48,10 @@ func enter() -> void:
 func post_enter() -> void:
 	transition_requested.emit(self, CardState.State.BASE)
 
+
 func aliado_bajo_el_cursor() -> Player:
 	var capa_batalla := get_tree().get_first_node_in_group("ui_layer")
+
 	if capa_batalla == null:
 		return null
 
@@ -48,4 +71,5 @@ func aliado_bajo_el_cursor() -> Player:
 func cursor_dentro_de(colision: CollisionShape2D) -> bool:
 	var forma := colision.shape as RectangleShape2D
 	var limites := Rect2(-forma.size * 0.5, forma.size)
+
 	return limites.has_point(colision.get_local_mouse_position())
