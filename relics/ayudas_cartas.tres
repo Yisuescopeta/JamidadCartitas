@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_3yky8")
-help_required = 1
+help_required = 3
 card = 1
 relic_name = "ayudas_cartas"
 id = "ayudas_cartas"
