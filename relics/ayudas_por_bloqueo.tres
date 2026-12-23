@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://cimqkchmn2tcx"]
+
+[ext_resource type="Script" path="res://relics/ayudas_por_bloqueo.gd" id="1_bgq5p"]
+
+[resource]
+script = ExtResource("1_bgq5p")
+block_bonus = 3
+relic_name = "ayudas_por_bloqueo"
+id = "ayudas_por_bloqueo"
+type = 4
+character_type = 0
+starter_relic = false
+tooltip = "prueba"

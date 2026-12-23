@@ -1,14 +1,19 @@
-[gd_resource type="Resource" script_class="CardPile" load_steps=9 format=3 uid="uid://cvtaueeo0j5q0"]
+[gd_resource type="Resource" script_class="CardPile" load_steps=14 format=3 uid="uid://cvtaueeo0j5q0"]
 
 [ext_resource type="Script" path="res://custom_resources/card.gd" id="1_mvjqp"]
-[ext_resource type="Resource" uid="uid://c8g8a5tx1sr2p" path="res://characters/warrior/cards/warrior_true_strength.tres" id="2_tiw7p"]
+[ext_resource type="Resource" uid="uid://crqci45ocjfug" path="res://characters/warrior/cards/Aplica_debil_ayuda.tres" id="2_37xc1"]
+[ext_resource type="Resource" uid="uid://cjrv50c5tvvwk" path="res://characters/warrior/cards/Aplica_debil_extra_si_debil_y_vulnerable.tres" id="3_hyfke"]
 [ext_resource type="Resource" uid="uid://d20gx8xpmgpdi" path="res://characters/warrior/cards/warrior_big_slam.tres" id="3_me2gc"]
-[ext_resource type="Resource" uid="uid://n3va254ct6b3" path="res://characters/warrior/cards/warrior_slash.tres" id="4_tflme"]
-[ext_resource type="Resource" uid="uid://cjmd5p8y455xc" path="res://characters/warrior/cards/warrior_trickster.tres" id="5_qxe6q"]
-[ext_resource type="Resource" uid="uid://cedsow628sq3y" path="res://characters/warrior/cards/warrior_sharp_knife.tres" id="6_hp38u"]
-[ext_resource type="Resource" uid="uid://bcmktyqt2d7cm" path="res://characters/warrior/cards/warrior_angry_anvil.tres" id="7_3owcx"]
+[ext_resource type="Resource" uid="uid://dgmt1mi0fiplh" path="res://characters/warrior/cards/Aplica_vulnerabilidad_ayuda.gd.tres" id="4_k0sjy"]
+[ext_resource type="Resource" uid="uid://cnvi1dg4ya203" path="res://characters/warrior/cards/ataque+damage_enemigo_devil_Y_vulnerable .tres" id="5_1tyso"]
+[ext_resource type="Resource" uid="uid://ch0yjaq4v3y8p" path="res://characters/warrior/cards/ataque_aumenta_daño_por_cada_cambio.tres" id="6_u57im"]
+[ext_resource type="Resource" uid="uid://6bw6ecr5kxla" path="res://characters/warrior/cards/ataque_daño_por_enemigo_movido.tres" id="7_xhxcs"]
 [ext_resource type="Script" path="res://custom_resources/card_pile.gd" id="8_58oyg"]
+[ext_resource type="Resource" uid="uid://bg85letpxeqjn" path="res://characters/warrior/cards/Ataque_si_ayuda_bloqueo.tres" id="8_pnyg1"]
+[ext_resource type="Resource" uid="uid://ddok7pkr4nwm" path="res://characters/warrior/cards/ataque_X_veces_por_cada_ayuda.gd.tres" id="9_nvhlj"]
+[ext_resource type="Resource" uid="uid://d2m0idpwph1b2" path="res://characters/warrior/cards/aumenta_bloqueo_y_daño_por_veces_enemigo_movido.tres" id="10_v3nwk"]
+[ext_resource type="Resource" uid="uid://coyby0ekjwdjy" path="res://characters/warrior/cards/robar_por_vulnable.tres" id="11_lbj4y"]
 
 [resource]
 script = ExtResource("8_58oyg")
-cards = Array[ExtResource("1_mvjqp")]([ExtResource("2_tiw7p"), ExtResource("2_tiw7p"), ExtResource("3_me2gc"), ExtResource("3_me2gc"), ExtResource("3_me2gc"), ExtResource("3_me2gc"), ExtResource("4_tflme"), ExtResource("4_tflme"), ExtResource("4_tflme"), ExtResource("4_tflme"), ExtResource("5_qxe6q"), ExtResource("5_qxe6q"), ExtResource("5_qxe6q"), ExtResource("6_hp38u"), ExtResource("6_hp38u"), ExtResource("6_hp38u"), ExtResource("7_3owcx"), ExtResource("7_3owcx"), ExtResource("7_3owcx")])
+cards = Array[ExtResource("1_mvjqp")]([ExtResource("2_37xc1"), ExtResource("3_hyfke"), ExtResource("4_k0sjy"), ExtResource("5_1tyso"), ExtResource("6_u57im"), ExtResource("7_xhxcs"), ExtResource("8_pnyg1"), ExtResource("9_nvhlj"), ExtResource("10_v3nwk"), ExtResource("11_lbj4y"), ExtResource("3_me2gc")])
