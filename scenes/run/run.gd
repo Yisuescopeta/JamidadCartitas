@@ -58,7 +58,7 @@ func _start_run() -> void:
 	_setup_top_bar()
 	
 	map.generate_new_map()
-	map.unlock_floor(14)
+	map.unlock_floor(0)
 	
 	save_data = SaveGame.new()
 	_save_run(true)
@@ -155,7 +155,8 @@ func _show_regular_battle_rewards() -> void:
 	reward_scene.character_stats = character
 
 	reward_scene.add_gold_reward(map.last_room.battle_stats.roll_gold_reward())
-	reward_scene.add_card_reward()
+	reward_scene.add_card_reward(character.draftable_cardsArriba, Card.Propietario.ARRIBA)
+	reward_scene.add_card_reward(character.draftable_cardsAbajo, Card.Propietario.ABAJO)
 
 
 func _on_battle_room_entered(room: Room) -> void:

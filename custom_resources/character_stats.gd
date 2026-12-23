@@ -8,7 +8,8 @@ extends Stats
 
 @export_group("Gameplay Data")
 @export var starting_deck: CardPile
-@export var draftable_cards: CardPile
+@export var draftable_cardsArriba: CardPile
+@export var draftable_cardsAbajo: CardPile
 @export var cards_per_turn: int
 @export var max_mana: int
 @export var starting_relic: Relic

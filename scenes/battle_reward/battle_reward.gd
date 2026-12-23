@@ -35,11 +35,19 @@ func add_gold_reward(amount: int) -> void:
 	rewards.add_child.call_deferred(gold_reward)
 
 
-func add_card_reward() -> void:
+func add_card_reward(lista: CardPile, dueno: Card.Propietario) -> void:
+	if not lista or lista.empty():
+		return
+
 	var card_reward := REWARD_BUTTON.instantiate() as RewardButton
 	card_reward.reward_icon = CARD_ICON
-	card_reward.reward_text = CARD_TEXT
-	card_reward.pressed.connect(_show_card_rewards)
+
+	if dueno == Card.Propietario.ARRIBA:
+		card_reward.reward_text = "Carta de arriba"
+	else:
+		card_reward.reward_text = "Carta de abajo"
+
+	card_reward.pressed.connect(_show_card_rewards.bind(lista, dueno))
 	rewards.add_child.call_deferred(card_reward)
 
 
@@ -54,25 +62,33 @@ func add_relic_reward(relic: Relic) -> void:
 	rewards.add_child.call_deferred(relic_reward)
 
 
-func _show_card_rewards() -> void:
+func _show_card_rewards(lista: CardPile, dueno: Card.Propietario) -> void:
 	if not run_stats or not character_stats:
 		return
-	
+
 	var card_rewards := CARD_REWARDS.instantiate() as CardRewards
 	add_child(card_rewards)
 	card_rewards.card_reward_selected.connect(_on_card_reward_taken)
-	
+
 	var card_reward_array: Array[Card] = []
-	var available_cards: Array[Card] = character_stats.draftable_cards.duplicate_cards()
-	
+	var available_cards: Array[Card] = lista.duplicate_cards()
+
 	for i in run_stats.card_rewards:
+		if available_cards.is_empty():
+			break
+
 		_setup_card_chances()
 		var roll := RNG.instance.randf_range(0.0, card_reward_total_weight)
-		
+
 		for rarity: Card.Rarity in card_rarity_weights:
-			if card_rarity_weights[rarity] > roll:
-				_modify_weights(rarity)
+			if card_rarity_weights[rarity] >= roll:
 				var picked_card := _get_random_available_card(available_cards, rarity)
+
+				if not picked_card:
+					picked_card = RNG.array_pick_random(available_cards)
+
+				_modify_weights(picked_card.rarity)
+				picked_card.dueno = dueno
 				card_reward_array.append(picked_card)
 				available_cards.erase(picked_card)
 				break
