@@ -4,3 +4,12 @@
 
 [resource]
 script = ExtResource("2_avork")
+id = ""
+type = 0
+rarity = 0
+target = 0
+cost = 0
+costeExtra = 0
+dueno = 0
+exhausts = false
+tooltip_text = ""
