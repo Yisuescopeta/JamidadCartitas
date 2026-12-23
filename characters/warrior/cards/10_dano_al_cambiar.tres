@@ -1,9 +1,9 @@
 [gd_resource type="Resource" load_steps=2 format=3 uid="uid://wvbwant2r088"]
 
-[ext_resource type="Script" path="res://characters/warrior/cards/daño_por_cambio.gd" id="1_buxr7"]
+[ext_resource type="Script" path="res://characters/warrior/cards/10_dano_al_cambiar.gd" id="1_m0h42"]
 
 [resource]
-script = ExtResource("1_buxr7")
+script = ExtResource("1_m0h42")
 id = "daño_por_cambios"
 type = 2
 rarity = 2

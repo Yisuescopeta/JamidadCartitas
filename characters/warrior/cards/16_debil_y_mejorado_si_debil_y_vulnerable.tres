@@ -1,6 +1,7 @@
 [gd_resource type="Resource" load_steps=2 format=3 uid="uid://cjrv50c5tvvwk"]
 
-[ext_resource type="Script" path="res://characters/warrior/cards/Aplica_debil_extra_si_debil_y_vulnerable.gd" id="1_djlt0"]
+[ext_resource type="Script" path="res://characters/warrior/cards/16_debil_y_mejorado_si_debil_y_vulnerable.gd" id="1_djlt0"]
+
 
 [resource]
 script = ExtResource("1_djlt0")

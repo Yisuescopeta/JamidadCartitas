@@ -1,6 +1,7 @@
 [gd_resource type="Resource" load_steps=2 format=3 uid="uid://d2m0idpwph1b2"]
 
-[ext_resource type="Script" path="res://characters/warrior/cards/aumenta_bloqueo_y_daño_por_veces_enemigo_movido.gd" id="1_rj8cm"]
+[ext_resource type="Script" path="res://characters/warrior/cards/9_bloqueo_y_dano_por_veces_movido.gd" id="1_rj8cm"]
+
 
 [resource]
 script = ExtResource("1_rj8cm")

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" load_steps=2 format=3 uid="uid://ddtjpn845pl28"]
 
-[ext_resource type="Script" path="res://characters/warrior/cards/energia_por_ayudas.gd" id="1_x8pjf"]
+[ext_resource type="Script" path="res://characters/warrior/cards/26_energia_por_ayudas.gd" id="1_x8pjf"]
+
 
 [resource]
 script = ExtResource("1_x8pjf")

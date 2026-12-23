@@ -1,9 +1,9 @@
 [gd_resource type="Resource" load_steps=2 format=3 uid="uid://6bw6ecr5kxla"]
 
-[ext_resource type="Script" path="res://characters/warrior/cards/ataque_daño_por_enemigo_movido.gd" id="1_hoq81"]
+[ext_resource type="Script" path="res://characters/warrior/cards/8_dano_a_movidos.gd" id="1_dnxi4"]
 
 [resource]
-script = ExtResource("1_hoq81")
+script = ExtResource("1_dnxi4")
 id = "ataque_daño_por_enemigo_movido"
 type = 0
 rarity = 0
