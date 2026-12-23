@@ -3,7 +3,7 @@ extends Resource
 
 enum Type {ATTACK, SKILL, POWER}
 enum Rarity {COMMON, UNCOMMON, RARE}
-enum Target {SELF, SINGLE_ENEMY, ALL_ENEMIES, EVERYONE, ALIADO_CARTA_DROPEADA}
+enum Target {SELF, SINGLE_ENEMY, ALL_ENEMIES, EVERYONE, ALIADO_CARTA_DROPEADA, ENEMIGOS_ZONA_DROPEADA}
 enum Propietario { ARRIBA, ABAJO }
 
 
@@ -56,9 +56,28 @@ func _get_targets(targets: Array[Node]) -> Array[Node]:
 		Target.SELF:
 			return tree.get_nodes_in_group("player")
 		Target.ALL_ENEMIES:
+			print(tree.get_nodes_in_group("enemies"))
 			return tree.get_nodes_in_group("enemies")
 		Target.ALIADO_CARTA_DROPEADA:
+			
 			return targets
+		Target.ENEMIGOS_ZONA_DROPEADA:
+			var enemies=tree.get_nodes_in_group("enemies")
+			var enemies_in_a:Array[Node]=[]
+			var enemies_in_b:Array[Node]=[]
+			for enemy in enemies:
+				if enemy.esta_en_b:
+					enemies_in_b.append(enemy)
+					
+				else:
+					enemies_in_a.append(enemy)
+					
+			if targets[0].name == "CardDropAreaArriba":
+				
+				return enemies_in_b
+			else:
+				return enemies_in_a
+			
 		Target.EVERYONE:
 			return tree.get_nodes_in_group("player") + tree.get_nodes_in_group("enemies")
 		_:
