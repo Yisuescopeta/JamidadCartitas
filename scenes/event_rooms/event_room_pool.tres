@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="EventRoomPool" load_steps=3 format=3 uid="uid://bncylsfojpqyu"]
 
+[ext_resource type="PackedScene" uid="uid://b32o1lvcy257s" path="res://scenes/event_rooms/intercambiar_cartas.tscn" id="1_5gv0y"]
 [ext_resource type="Script" path="res://custom_resources/event_room_pool.gd" id="1_nlwb2"]
-[ext_resource type="PackedScene" uid="uid://dvjwrmmde80af" path="res://scenes/event_rooms/transferir_vida.tscn" id="3_xp6sn"]
 
 [resource]
 script = ExtResource("1_nlwb2")
-event_rooms = Array[PackedScene]([ExtResource("3_xp6sn")])
+event_rooms = Array[PackedScene]([ExtResource("1_5gv0y")])

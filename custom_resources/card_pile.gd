@@ -20,6 +20,25 @@ func add_card(card: Card) -> void:
 	cards.append(card)
 	card_pile_size_changed.emit(cards.size())
 
+func remove_card(card: Card) -> bool:
+	var index := cards.find(card)
+	
+	if index == -1:
+		return false
+	
+	cards.remove_at(index)
+	card_pile_size_changed.emit(cards.size())
+	
+	return true
+
+func get_cards_by_owner(propietario: Card.Propietario) -> Array[Card]:
+	var cartas_filtradas: Array[Card] = []
+	
+	for card: Card in cards:
+		if card.dueno == propietario:
+			cartas_filtradas.append(card)
+	
+	return cartas_filtradas
 
 func shuffle() -> void:
 	RNG.array_shuffle(cards)
