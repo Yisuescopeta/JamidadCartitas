@@ -12,6 +12,11 @@ const RARITY_COLORS := {
 	Card.Rarity.UNCOMMON: Color.CORNFLOWER_BLUE,
 	Card.Rarity.RARE: Color.GOLD,
 }
+const TYPE_STYLES := {
+	Card.Type.ATTACK: preload("res://art/marco_attack.png"),
+	Card.Type.SKILL: preload("res://art/marco_skill.png"),
+	Card.Type.POWER: preload("res://art/marco_power.png"),
+}
 
 @export_group("Card Attributes")
 @export var id: String
