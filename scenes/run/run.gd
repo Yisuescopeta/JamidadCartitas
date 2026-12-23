@@ -31,6 +31,7 @@ const MAIN_MENU_PATH := "res://scenes/ui/main_menu.tscn"
 
 var stats: RunStats
 var character: CharacterStats
+var character_arriba: CharacterStats
 var save_data: SaveGame
 
 
@@ -45,6 +46,7 @@ func _ready() -> void:
 	
 	match run_startup.type:
 		RunStartup.Type.NEW_RUN:
+			character_arriba = preload("res://characters/wizard/wizard.tres").create_instance()
 			character = run_startup.picked_character.create_instance()
 			_start_run()
 		RunStartup.Type.CONTINUED_RUN:
@@ -58,7 +60,7 @@ func _start_run() -> void:
 	_setup_top_bar()
 	
 	map.generate_new_map()
-	map.unlock_floor(0)
+	map.unlock_floor(1)
 	
 	save_data = SaveGame.new()
 	_save_run(true)
@@ -69,6 +71,7 @@ func _save_run(was_on_map: bool) -> void:
 	save_data.rng_state = RNG.instance.state
 	save_data.run_stats = stats
 	save_data.char_stats = character
+	save_data.health_arriba = character_arriba.health
 	save_data.current_deck = character.deck
 	save_data.current_health = character.health
 	save_data.relics = relic_handler.get_all_relics()
@@ -85,6 +88,9 @@ func _load_run() -> void:
 	
 	RNG.set_from_save_data(save_data.rng_seed, save_data.rng_state)
 	stats = save_data.run_stats
+	character_arriba = preload("res://characters/wizard/wizard.tres").create_instance()
+	if save_data.health_arriba >= 0:
+		character_arriba.health = save_data.health_arriba
 	character = save_data.char_stats
 	character.deck = save_data.current_deck
 	character.health = save_data.current_health
@@ -161,11 +167,13 @@ func _show_regular_battle_rewards() -> void:
 func _on_battle_room_entered(room: Room) -> void:
 	var scene: PackedScene = BATTLE_SCENE
 	
+	
 	if room.type == Room.Type.BOSS:
 		scene = BATTLE_SCENE_BOSS
 	
 	var battle_scene: Battle = _change_view(scene) as Battle
 	battle_scene.char_stats = character
+	battle_scene.char_stats_arriba = character_arriba
 	battle_scene.battle_stats = room.battle_stats
 	battle_scene.relics = relic_handler
 	battle_scene.start_battle()
@@ -198,6 +206,7 @@ func _on_shop_entered() -> void:
 	shop.char_stats = character
 	shop.run_stats = stats
 	shop.relic_handler = relic_handler
+	
 	Events.shop_entered.emit(shop)
 	shop.populate_shop()
 
@@ -205,6 +214,7 @@ func _on_shop_entered() -> void:
 func _on_event_room_entered(room: Room) -> void:
 	var event_room := _change_view(room.event_scene) as EventRoom
 	event_room.character_stats = character
+	event_room.character_stats_arriba = character_arriba
 	event_room.run_stats = stats
 	event_room.setup()
 

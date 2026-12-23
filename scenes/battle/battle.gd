@@ -3,6 +3,7 @@ extends Node2D
 
 @export var battle_stats: BattleStats
 @export var char_stats: CharacterStats
+var char_stats_arriba: CharacterStats
 @export var music: AudioStream
 @export var relics: RelicHandler
 
@@ -35,6 +36,7 @@ func start_battle() -> void:
 	MusicPlayer.play(music, true)
 	
 	battle_ui.char_stats = char_stats
+	$Player2.stats = char_stats_arriba
 	player.stats = char_stats
 	player_handler.relics = relics
 	enemy_handler.setup_enemies(battle_stats)
