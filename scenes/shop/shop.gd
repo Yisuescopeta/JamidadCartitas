@@ -48,7 +48,16 @@ func _blink_timer_setup() -> void:
 
 func _generate_shop_cards() -> void:
 	var shop_card_array: Array[Card] = []
-	var available_cards: Array[Card] = char_stats.draftable_cards.duplicate_cards()
+	var available_cards: Array[Card] = char_stats.draftable_cardsArriba.duplicate_cards()
+	var cartas_abajo: Array[Card] = char_stats.draftable_cardsAbajo.duplicate_cards()
+
+	for carta: Card in available_cards:
+		carta.dueno = Card.Propietario.ARRIBA
+
+	for carta: Card in cartas_abajo:
+		carta.dueno = Card.Propietario.ABAJO
+
+	available_cards.append_array(cartas_abajo)
 	RNG.array_shuffle(available_cards)
 	shop_card_array = available_cards.slice(0, 3)
 	
