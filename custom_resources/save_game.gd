@@ -9,6 +9,7 @@ const SAVE_PATH := "user://savegame.tres"
 @export var char_stats: CharacterStats
 @export var current_deck: CardPile
 @export var current_health: int
+@export var health_arriba: int = -1
 @export var relics: Array[Relic]
 @export var map_data: Array[Array]
 @export var last_room: Room
