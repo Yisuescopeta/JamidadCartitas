@@ -10,6 +10,6 @@ rarity = 2
 target = 0
 cost = 1
 costeExtra = 0
-dueno = 0
+dueno = 1
 exhausts = false
 tooltip_text = "[center]At the start of your turn, gain 2 [color=\"ffdf00\"]Muscle[/color].[/center]"

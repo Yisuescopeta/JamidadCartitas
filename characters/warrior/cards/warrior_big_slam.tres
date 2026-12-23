@@ -11,6 +11,8 @@ type = 0
 rarity = 1
 target = 1
 cost = 2
+costeExtra = 0
+dueno = 1
 exhausts = true
 icon = ExtResource("1_11nym")
 tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage and apply 2 [color=\"ffdf00\"]Exposed[/color].[/center]"
