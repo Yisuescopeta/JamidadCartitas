@@ -105,7 +105,7 @@ func do_turn() -> void:
 	current_action.perform_action()
 
 
-func take_damage(damage: int, which_modifier: Modifier.Type) -> void:
+func take_damage(damage: int, which_modifier: Modifier.Type, retiene:bool=false) -> void:
 	if stats.health <= 0:
 		return
 
@@ -118,7 +118,7 @@ func take_damage(damage: int, which_modifier: Modifier.Type) -> void:
 		if stats.health == vida_antes:
 			return
 
-		if stats.health > 0:
+		if stats.health > 0 and !retiene:
 			Events.cambiar_enemigo.emit(self)
 
 	sprite_2d.material = WHITE_SPRITE_MATERIAL
@@ -143,7 +143,7 @@ func take_damage(damage: int, which_modifier: Modifier.Type) -> void:
 					Events.enemy_died.emit(self)
 					queue_free()
 
-			elif not escudo_frontal:
+			elif not escudo_frontal and !retiene:
 				Events.cambiar_enemigo.emit(self)
 	)
 	

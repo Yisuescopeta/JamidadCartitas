@@ -56,6 +56,9 @@ func cambiar_enemigo(enemigo: Enemy) -> void:
 	enemigo.global_position = destino.global_position + enemigo.posicion_inicial
 	enemigo.esta_en_b = not enemigo.esta_en_b
 	enemigo.num_changes+=1
+	if player.status_handler._has_status("Daño_por_cambio"):
+		var modifier: Modifier.Type
+		enemigo.take_damage(4, modifier,true)
 	cambiar_objetivo_enemigo(enemigo)
 
 func cambiar_objetivo_enemigo(enemigo: Enemy) -> void:
