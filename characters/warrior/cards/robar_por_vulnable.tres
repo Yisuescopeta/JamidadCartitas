@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://coyby0ekjwdjy"]
+
+[ext_resource type="Script" path="res://characters/warrior/cards/robar_por_vulnerable.gd" id="1_mcxtq"]
+
+[resource]
+script = ExtResource("1_mcxtq")
+id = "robar_por_vulnerable"
+type = 2
+rarity = 2
+target = 0
+cost = 1
+costeExtra = 0
+dueno = 0
+exhausts = false
+tooltip_text = "[center]At the start of your turn, gain 2 [color=\"ffdf00\"]Muscle[/color].[/center]"
