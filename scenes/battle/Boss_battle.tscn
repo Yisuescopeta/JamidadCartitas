@@ -22,10 +22,10 @@ shape = SubResource("RectangleShape2D_0iwwo")
 position = Vector2(52, 45)
 shape = SubResource("RectangleShape2D_6u4dr")
 
-[node name="EnemyHandler" parent="." index="5"]
+[node name="EnemyHandler" parent="." index="6"]
 position = Vector2(-74, 0)
 
-[node name="Player2" parent="." index="7"]
+[node name="Player2" parent="." index="8"]
 position = Vector2(218, 77)
 
 [node name="Sprite2D" parent="Player2" index="0"]

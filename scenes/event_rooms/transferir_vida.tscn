@@ -47,18 +47,18 @@ vertical_alignment = 1
 unique_name_in_owner = true
 custom_minimum_size = Vector2(110, 20)
 layout_mode = 2
-text = "bet 50g: 50% chance
-to win 100g"
+text = "El mago sacrifica 5
+ de vida para curar 10"
 
 [node name="AbajoButton" parent="VBoxContainer" instance=ExtResource("3_n8adl")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
-text = "bet 50g: 30% chance
-to win 200g"
+text = "El guerrero sacrifica 5 
+de vida para curar 10"
 
 [node name="SkipButton" parent="VBoxContainer" instance=ExtResource("3_n8adl")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 15)
 layout_mode = 2
-text = "Skip the bet"
+text = "Irse"
