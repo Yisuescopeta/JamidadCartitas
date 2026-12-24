@@ -1,11 +1,11 @@
 [gd_resource type="Resource" load_steps=2 format=3 uid="uid://de5hmkd8fkkpy"]
 
-[ext_resource type="Script" path="res://characters/warrior/cards/12_mas_bloqueo_por_debil_y_vulnerable.gd" id="1_uyy5w"]
-
+[ext_resource type="Script" path="res://characters/warrior/cards/12_mas_bloqueo_por_debil_y_vulnerable.gd" id="1_eqlws"]
 
 [resource]
-script = ExtResource("1_uyy5w")
-id = "aumenta_bloqueo_por_cada_cambio"
+script = ExtResource("1_eqlws")
+id = 12
+name = "mas bloqueo por debil y vulnerable"
 type = 1
 rarity = 0
 target = 4

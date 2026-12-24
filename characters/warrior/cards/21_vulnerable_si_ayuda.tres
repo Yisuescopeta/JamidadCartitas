@@ -1,11 +1,11 @@
 [gd_resource type="Resource" load_steps=2 format=3 uid="uid://dgmt1mi0fiplh"]
 
-[ext_resource type="Script" path="res://characters/warrior/cards/21_vulnerable_si_ayuda.gd" id="1_pioqb"]
-
+[ext_resource type="Script" path="res://characters/warrior/cards/21_vulnerable_si_ayuda.gd" id="1_gd5kn"]
 
 [resource]
-script = ExtResource("1_pioqb")
-id = "Aplica_vulnerabilidad_ayuda.gd"
+script = ExtResource("1_gd5kn")
+id = 21
+name = "vulnerable si ayuda"
 type = 0
 rarity = 0
 target = 1

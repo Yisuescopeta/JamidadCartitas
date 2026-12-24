@@ -30,7 +30,6 @@ const TYPE_STYLES := {
 @export var exhausts: bool = false
 
 @export_group("Card Visuals")
-@export var icon: Texture
 @export_multiline var tooltip_text: String
 @export var sound: AudioStream
 

@@ -4,8 +4,8 @@
 
 [resource]
 script = ExtResource("1_m0h42")
-id = 0
-name = ""
+id = 11
+name = "dano al cambiar"
 type = 2
 rarity = 2
 target = 0

@@ -1,11 +1,11 @@
 [gd_resource type="Resource" load_steps=2 format=3 uid="uid://cefsswhn3fj31"]
 
-[ext_resource type="Script" path="res://characters/warrior/cards/15_robar_al_aplicar_debil.gd" id="1_u3ryk"]
-
+[ext_resource type="Script" path="res://characters/warrior/cards/15_robar_al_aplicar_debil.gd" id="1_p7stn"]
 
 [resource]
-script = ExtResource("1_u3ryk")
-id = "energia_por_ayudas"
+script = ExtResource("1_p7stn")
+id = 15
+name = "robar al aplicar debi"
 type = 2
 rarity = 2
 target = 0

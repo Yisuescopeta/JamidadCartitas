@@ -4,8 +4,8 @@
 
 [resource]
 script = ExtResource("1_dnxi4")
-id = 0
-name = ""
+id = 8
+name = "dano a movidos"
 type = 0
 rarity = 0
 target = 2
