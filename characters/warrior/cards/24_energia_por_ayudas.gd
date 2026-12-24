@@ -3,6 +3,9 @@ extends Card
 const AYUDAS_NECESARIAS := 3
 const ENERGIA_GANADA := 1
 
+func get_default_tooltip() -> String:
+	return tooltip_text % [AYUDAS_NECESARIAS, ENERGIA_GANADA]
+	
 
 func apply_effects(_targets: Array[Node], modifiers: ModifierHandler) -> void:
 	var jugador := modifiers.get_parent() as Player

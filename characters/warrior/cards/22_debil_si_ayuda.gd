@@ -5,6 +5,9 @@ const WEAK_STATUS = preload("res://statuses/weak.tres")
 var base_damage := 6
 var weak_duration := 1
 
+func get_default_tooltip() -> String:
+	return tooltip_text % [base_damage, weak_duration]
+	
 func apply_effects(targets: Array[Node], modifiers: ModifierHandler) -> void:
 	var damage_effect := DamageEffect.new()
 	damage_effect.amount = modifiers.get_modified_value(

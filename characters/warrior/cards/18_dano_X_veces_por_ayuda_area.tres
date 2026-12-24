@@ -13,4 +13,4 @@ cost = 0
 costeExtra = 0
 dueno = 0
 exhausts = false
-tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage.[/center]"
+tooltip_text = "[center]Inflige [color=\"ff0000\"]%s[/color] de daño a todos los enemigos tantas veces como ayudas realizadas este turno[/center]"

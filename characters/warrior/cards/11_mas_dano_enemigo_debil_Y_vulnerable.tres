@@ -13,4 +13,4 @@ cost = 1
 costeExtra = 0
 dueno = 1
 exhausts = false
-tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage.[/center]"
+tooltip_text = "[center]Inflinge [color=\"ff0000\"]%s[/color] de daño, [color=\"ff0000\"]4[/color] extra si está débil y vulnerable[/center]"

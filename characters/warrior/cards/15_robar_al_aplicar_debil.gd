@@ -1,8 +1,5 @@
 extends Card
 
-
-
-
 func apply_effects(_targets: Array[Node], modifiers: ModifierHandler) -> void:
 	var jugador := modifiers.get_parent() as Player
 	var poder := RobarPorDebil.new()

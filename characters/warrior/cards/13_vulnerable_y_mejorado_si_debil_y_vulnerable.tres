@@ -13,4 +13,4 @@ cost = 1
 costeExtra = 1
 dueno = 1
 exhausts = false
-tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage.[/center]"
+tooltip_text = "[center]Aplica [color=\"22c55e\"]%s[/color] vulnerable . Si el enemigo está vulnerable y débil. Vulnerable aumenta su efectividad a 75% ese turno[/center]"

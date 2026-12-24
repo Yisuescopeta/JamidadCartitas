@@ -13,4 +13,4 @@ cost = 1
 costeExtra = 0
 dueno = 0
 exhausts = false
-tooltip_text = "[center]Gain [color=\"0044ff\"]%s[/color] block.[/center]"
+tooltip_text = "[center]Recupera la energía gastada en ayudar este turno[/center]"
