@@ -4,6 +4,9 @@ extends Card
 var base_damage := 6
 var base_block := 5
 
+func get_default_tooltip() -> String:
+	return tooltip_text % [base_damage, base_block]
+	
 func apply_effects(targets: Array[Node], modifiers: ModifierHandler) -> void:
 	var damage_effect := DamageEffect.new()
 	damage_effect.amount = modifiers.get_modified_value(

@@ -13,4 +13,4 @@ cost = 1
 costeExtra = 1
 dueno = 1
 exhausts = false
-tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage.[/center]"
+tooltip_text = "[center]Inflige [color=\"ff0000\"]%s[/color] de daño, si se utiliza como ayuda aplica [color=\"22c55e\"]%s[/color] de vulnerable[/center]"

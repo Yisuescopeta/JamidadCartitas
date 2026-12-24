@@ -13,4 +13,4 @@ cost = 1
 costeExtra = 0
 dueno = 1
 exhausts = false
-tooltip_text = "[center]At the start of your turn, gain 2 [color=\"ffdf00\"]Muscle[/color].[/center]"
+tooltip_text = "[center]Roba una carta cada vez que apliques vulnerable[/center]"
