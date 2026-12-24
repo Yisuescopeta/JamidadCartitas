@@ -1,6 +1,7 @@
 [gd_resource type="Resource" load_steps=2 format=3 uid="uid://dgmt1mi0fiplh"]
 
-[ext_resource type="Script" path="res://characters/warrior/cards/Aplica_vulnerabilidad_ayuda.gd" id="1_pioqb"]
+[ext_resource type="Script" path="res://characters/warrior/cards/23_vulnerabilidad_si_ayuda.gd" id="1_pioqb"]
+
 
 [resource]
 script = ExtResource("1_pioqb")

@@ -26,19 +26,20 @@ func _on_map_exited(_room: Room) -> void:
 
 
 func _on_card_played(carta: Card) -> void:
-	print(num_ayudas)
-	var battle : Battle= carta.aliado_ayudado.get_parent()
 	
-	if ult_ayudas_turno>battle.ayudas_por_turno:
-		num_ayudas+=1
-	print(num_ayudas)
-	ult_ayudas_turno=battle.ayudas_por_turno
-	if num_ayudas>= help_required:
-		print("entra")
-		var player_handler := relic_ui.get_tree().get_first_node_in_group("player_handler") as PlayerHandler
-		if player_handler:
-			player_handler.draw_cards(card)
-			relic_ui.flash()
-			num_ayudas=0
+	if carta.es_ayuda:
+		var battle : Battle= carta.aliado_ayudado.get_parent()
+	
+		if ult_ayudas_turno<battle.ayudas_por_turno:
+			num_ayudas+=1
+		print(num_ayudas)
+		ult_ayudas_turno=battle.ayudas_por_turno
+		if num_ayudas>= help_required:
+			
+			var player_handler := relic_ui.get_tree().get_first_node_in_group("player_handler") as PlayerHandler
+			if player_handler:
+				player_handler.draw_cards(card)
+				relic_ui.flash()
+				num_ayudas=0
 	
 	

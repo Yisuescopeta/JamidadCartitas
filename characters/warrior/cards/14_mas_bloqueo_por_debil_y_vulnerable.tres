@@ -1,6 +1,7 @@
 [gd_resource type="Resource" load_steps=2 format=3 uid="uid://de5hmkd8fkkpy"]
 
-[ext_resource type="Script" path="res://characters/warrior/cards/aumenta_bloqueo_por_debil_y_vulnerable.gd" id="1_uyy5w"]
+[ext_resource type="Script" path="res://characters/warrior/cards/14_mas_bloqueo_por_debil_y_vulnerable.gd" id="1_uyy5w"]
+
 
 [resource]
 script = ExtResource("1_uyy5w")
