@@ -7,11 +7,6 @@ var base_damage := 6
 func get_default_tooltip() -> Array:
 	return [base_damage]
 
-
-func get_updated_tooltip(player_modifiers: ModifierHandler, enemy_modifiers: ModifierHandler) -> Array:
-	return [base_damage]
-
-
 func apply_effects(targets: Array[Node], modifiers: ModifierHandler) -> void:
 	var damage_effect := DamageEffect.new()
 	damage_effect.amount = base_damage

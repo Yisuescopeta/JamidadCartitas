@@ -12,7 +12,7 @@ func get_default_tooltip() -> Array:
 
 
 func get_updated_tooltip(_player_modifiers: ModifierHandler, _enemy_modifiers: ModifierHandler) -> Array:
-	return [base_block]
+	return [1]
 
 
 func apply_effects(targets: Array[Node], _modifiers: ModifierHandler) -> void:

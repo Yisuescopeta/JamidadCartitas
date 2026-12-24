@@ -6,7 +6,7 @@ const WEAK_STATUS = preload("res://statuses/weak.tres")
 var weak_duration := 3
 
 func get_default_tooltip() -> Array:
-	return weak_duration
+	return [weak_duration]
 
 func apply_effects(targets: Array[Node], _modifiers: ModifierHandler) -> void:
 	var enemigo := targets[0] as Enemy

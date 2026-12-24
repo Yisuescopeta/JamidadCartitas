@@ -6,7 +6,7 @@ const EXPOSED_STATUS = preload("res://statuses/exposed.tres")
 var exposed_duration := 3
 
 func get_default_tooltip() -> Array:
-	return exposed_duration
+	return [exposed_duration]
 
 func apply_effects(targets: Array[Node], modifiers: ModifierHandler) -> void:
 	

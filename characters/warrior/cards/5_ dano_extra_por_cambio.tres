@@ -13,4 +13,4 @@ cost = 0
 costeExtra = 0
 dueno = 1
 exhausts = false
-tooltip_text = "[center]Inflige [color=\"ff0000\"]%s[/color] de daño y 1 extra por cada cambio [/center]"
+tooltip_text = "[center]Inflige [color=\"ff0000\"]%s[/color] de daño y 1 extra por cada cambio. ([color=\\\"ff0000\\\"]%s[/color] de daño)[/center]"

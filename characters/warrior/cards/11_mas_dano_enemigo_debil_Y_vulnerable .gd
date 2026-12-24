@@ -13,7 +13,7 @@ func damage_against(enemigo: Enemy) -> int:
 	return base_damage
 
 func get_default_tooltip() -> Array:
-	return base_damage
+	return [base_damage]
 
 
 func get_updated_tooltip(player_modifiers: ModifierHandler, enemy_modifiers: ModifierHandler) -> Array:
@@ -26,7 +26,7 @@ func get_updated_tooltip(player_modifiers: ModifierHandler, enemy_modifiers: Mod
 	if enemy_modifiers:
 		modified_dmg = enemy_modifiers.get_modified_value(modified_dmg, Modifier.Type.DMG_TAKEN)
 		
-	return modified_dmg
+	return [modified_dmg]
 
 
 func apply_effects(targets: Array[Node], modifiers: ModifierHandler) -> void:
