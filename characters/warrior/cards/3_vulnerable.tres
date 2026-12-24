@@ -14,5 +14,5 @@ cost = 2
 costeExtra = 0
 dueno = 1
 exhausts = true
-tooltip_text = "[center]Inflige [color=\"ff0000\"]%s[/color] de daño y aplica [color=\"22c55e\"]%s[/color] de vulnerable[/center]"
+tooltip_text = "[center]Inflige [color=\"ff0000\"]%s[/color] de daño y aplica [color=\"22c55e\"]%s[/color] de vulnerable. ( [color=\\\"ff0000\\\"]%s[/color] de daño)[/center]"
 sound = ExtResource("3_0l7j0")

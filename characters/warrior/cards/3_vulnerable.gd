@@ -6,17 +6,17 @@ var base_damage := 4
 var exposed_duration := 2
 
 
-func get_default_tooltip() -> String:
-	return tooltip_text % [base_damage, exposed_duration]
+func get_default_tooltip() -> Array:
+	return [base_damage, exposed_duration]
 
 
-func get_updated_tooltip(player_modifiers: ModifierHandler, enemy_modifiers: ModifierHandler) -> String:
+func get_updated_tooltip(player_modifiers: ModifierHandler, enemy_modifiers: ModifierHandler) -> Array:
 	var modified_dmg := player_modifiers.get_modified_value(base_damage, Modifier.Type.DMG_DEALT)
 
 	if enemy_modifiers:
 		modified_dmg = enemy_modifiers.get_modified_value(modified_dmg, Modifier.Type.DMG_TAKEN)
 		
-	return tooltip_text % modified_dmg
+	return [modified_dmg]
 
 
 func apply_effects(targets: Array[Node], modifiers: ModifierHandler) -> void:

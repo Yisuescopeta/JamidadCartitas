@@ -2,8 +2,8 @@ extends Card
 
 var damage:=4
 
-func get_default_tooltip() -> String:
-	return tooltip_text % damage
+func get_default_tooltip() -> Array:
+	return [damage]
 	
 
 func apply_effects(_targets: Array[Node], modifiers: ModifierHandler) -> void:

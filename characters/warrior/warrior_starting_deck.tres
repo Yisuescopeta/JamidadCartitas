@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://custom_resources/card_pile.gd" id="1_ncslu"]
 [ext_resource type="Script" path="res://custom_resources/card.gd" id="1_tnkis"]
-[ext_resource type="Resource" uid="uid://clgij30s62hvl" path="res://characters/warrior/cards/7.bloqueo_por_cambio.tres" id="2_exbcq"]
+[ext_resource type="Resource" uid="uid://clgij30s62hvl" path="res://characters/warrior/cards/7_bloqueo_por_cambio.tres" id="2_exbcq"]
 [ext_resource type="Resource" uid="uid://bfaxvueinm7wg" path="res://characters/warrior/cards/6_cambiar_enemigo.tres" id="7_qdkrm"]
 [ext_resource type="Resource" uid="uid://ch0yjaq4v3y8p" path="res://characters/warrior/cards/5_ dano_extra_por_cambio.tres" id="8_uvdat"]
 [ext_resource type="Resource" uid="uid://dlb442gsrw2mh" path="res://characters/warrior/cards/4_debil.tres" id="9_5jp2f"]

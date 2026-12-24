@@ -56,12 +56,17 @@ func is_hovered() -> bool:
 	var rect := Rect2(Vector2.ZERO, self.size)
 	return rect.has_point(get_local_mouse_position())
 
-
 func request_tooltip() -> void:
-	var enemy_modifiers := get_active_enemy_modifiers()
-	var updated_tooltip := card.get_updated_tooltip(player_modifiers, enemy_modifiers)
-	Events.card_tooltip_requested.emit(updated_tooltip)
+	var valores: Array = card.get_default_tooltip()
+	var valores_updated: Array = card.get_updated_tooltip(
+		player_modifiers,
+		get_active_enemy_modifiers()
+	)
 
+	valores.append_array(valores_updated)
+
+	var tooltip: String = card.tooltip_text % valores
+	Events.card_tooltip_requested.emit(tooltip)
 
 func _on_gui_input(event: InputEvent) -> void:
 	card_state_machine.on_gui_input(event)

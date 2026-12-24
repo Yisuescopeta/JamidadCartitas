@@ -13,4 +13,4 @@ cost = 1
 costeExtra = 1
 dueno = 0
 exhausts = false
-tooltip_text = "[center]Ganas [color=\"38bdf8\"]%s[/color] de bloqueo, [color=\"38bdf8\"]4[/color] extra si está débil y vulnerable[/center]"
+tooltip_text = "[center]Ganas [color=\"38bdf8\"]%s[/color] de bloqueo, [color=\"38bdf8\"]4[/color] extra si está débil y vulnerable. ([color=\"38bdf8\"]%s[/color] de bloqueo)[/center]"
