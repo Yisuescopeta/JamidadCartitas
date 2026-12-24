@@ -19,7 +19,8 @@ const TYPE_STYLES := {
 }
 
 @export_group("Card Attributes")
-@export var id: String
+@export var id: int
+@export var name: String
 @export var type: Type
 @export var rarity: Rarity
 @export var target: Target

@@ -4,7 +4,8 @@
 
 [resource]
 script = ExtResource("1_y6oyd")
-id = "warrior_angry_anvil"
+id = 6
+name = "cambiar enemigo"
 type = 1
 rarity = 1
 target = 1

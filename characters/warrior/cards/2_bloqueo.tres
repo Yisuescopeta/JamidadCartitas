@@ -4,7 +4,8 @@
 
 [resource]
 script = ExtResource("1_di0cb")
-id = ""
+id = 2
+name = "bloqueo basico"
 type = 0
 rarity = 0
 target = 0

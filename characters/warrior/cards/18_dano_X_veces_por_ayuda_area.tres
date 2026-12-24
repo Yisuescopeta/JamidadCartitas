@@ -1,6 +1,6 @@
 [gd_resource type="Resource" load_steps=2 format=3 uid="uid://dtw6eah0eacn2"]
 
-[ext_resource type="Script" path="res://characters/warrior/cards/20_ataque_X_veces_por_ayuda_area.gd" id="1_6541p"]
+[ext_resource type="Script" path="res://characters/warrior/cards/18_dano_X_veces_por_ayuda_area.gd" id="1_6541p"]
 
 
 [resource]

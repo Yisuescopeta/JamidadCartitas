@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" path="res://characters/warrior/cards/4_debil.gd" id="1_bfcmd"]
 
-
 [resource]
 script = ExtResource("1_bfcmd")
-id = "weak"
+id = 4
+name = "debil"
 type = 0
 rarity = 1
 target = 1

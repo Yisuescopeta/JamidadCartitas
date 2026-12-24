@@ -1,6 +1,6 @@
 [gd_resource type="Resource" load_steps=2 format=3 uid="uid://job1r37vvp03"]
 
-[ext_resource type="Script" path="res://characters/warrior/cards/25_recupera_energia_de_ayudar.gd" id="1_ybm4k"]
+[ext_resource type="Script" path="res://characters/warrior/cards/23_recupera_energia_de_ayudar.gd" id="1_ybm4k"]
 
 
 [resource]

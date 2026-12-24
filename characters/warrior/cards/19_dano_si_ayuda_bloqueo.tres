@@ -1,6 +1,6 @@
 [gd_resource type="Resource" load_steps=2 format=3 uid="uid://bg85letpxeqjn"]
 
-[ext_resource type="Script" path="res://characters/warrior/cards/21_dano_si_ayuda_bloqueo.gd" id="1_0cdsk"]
+[ext_resource type="Script" path="res://characters/warrior/cards/19_dano_si_ayuda_bloqueo.gd" id="1_0cdsk"]
 
 
 [resource]

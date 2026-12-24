@@ -4,7 +4,8 @@
 
 [resource]
 script = ExtResource("1_56iio")
-id = "ataque_aumenta_daño_por_cada_cambio"
+id = 5
+name = "dano extra por cambio"
 type = 0
 rarity = 0
 target = 1

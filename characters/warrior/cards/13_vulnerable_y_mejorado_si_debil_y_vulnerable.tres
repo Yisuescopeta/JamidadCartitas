@@ -1,6 +1,6 @@
 [gd_resource type="Resource" load_steps=2 format=3 uid="uid://bexkjjcc0gv51"]
 
-[ext_resource type="Script" path="res://characters/warrior/cards/15_vulnerable_y_mejorado_si_debil_y_vulnerable.gd" id="1_6cl62"]
+[ext_resource type="Script" path="res://characters/warrior/cards/13_vulnerable_y_mejorado_si_debil_y_vulnerable.gd" id="1_6cl62"]
 
 
 [resource]
