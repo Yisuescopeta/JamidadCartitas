@@ -1,7 +1,10 @@
 extends Card
 
+var damage:=4
 
-
+func get_default_tooltip() -> String:
+	return tooltip_text % damage
+	
 
 func apply_effects(_targets: Array[Node], modifiers: ModifierHandler) -> void:
 	var jugador := modifiers.get_parent() as Player
@@ -20,7 +23,6 @@ func apply_effects(_targets: Array[Node], modifiers: ModifierHandler) -> void:
 
 
 class DañoPorCambio extends Status:
-	var damage:=4
 	var stats: CharacterStats
 
 	func initialize_status(target: Node) -> void:

@@ -13,4 +13,4 @@ cost = 0
 costeExtra = 0
 dueno = 0
 exhausts = false
-tooltip_text = ""
+tooltip_text = "Obtiene [color=\"38bdf8\"]%s[/color] de bloqueo"

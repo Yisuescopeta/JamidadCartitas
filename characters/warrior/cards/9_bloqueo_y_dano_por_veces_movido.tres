@@ -13,4 +13,5 @@ cost = 0
 costeExtra = 0
 dueno = 1
 exhausts = false
-tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage.[/center]"
+tooltip_text = "[center]Inflige daño y obtén bloqueo por cada cambio sufrido
+RETIENE[/center]"

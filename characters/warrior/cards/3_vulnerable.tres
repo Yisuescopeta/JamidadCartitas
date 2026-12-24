@@ -1,6 +1,5 @@
-[gd_resource type="Resource" load_steps=4 format=3 uid="uid://d20gx8xpmgpdi"]
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://d20gx8xpmgpdi"]
 
-[ext_resource type="Texture2D" uid="uid://44jbm5bqr4k" path="res://art/tile_0117.png" id="1_11nym"]
 [ext_resource type="Script" path="res://characters/warrior/cards/3_vulnerable.gd" id="2_hh2ps"]
 [ext_resource type="AudioStream" uid="uid://dixklg6g4jnsq" path="res://art/slash.ogg" id="3_0l7j0"]
 
@@ -15,6 +14,5 @@ cost = 2
 costeExtra = 0
 dueno = 1
 exhausts = true
-icon = ExtResource("1_11nym")
-tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage and apply 2 [color=\"ffdf00\"]Exposed[/color].[/center]"
+tooltip_text = "[center]Inflige [color=\"ff0000\"]%s[/color] de daño y aplica [color=\"22c55e\"]%s[/color] de vulnerable[/center]"
 sound = ExtResource("3_0l7j0")

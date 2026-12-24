@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_hwo7u")
 id = 24
-name = ""
+name = "energia por ayudas"
 type = 2
 rarity = 2
 target = 0
