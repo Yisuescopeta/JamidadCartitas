@@ -7,12 +7,12 @@ func block(modifiers: ModifierHandler) -> int:
 	var battle := modifiers.get_parent().get_parent() as Battle
 	return base_block 
 
-func get_default_tooltip() -> String:
-	return tooltip_text % base_dmg
+func get_default_tooltip() -> Array:
+	return [base_dmg]
 
 
-func get_updated_tooltip(_player_modifiers: ModifierHandler, _enemy_modifiers: ModifierHandler) -> String:
-	return tooltip_text % base_block
+func get_updated_tooltip(_player_modifiers: ModifierHandler, _enemy_modifiers: ModifierHandler) -> Array:
+	return [base_block]
 
 
 func apply_effects(targets: Array[Node], _modifiers: ModifierHandler) -> void:

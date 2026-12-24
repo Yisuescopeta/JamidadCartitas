@@ -5,11 +5,11 @@ extends Card
 @export var optional_sound: AudioStream
 
 
-func get_default_tooltip() -> String:
+func get_default_tooltip() -> Array:
 	return tooltip_text
 
 
-func get_updated_tooltip(_player_modifiers: ModifierHandler, _enemy_modifiers: ModifierHandler) -> String: # step 7.1
+func get_updated_tooltip(_player_modifiers: ModifierHandler, _enemy_modifiers: ModifierHandler) -> Array: # step 7.1
 	return tooltip_text
 
 

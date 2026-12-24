@@ -1,18 +1,16 @@
-[gd_resource type="Resource" load_steps=3 format=3 uid="uid://n3va254ct6b3"]
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://n3va254ct6b3"]
 
 [ext_resource type="Script" path="res://characters/warrior/cards/1_ataque.gd" id="2_gd8rg"]
-[ext_resource type="AudioStream" uid="uid://dixklg6g4jnsq" path="res://art/slash.ogg" id="3_xwgn6"]
 
 [resource]
 script = ExtResource("2_gd8rg")
-id = 1
-name = "ataque basico"
+id = 0
+name = ""
 type = 0
 rarity = 0
-target = 2
-cost = 2
+target = 0
+cost = 0
 costeExtra = 0
 dueno = 0
 exhausts = false
-tooltip_text = "[center]Inflige [color=\"ff0000\"]%s[/color] de daño.[/center]"
-sound = ExtResource("3_xwgn6")
+tooltip_text = ""

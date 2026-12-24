@@ -7,17 +7,17 @@ func numero_de_golpes(modifiers: ModifierHandler) -> int:
 	return battle.ayudas_por_turno
 
 
-func get_default_tooltip() -> String:
-	return tooltip_text % base_damage
+func get_default_tooltip() -> Array:
+	return base_damage
 
 
-func get_updated_tooltip(player_modifiers: ModifierHandler, enemy_modifiers: ModifierHandler) -> String:
+func get_updated_tooltip(player_modifiers: ModifierHandler, enemy_modifiers: ModifierHandler) -> Array:
 	var modified_dmg := player_modifiers.get_modified_value(numero_de_golpes(player_modifiers )* base_damage, Modifier.Type.DMG_DEALT)
 
 	if enemy_modifiers:
 		modified_dmg = enemy_modifiers.get_modified_value(modified_dmg, Modifier.Type.DMG_TAKEN)
 		
-	return tooltip_text % modified_dmg
+	return modified_dmg
 
 func apply_effects(targets: Array[Node], modifiers: ModifierHandler) -> void:
 	if targets.is_empty():

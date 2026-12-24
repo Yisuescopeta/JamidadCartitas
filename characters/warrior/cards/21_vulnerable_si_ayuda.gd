@@ -5,8 +5,8 @@ const EXPOSED_STATUS = preload("res://statuses/exposed.tres")
 var base_damage := 6
 var exposed_duration := 1
 
-func get_default_tooltip() -> String:
-	return tooltip_text % [base_damage, exposed_duration]
+func get_default_tooltip() -> Array:
+	return [base_damage, exposed_duration]
 	
 func apply_effects(targets: Array[Node], modifiers: ModifierHandler) -> void:
 	var damage_effect := DamageEffect.new()
