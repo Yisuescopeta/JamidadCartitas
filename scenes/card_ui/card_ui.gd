@@ -60,7 +60,7 @@ func is_hovered() -> bool:
 func request_tooltip() -> void:
 	var enemy_modifiers := get_active_enemy_modifiers()
 	var updated_tooltip := card.get_updated_tooltip(player_modifiers, enemy_modifiers)
-	Events.card_tooltip_requested.emit(card.icon, updated_tooltip)
+	Events.card_tooltip_requested.emit(updated_tooltip)
 
 
 func _on_gui_input(event: InputEvent) -> void:
@@ -87,10 +87,10 @@ func _set_playable(value: bool) -> void:
 	playable = value
 	if not playable:
 		card_visuals.cost.add_theme_color_override("font_color", Color.RED)
-		card_visuals.icon.modulate = Color(1, 1, 1, 0.5)
+		card_visuals.art.modulate = Color(1, 1, 1, 0.5)
 	else:
 		card_visuals.cost.remove_theme_color_override("font_color")
-		card_visuals.icon.modulate = Color(1, 1, 1, 1)
+		card_visuals.art.modulate = Color(1, 1, 1, 1)
 
 
 func _set_char_stats(value: CharacterStats) -> void:

@@ -1,11 +1,11 @@
 [gd_resource type="Resource" load_steps=2 format=3 uid="uid://job1r37vvp03"]
 
-[ext_resource type="Script" path="res://characters/warrior/cards/25_recupera_energia_de_ayudar.gd" id="1_ybm4k"]
-
+[ext_resource type="Script" path="res://characters/warrior/cards/23_recupera_energia_de_ayudar.gd" id="1_ybm4k"]
 
 [resource]
 script = ExtResource("1_ybm4k")
-id = "Recupera_energia_gastada_ayudar"
+id = 23
+name = "recupera energia de ayudar"
 type = 1
 rarity = 0
 target = 4

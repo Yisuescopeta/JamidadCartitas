@@ -4,7 +4,8 @@
 
 [resource]
 script = ExtResource("1_m0h42")
-id = "daño_por_cambios"
+id = 11
+name = "dano al cambiar"
 type = 2
 rarity = 2
 target = 0
@@ -12,4 +13,4 @@ cost = 1
 costeExtra = 0
 dueno = 0
 exhausts = false
-tooltip_text = "[center]At the start of your turn, gain 2 [color=\"ffdf00\"]Muscle[/color].[/center]"
+tooltip_text = "[center]Inflinge [color=\"ff0000\"]%s[/color] de daño por cada cambio al enemigo[/center]"

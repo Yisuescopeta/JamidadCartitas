@@ -7,7 +7,6 @@
 [ext_resource type="Resource" uid="uid://ch0yjaq4v3y8p" path="res://characters/warrior/cards/5_ dano_extra_por_cambio.tres" id="8_uvdat"]
 [ext_resource type="Resource" uid="uid://dlb442gsrw2mh" path="res://characters/warrior/cards/4_debil.tres" id="9_5jp2f"]
 
-
 [resource]
 script = ExtResource("1_ncslu")
 cards = Array[ExtResource("1_tnkis")]([ExtResource("2_exbcq"), ExtResource("2_exbcq"), ExtResource("2_exbcq"), ExtResource("2_exbcq"), ExtResource("2_exbcq"), ExtResource("7_qdkrm"), ExtResource("7_qdkrm"), ExtResource("7_qdkrm"), ExtResource("7_qdkrm"), ExtResource("7_qdkrm"), ExtResource("7_qdkrm"), ExtResource("8_uvdat"), ExtResource("9_5jp2f")])

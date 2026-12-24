@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bgy1juwji8ww1"
-path="res://.godot/imported/warrior_block.png-43781bdf7a570be66700ecb5617b73ed.ctex"
+path="res://.godot/imported/bloqueo basico.png-7c8d84322f14bb5f63a66292b5128383.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/cards/warrior_block.png"
-dest_files=["res://.godot/imported/warrior_block.png-43781bdf7a570be66700ecb5617b73ed.ctex"]
+source_file="res://art/cards/bloqueo basico.png"
+dest_files=["res://.godot/imported/bloqueo basico.png-7c8d84322f14bb5f63a66292b5128383.ctex"]
 
 [params]
 

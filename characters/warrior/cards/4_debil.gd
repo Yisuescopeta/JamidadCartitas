@@ -7,7 +7,7 @@ var weak_duration := 2
 
 
 func get_default_tooltip() -> String:
-	return tooltip_text % base_damage
+	return tooltip_text % [base_damage, weak_duration]
 
 
 func get_updated_tooltip(player_modifiers: ModifierHandler, enemy_modifiers: ModifierHandler) -> String:

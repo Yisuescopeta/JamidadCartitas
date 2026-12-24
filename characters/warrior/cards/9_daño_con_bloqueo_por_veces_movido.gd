@@ -2,14 +2,13 @@ extends Card
 
 var base_block := 0
 var base_dmg :=6
-var exhaust_amount := 1
 
 func block(modifiers: ModifierHandler) -> int:
 	var battle := modifiers.get_parent().get_parent() as Battle
 	return base_block 
 
 func get_default_tooltip() -> String:
-	return tooltip_text % base_block
+	return tooltip_text % base_dmg
 
 
 func get_updated_tooltip(_player_modifiers: ModifierHandler, _enemy_modifiers: ModifierHandler) -> String:
