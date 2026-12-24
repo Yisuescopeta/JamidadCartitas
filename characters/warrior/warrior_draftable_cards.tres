@@ -1,21 +1,19 @@
-[gd_resource type="Resource" script_class="CardPile" load_steps=15 format=3 uid="uid://cno2mmhf4bjci"]
+[gd_resource type="Resource" script_class="CardPile" load_steps=14 format=3 uid="uid://cno2mmhf4bjci"]
 
 [ext_resource type="Script" path="res://custom_resources/card.gd" id="1_byq7g"]
 [ext_resource type="Script" path="res://custom_resources/card_pile.gd" id="1_x06dg"]
-[ext_resource type="Resource" uid="uid://crqci45ocjfug" path="res://characters/warrior/cards/24_debil_si_ayuda.tres" id="2_luug1"]
-[ext_resource type="Resource" uid="uid://cjrv50c5tvvwk" path="res://characters/warrior/cards/16_debil_y_mejorado_si_debil_y_vulnerable.tres" id="3_ewb65"]
-[ext_resource type="Resource" uid="uid://e2mkhbevkbdp" path="res://characters/warrior/cards/22_ataque_si_ayuda_bloqueo_area.tres" id="4_8qlxe"]
-[ext_resource type="Resource" uid="uid://dtw6eah0eacn2" path="res://characters/warrior/cards/20_ataque_X_veces_por_ayuda_area.tres" id="5_qf0ta"]
-[ext_resource type="Resource" uid="uid://clgij30s62hvl" path="res://characters/warrior/cards/7.bloqueo_por_cambio.tres" id="6_24nfq"]
-[ext_resource type="Resource" uid="uid://de5hmkd8fkkpy" path="res://characters/warrior/cards/14_mas_bloqueo_por_debil_y_vulnerable.tres" id="7_b1e1x"]
-[ext_resource type="Resource" uid="uid://bfaxvueinm7wg" path="res://characters/warrior/cards/6_cambiar_enemigo.tres" id="8_3l32h"]
-[ext_resource type="Resource" uid="uid://wvbwant2r088" path="res://characters/warrior/cards/10_dano_al_cambiar.tres" id="9_j2w8y"]
-[ext_resource type="Resource" uid="uid://cefsswhn3fj31" path="res://characters/warrior/cards/robar_al_aplicar_debil.tres" id="10_2l0q7"]
-[ext_resource type="Resource" uid="uid://dlb442gsrw2mh" path="res://characters/warrior/cards/4_debil.tres" id="11_h3xyx"]
-[ext_resource type="Resource" uid="uid://ddtjpn845pl28" path="res://characters/warrior/cards/26_energia_por_ayudas.tres" id="12_8ya1m"]
-[ext_resource type="Resource" uid="uid://job1r37vvp03" path="res://characters/warrior/cards/25_recupera_energia_de_ayudar.tres" id="13_0qmlo"]
-
+[ext_resource type="Resource" uid="uid://crqci45ocjfug" path="res://characters/warrior/cards/Aplica_debil_ayuda.tres" id="2_luug1"]
+[ext_resource type="Resource" uid="uid://cjrv50c5tvvwk" path="res://characters/warrior/cards/Aplica_debil_extra_si_debil_y_vulnerable.tres" id="3_ewb65"]
+[ext_resource type="Resource" uid="uid://e2mkhbevkbdp" path="res://characters/warrior/cards/Ataque_si_ayuda_bloqueo_area.tres" id="4_8qlxe"]
+[ext_resource type="Resource" uid="uid://dtw6eah0eacn2" path="res://characters/warrior/cards/ataque_X_veces_por_cada_ayuda_area.tres" id="5_qf0ta"]
+[ext_resource type="Resource" uid="uid://clgij30s62hvl" path="res://characters/warrior/cards/aumenta_bloqueo_por_cada_cambio.tres" id="6_24nfq"]
+[ext_resource type="Resource" uid="uid://de5hmkd8fkkpy" path="res://characters/warrior/cards/aumenta_bloqueo_por_debil_y_vulnerable.tres" id="7_b1e1x"]
+[ext_resource type="Resource" uid="uid://bfaxvueinm7wg" path="res://characters/warrior/cards/cambiarEnemigo.tres" id="8_3l32h"]
+[ext_resource type="Resource" uid="uid://wvbwant2r088" path="res://characters/warrior/cards/daño_por_cambios.tres" id="9_j2w8y"]
+[ext_resource type="Resource" uid="uid://cefsswhn3fj31" path="res://characters/warrior/cards/robar_por_debil.tres" id="10_2l0q7"]
+[ext_resource type="Resource" uid="uid://dlb442gsrw2mh" path="res://characters/warrior/cards/weak.tres" id="11_h3xyx"]
+[ext_resource type="Resource" uid="uid://ddtjpn845pl28" path="res://characters/warrior/cards/energia_por_ayudas.tres" id="12_8ya1m"]
 
 [resource]
 script = ExtResource("1_x06dg")
-cards = Array[ExtResource("1_byq7g")]([ExtResource("2_luug1"), ExtResource("3_ewb65"), ExtResource("4_8qlxe"), ExtResource("5_qf0ta"), ExtResource("6_24nfq"), ExtResource("7_b1e1x"), ExtResource("8_3l32h"), ExtResource("9_j2w8y"), ExtResource("10_2l0q7"), ExtResource("11_h3xyx"), ExtResource("12_8ya1m"), ExtResource("13_0qmlo")])
+cards = Array[ExtResource("1_byq7g")]([ExtResource("2_luug1"), ExtResource("3_ewb65"), ExtResource("4_8qlxe"), ExtResource("5_qf0ta"), ExtResource("6_24nfq"), ExtResource("7_b1e1x"), ExtResource("8_3l32h"), ExtResource("9_j2w8y"), ExtResource("10_2l0q7"), ExtResource("11_h3xyx"), ExtResource("12_8ya1m"), null])

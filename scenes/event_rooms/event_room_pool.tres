@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="EventRoomPool" load_steps=7 format=3 uid="uid://bncylsfojpqyu"]
 
-[ext_resource type="PackedScene" uid="uid://2ihh22mte1yc" path="res://scenes/event_rooms/descarte_aleatorio.tscn" id="1_kc52e"]
+[ext_resource type="PackedScene" uid="uid://uftd6att6wct" path="res://scenes/event_rooms/cambiar_vida_por_oro.tscn" id="1_gsd3q"]
 [ext_resource type="Script" path="res://custom_resources/event_room_pool.gd" id="1_nlwb2"]
 [ext_resource type="PackedScene" uid="uid://g8ya03t8eema" path="res://scenes/event_rooms/gamble_event.tscn" id="2_qd8ay"]
 [ext_resource type="PackedScene" uid="uid://qd2lt374xj2l" path="res://scenes/event_rooms/helpful_boi_event.tscn" id="3_kims5"]
@@ -9,4 +9,4 @@
 
 [resource]
 script = ExtResource("1_nlwb2")
-event_rooms = Array[PackedScene]([ExtResource("1_kc52e"), ExtResource("2_qd8ay"), ExtResource("3_kims5"), ExtResource("4_nmp1n"), ExtResource("5_kkuba")])
+event_rooms = Array[PackedScene]([ExtResource("1_gsd3q")])
