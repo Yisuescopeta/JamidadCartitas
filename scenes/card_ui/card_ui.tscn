@@ -27,8 +27,6 @@ theme = ExtResource("1_yv4pj")
 script = ExtResource("2_uam7p")
 
 [node name="CardVisuals" parent="." instance=ExtResource("3_4urr7")]
-offset_right = 25.0
-offset_bottom = 30.0
 mouse_filter = 2
 
 [node name="DropPointDetector" type="Area2D" parent="."]

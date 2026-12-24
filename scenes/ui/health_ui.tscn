@@ -4,6 +4,9 @@
 [ext_resource type="Script" path="res://scenes/ui/health_ui.gd" id="1_j2epd"]
 
 [node name="HealthUI" type="HBoxContainer"]
+offset_left = 2.0
+offset_right = 64.0
+offset_bottom = 8.0
 theme_override_constants/separation = 2
 script = ExtResource("1_j2epd")
 
