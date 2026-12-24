@@ -22,6 +22,11 @@ func initialize_status(target: Node) -> void:
 		exposed_modifier_value.percent_value = MODIFIER
 		dmg_taken_modifier.add_new_value(exposed_modifier_value)
 	
+	var player_handler :=target.get_tree().get_first_node_in_group("player_handler") as PlayerHandler
+	if player_handler.player.status_handler._has_status("Robar_por_vulnerable"):
+		if player_handler:
+			player_handler.draw_cards(1)
+			
 	if not status_changed.is_connected(_on_status_changed):
 		status_changed.connect(_on_status_changed.bind(dmg_taken_modifier))
 

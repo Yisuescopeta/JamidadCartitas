@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://d4c8yfl4f4sat"]
+
+[ext_resource type="Script" path="res://characters/warrior/cards/2_bloqueo.gd" id="1_di0cb"]
+
+[resource]
+script = ExtResource("1_di0cb")
+id = ""
+type = 0
+rarity = 0
+target = 0
+cost = 0
+costeExtra = 0
+dueno = 0
+exhausts = false
+tooltip_text = ""

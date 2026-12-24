@@ -25,7 +25,7 @@ func _on_map_exited(_room: Room) -> void:
 
 func _on_enemy_swich(_enemigo: Enemy) -> void:
 	change_this_turn += 1
-	
+	print("entra mal" )
 	if change_this_turn < change_required:
 		return
 	

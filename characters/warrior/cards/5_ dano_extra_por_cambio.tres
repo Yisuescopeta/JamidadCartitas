@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://ch0yjaq4v3y8p"]
+
+[ext_resource type="Script" path="res://characters/warrior/cards/5_ dano_extra_por_cambio.gd" id="1_56iio"]
+
+[resource]
+script = ExtResource("1_56iio")
+id = "ataque_aumenta_daño_por_cada_cambio"
+type = 0
+rarity = 0
+target = 1
+cost = 0
+costeExtra = 0
+dueno = 1
+exhausts = false
+tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage.[/center]"

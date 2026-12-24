@@ -43,9 +43,16 @@ position = Vector2(0, -41)
 
 [node name="Background" type="Sprite2D" parent="."]
 modulate = Color(0.321569, 0.321569, 0.321569, 1)
+scale = Vector2(1, 0.368056)
 texture = ExtResource("1_ybkl6")
 centered = false
-metadata/_edit_lock_ = true
+
+[node name="Background2" type="Sprite2D" parent="."]
+modulate = Color(0.321569, 0.321569, 0.321569, 1)
+position = Vector2(0, 56)
+scale = Vector2(1, 0.368056)
+texture = ExtResource("1_ybkl6")
+centered = false
 
 [node name="CardDropAreaArriba" type="Area2D" parent="."]
 collision_layer = 2

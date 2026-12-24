@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://bfaxvueinm7wg"]
+
+[ext_resource type="Script" path="res://characters/warrior/cards/6_cambiar_enemigo.gd" id="1_y6oyd"]
+
+[resource]
+script = ExtResource("1_y6oyd")
+id = "warrior_angry_anvil"
+type = 1
+rarity = 1
+target = 1
+cost = 0
+costeExtra = 1
+dueno = 0
+exhausts = false
+tooltip_text = "Mueve a un enemigo al otro lado"

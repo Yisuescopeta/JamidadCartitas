@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://dgmt1mi0fiplh"]
+
+[ext_resource type="Script" path="res://characters/warrior/cards/23_vulnerabilidad_si_ayuda.gd" id="1_pioqb"]
+
+
+[resource]
+script = ExtResource("1_pioqb")
+id = "Aplica_vulnerabilidad_ayuda.gd"
+type = 0
+rarity = 0
+target = 1
+cost = 1
+costeExtra = 1
+dueno = 1
+exhausts = false
+tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage.[/center]"

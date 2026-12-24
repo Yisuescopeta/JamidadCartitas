@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://e2mkhbevkbdp"]
+
+[ext_resource type="Script" path="res://characters/warrior/cards/22_ataque_si_ayuda_bloqueo_area.gd" id="1_4vjd5"]
+
+
+[resource]
+script = ExtResource("1_4vjd5")
+id = "Ataque_si_ayuda_bloqueo_area"
+type = 0
+rarity = 0
+target = 2
+cost = 1
+costeExtra = 1
+dueno = 0
+exhausts = false
+tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage.[/center]"

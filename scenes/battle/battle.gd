@@ -3,6 +3,7 @@ extends Node2D
 
 @export var battle_stats: BattleStats
 @export var char_stats: CharacterStats
+var char_stats_arriba: CharacterStats
 @export var music: AudioStream
 @export var relics: RelicHandler
 
@@ -35,6 +36,7 @@ func start_battle() -> void:
 	MusicPlayer.play(music, true)
 	
 	battle_ui.char_stats = char_stats
+	$Player2.stats = char_stats_arriba
 	player.stats = char_stats
 	player_handler.relics = relics
 	enemy_handler.setup_enemies(battle_stats)
@@ -56,6 +58,9 @@ func cambiar_enemigo(enemigo: Enemy) -> void:
 	enemigo.global_position = destino.global_position + enemigo.posicion_inicial
 	enemigo.esta_en_b = not enemigo.esta_en_b
 	enemigo.num_changes+=1
+	if player.status_handler._has_status("Daño_por_cambio"):
+		var modifier: Modifier.Type
+		enemigo.take_damage(4, modifier,true)
 	cambiar_objetivo_enemigo(enemigo)
 
 func cambiar_objetivo_enemigo(enemigo: Enemy) -> void:
