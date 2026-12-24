@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://do2lw36ell1ub"
-path="res://.godot/imported/ataque basico.png-4a3f4a5cf647c7b772fa72e429b67755.ctex"
+uid="uid://bgy1juwji8ww1"
+path="res://.godot/imported/2.png-2642ad05aa18b02222a83111b7c340a9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/cards/ataque basico.png"
-dest_files=["res://.godot/imported/ataque basico.png-4a3f4a5cf647c7b772fa72e429b67755.ctex"]
+source_file="res://art/cards/2.png"
+dest_files=["res://.godot/imported/2.png-2642ad05aa18b02222a83111b7c340a9.ctex"]
 
 [params]
 
