@@ -15,6 +15,7 @@ const MAIN_MENU_PATH := "res://scenes/ui/main_menu.tscn"
 @onready var map: Map = $Map
 @onready var current_view: Node = $CurrentView
 @onready var health_ui: HealthUI = %HealthUI
+@onready var health_ui2: HealthUI = %HealthUI2
 @onready var gold_ui: GoldUI = %GoldUI
 @onready var relic_handler: RelicHandler = %RelicHandler
 @onready var relic_tooltip: RelicTooltip = %RelicTooltip
@@ -145,6 +146,8 @@ func _setup_event_connections() -> void:
 func _setup_top_bar():
 	character.stats_changed.connect(health_ui.update_stats.bind(character))
 	health_ui.update_stats(character)
+	character_arriba.stats_changed.connect(health_ui2.update_stats.bind(character_arriba))
+	health_ui2.update_stats(character_arriba)
 	gold_ui.run_stats = stats
 	
 	relic_handler.add_relic(character.starting_relic)
