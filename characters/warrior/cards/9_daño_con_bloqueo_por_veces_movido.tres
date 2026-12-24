@@ -1,6 +1,6 @@
 [gd_resource type="Resource" load_steps=2 format=3 uid="uid://d2m0idpwph1b2"]
 
-[ext_resource type="Script" path="res://characters/warrior/cards/9_bloqueo_y_dano_por_veces_movido.gd" id="1_rj8cm"]
+[ext_resource type="Script" path="res://characters/warrior/cards/9_daño_con_bloqueo_por_veces_movido.gd" id="1_rj8cm"]
 
 [resource]
 script = ExtResource("1_rj8cm")
@@ -13,5 +13,4 @@ cost = 0
 costeExtra = 0
 dueno = 1
 exhausts = false
-tooltip_text = "[center]Inflige daño y obtén bloqueo por cada cambio sufrido
-RETIENE[/center]"
+tooltip_text = "[center]Inflige [color=\"ff0000\"]%s[/color]  y obtén bloqueo por cada cambio sufrido[/center]"

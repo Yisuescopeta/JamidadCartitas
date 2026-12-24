@@ -11,8 +11,9 @@
 [ext_resource type="Script" path="res://custom_resources/card_pile.gd" id="8_58oyg"]
 [ext_resource type="Resource" uid="uid://bg85letpxeqjn" path="res://characters/warrior/cards/19_dano_si_ayuda_bloqueo.tres" id="8_pnyg1"]
 [ext_resource type="Resource" uid="uid://ddok7pkr4nwm" path="res://characters/warrior/cards/17_dano_x_veces_por_ayuda.tres" id="9_nvhlj"]
-[ext_resource type="Resource" uid="uid://d2m0idpwph1b2" path="res://characters/warrior/cards/9_bloqueo_y_dano_por_veces_movido.tres" id="10_v3nwk"]
+[ext_resource type="Resource" uid="uid://d2m0idpwph1b2" path="res://characters/warrior/cards/9_daño_con_bloqueo_por_veces_movido.tres" id="10_v3nwk"]
 [ext_resource type="Resource" uid="uid://coyby0ekjwdjy" path="res://characters/warrior/cards/16_robar_al_aplicar_vulnerable.tres" id="11_lbj4y"]
+
 
 
 [resource]
