@@ -19,7 +19,7 @@ func set_card(value: Card) -> void:
 	cost.text = str(card.cost)
 	rarity.modulate = Card.RARITY_COLORS[card.rarity]
 	base.texture = Card.TYPE_STYLES[card.type]
-	var art_path := "res://art/cards/" + str(card.name) + ".png"
+	var art_path := "res://art/cards/" + str(card.id) + ".png"
 
 	#TODO modificar al tener arte
 	if ResourceLoader.exists(art_path):
