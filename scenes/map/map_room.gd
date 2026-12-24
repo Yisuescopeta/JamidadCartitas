@@ -7,12 +7,12 @@ signal room_selected_mirrored(room: Room)
 
 const ICONS := {
 	Room.Type.NOT_ASSIGNED: [null, Vector2.ONE],
-	Room.Type.MONSTER: [preload("res://art/tile_0103.png"), Vector2.ONE],
-	Room.Type.TREASURE: [preload("res://art/tile_0089.png"), Vector2.ONE],
-	Room.Type.CAMPFIRE: [preload("res://art/player_heart.png"), Vector2(0.6, 0.6)],
-	Room.Type.SHOP: [preload("res://art/gold.png"), Vector2(0.6, 0.6)],
-	Room.Type.BOSS: [preload("res://art/tile_0105.png"), Vector2(1.25, 1.25)],
-	Room.Type.EVENT: [preload("res://art/rarity.png"), Vector2(0.9, 0.9)],
+	Room.Type.MONSTER: [preload("res://art/map_sprites/fight.png")],
+	Room.Type.TREASURE: [preload("res://art/map_sprites/bounty.png")],
+	Room.Type.CAMPFIRE: [preload("res://art/map_sprites/campfire.png")],
+	Room.Type.SHOP: [preload("res://art/map_sprites/bounty.png")],
+	Room.Type.BOSS: [preload("res://art/map_sprites/boss.png"),],
+	Room.Type.EVENT: [preload("res://art/map_sprites/rand.png"),],
 }
 
 @onready var sprite_2d: Sprite2D = $Visuals/Sprite2D
@@ -37,8 +37,6 @@ func set_room(new_data: Room) -> void:
 	position = room.position
 	line_2d.rotation_degrees = randi_range(0, 360)
 	sprite_2d.texture = ICONS[room.type][0]
-	sprite_2d.scale = ICONS[room.type][1]
-
 
 func show_selected() -> void:
 	line_2d.modulate = Color.WHITE

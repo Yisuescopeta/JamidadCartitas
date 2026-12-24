@@ -20,7 +20,7 @@
 [ext_resource type="Script" path="res://scenes/ui/red_flash.gd" id="15_qvh8t"]
 [ext_resource type="PackedScene" uid="uid://dx377oa3pkut" path="res://scenes/ui/card_pile_opener.tscn" id="17_djv03"]
 [ext_resource type="PackedScene" uid="uid://dfig8d63ggof1" path="res://scenes/ui/battle_over_panel.tscn" id="17_xrby7"]
-[ext_resource type="Texture2D" uid="uid://c7c8cgkuro8b3" path="res://art/discard.png" id="18_g47ei"]
+[ext_resource type="Texture2D" uid="uid://n3b3eqrx46fu" path="res://art/battle_sprites/discard.png" id="19_xlli1"]
 [ext_resource type="PackedScene" uid="uid://d2jq2r5hb1ajk" path="res://scenes/ui/card_pile_view.tscn" id="21_rnul2"]
 [ext_resource type="PackedScene" uid="uid://c3fu2yk5vm3qb" path="res://scenes/ui/status_view.tscn" id="22_kfjwu"]
 
@@ -181,7 +181,7 @@ offset_right = -211.0
 offset_bottom = -4.0
 grow_horizontal = 0
 grow_vertical = 0
-texture_normal = ExtResource("18_g47ei")
+texture_normal = ExtResource("19_xlli1")
 counter = NodePath("Counter")
 
 [node name="Counter" type="Label" parent="BattleUI/DiscardPileButton"]
