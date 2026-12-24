@@ -13,4 +13,4 @@ cost = 1
 costeExtra = 0
 dueno = 0
 exhausts = false
-tooltip_text = "[center]At the start of your turn, gain 2 [color=\"ffdf00\"]Muscle[/color].[/center]"
+tooltip_text = "[center]Recupera [color=\"c084fc\"]%s[/color] de energía cada [color=\"ff9900\"]%s [/color] ayudas[/center]"
