@@ -1,16 +1,16 @@
 [gd_resource type="Resource" load_steps=2 format=3 uid="uid://d2m0idpwph1b2"]
 
-[ext_resource type="Script" path="res://characters/warrior/cards/9_daño_con_bloqueo_por_veces_movido.gd" id="1_rj8cm"]
+[ext_resource type="Script" path="res://characters/warrior/cards/9_daño_con_bloqueo_por_veces_movido.gd" id="1_djx4w"]
 
 [resource]
-script = ExtResource("1_rj8cm")
+script = ExtResource("1_djx4w")
 id = 9
 name = "bloque y dano por veces movido"
-type = 2
+type = 0
 rarity = 0
 target = 1
 cost = 0
 costeExtra = 0
 dueno = 1
 exhausts = false
-tooltip_text = "[center]Inflige [color=\"ff0000\"]%s[/color]  y obtén bloqueo por cada cambio sufrido[/center]"
+tooltip_text = "[center]Inflige [color=\"ff0000\"]%s[/color]  y obtén bloqueo por cada cambio que haya sufrido el enemigo en todo el combate[/center]"
