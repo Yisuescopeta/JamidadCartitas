@@ -249,14 +249,13 @@ func _set_room_randomly(room_to_set: Room) -> void:
 	if type_candidate == Room.Type.EVENT:
 		
 		var event_scene=event_room_pool.get_random()
-		
-		while used_events.has(event_scene) and used_events.size()<5:
+		print(event_room_pool.event_rooms.size())
+		while used_events.has(event_scene) and used_events.size()<event_room_pool.event_rooms.size():
 			event_scene=event_room_pool.get_random()
 		room_to_set.event_scene = event_scene
 		mirrowed_room.event_scene=event_scene
 		used_events.append(event_scene)
-		if used_events.size()>=5:
-			print(used_events)
+		if used_events.size()>=event_room_pool.event_rooms.size():
 			used_events.clear()
 
 
