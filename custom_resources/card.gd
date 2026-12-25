@@ -31,7 +31,6 @@ const TYPE_STYLES := {
 
 @export_group("Card Visuals")
 @export_multiline var tooltip_text: String
-@export var usar_valor_actualizado: bool = false
 @export var sound: AudioStream
 
 var propietario: Player = null

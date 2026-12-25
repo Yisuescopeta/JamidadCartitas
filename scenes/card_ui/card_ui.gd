@@ -76,10 +76,8 @@ func actualizar_descripcion() -> String:
 
 	var valores_actualizados: Array = card.get_updated_tooltip(player_modifiers,get_active_enemy_modifiers())
 
-	if card.usar_valor_actualizado and not valores_actualizados.is_empty() and not valores.is_empty():
+	if not valores_actualizados.is_empty() and not valores.is_empty():
 		valores[0] = valores_actualizados[0]
-	else:
-		valores.append_array(valores_actualizados)
 
 	var partes := card.tooltip_text.split("%s")
 	var texto := partes[0]
