@@ -13,4 +13,5 @@ cost = 0
 costeExtra = 0
 dueno = 0
 exhausts = false
-tooltip_text = "[center]Inflige [color=\"ff0000\"]%s[/color] de daño tantas veces como ayudas realizadas este turno[/center]"
+tooltip_text = "[center]Inflige [color=\"ff0000\"]%s[/color] de daño tantas veces como ayudas realizadas este turno. (%s veces,  [color=\"ff0000\"]%s[/color] de daño)[/center]
+"

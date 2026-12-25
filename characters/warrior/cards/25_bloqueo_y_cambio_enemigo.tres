@@ -13,4 +13,4 @@ cost = 1
 costeExtra = 1
 dueno = 0
 exhausts = false
-tooltip_text = "Obtiene [color=\"38bdf8\"]%s[/color] de bloqueo"
+tooltip_text = "Obtiene [color=\"38bdf8\"]%s[/color] de bloqueo y cambia al enemigo"

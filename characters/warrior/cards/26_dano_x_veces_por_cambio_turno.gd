@@ -19,7 +19,7 @@ func get_updated_tooltip(player_modifiers: ModifierHandler, enemy_modifiers: Mod
 		
 	var battle := player_modifiers.get_parent().get_parent() as Battle
 	
-	return [modified_dmg, battle.num_changes_per_turn]
+	return [ battle.num_changes_per_turn, modified_dmg]
 
 func apply_effects(targets: Array[Node], modifiers: ModifierHandler) -> void:
 	if targets.is_empty():
