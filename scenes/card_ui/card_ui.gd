@@ -11,10 +11,19 @@ const HOVER_STYLEBOX := preload("res://scenes/card_ui/card_hover_stylebox.tres")
 @export var card: Card : set = _set_card
 @export var char_stats: CharacterStats : set = _set_char_stats
 
+@onready var descripcion: RichTextLabel = $CardVisuals/Descripcion
 @onready var card_visuals: CardVisuals = $CardVisuals
 @onready var drop_point_detector: Area2D = $DropPointDetector
 @onready var card_state_machine: CardStateMachine = $CardStateMachine
 @onready var targets: Array[Node] = []
+@export_group("Animación de carta")
+
+@export var escala_hover: float = 2.5
+@export var elevacion_hover: float = 16.0
+@export var duracion_hover: float = 0.15
+
+var hover_tween: Tween
+
 
 var original_index := 0
 var parent: Control
@@ -56,17 +65,35 @@ func is_hovered() -> bool:
 	var rect := Rect2(Vector2.ZERO, self.size)
 	return rect.has_point(get_local_mouse_position())
 
-func request_tooltip() -> void:
+func actualizar_descripcion() -> String:
 	var valores: Array = card.get_default_tooltip()
-	var valores_updated: Array = card.get_updated_tooltip(
+
+	var valores_actualizados: Array = card.get_updated_tooltip(
 		player_modifiers,
 		get_active_enemy_modifiers()
 	)
 
-	valores.append_array(valores_updated)
+	valores.append_array(valores_actualizados)
 
-	var tooltip: String = card.tooltip_text % valores
-	Events.card_tooltip_requested.emit(tooltip)
+	var partes := card.tooltip_text.split("%s")
+	var texto := partes[0]
+
+	for i in range(1, partes.size()):
+		if i - 1 < valores.size():
+			texto += str(valores[i - 1])
+		else:
+			texto += "?"
+
+		texto += partes[i]
+
+	descripcion.text = texto
+	ajustar_texto()
+	return texto
+
+
+func request_tooltip() -> void:
+	var texto := actualizar_descripcion()
+	Events.card_tooltip_requested.emit(texto)
 
 func _on_gui_input(event: InputEvent) -> void:
 	card_state_machine.on_gui_input(event)
@@ -127,3 +154,54 @@ func _on_card_drag_or_aim_ended(_card: CardUI) -> void:
 
 func _on_char_stats_changed() -> void:
 	playable = char_stats.can_play_card(card)
+	
+func ampliar_carta() -> void:
+	if hover_tween:
+		hover_tween.kill()
+
+	actualizar_descripcion()
+
+	card_visuals.pivot_offset = Vector2(card_visuals.size.x / 2,card_visuals.size.y)
+
+	z_index = 20
+
+	hover_tween = create_tween()
+	hover_tween.set_parallel(true)
+	hover_tween.set_trans(Tween.TRANS_BACK)
+	hover_tween.set_ease(Tween.EASE_OUT)
+
+	hover_tween.tween_property(card_visuals,"scale",Vector2.ONE * escala_hover,duracion_hover)
+
+	hover_tween.tween_property(card_visuals,"position",Vector2(0, -elevacion_hover),duracion_hover)
+
+func reducir_carta(inmediato: bool = false) -> void:
+	if hover_tween:
+		hover_tween.kill()
+
+	z_index = 0
+
+	if inmediato:
+		card_visuals.scale = Vector2.ONE
+		card_visuals.position = Vector2.ZERO
+		return
+
+	hover_tween = create_tween()
+	hover_tween.set_parallel(true)
+	hover_tween.set_trans(Tween.TRANS_QUAD)
+	hover_tween.set_ease(Tween.EASE_OUT)
+
+	hover_tween.tween_property(card_visuals,"scale",Vector2.ONE,0.10)
+
+	hover_tween.tween_property(card_visuals,"position",Vector2.ZERO,0.10)
+
+func ajustar_texto() -> void:
+	var tamano := 18
+
+	descripcion.add_theme_font_size_override("normal_font_size",tamano)
+
+	while descripcion.get_content_height() > descripcion.size.y \
+			and tamano > 11:
+
+		tamano -= 1
+
+		descripcion.add_theme_font_size_override("normal_font_size",tamano)

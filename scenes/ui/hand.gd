@@ -15,6 +15,8 @@ func add_card(card: Card) -> void:
 	new_card_ui.parent = self
 	new_card_ui.char_stats = char_stats
 	new_card_ui.player_modifiers = player.modifier_handler
+	
+	new_card_ui.actualizar_descripcion()
 
 
 func discard_card(card: CardUI) -> void:
