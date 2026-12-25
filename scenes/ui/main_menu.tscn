@@ -1,15 +1,14 @@
-[gd_scene load_steps=20 format=3 uid="uid://4tj0qise1som"]
+[gd_scene load_steps=19 format=3 uid="uid://4tj0qise1som"]
 
 [ext_resource type="Script" path="res://scenes/ui/main_menu.gd" id="1_bck1p"]
-[ext_resource type="Texture2D" uid="uid://dpfqok8tuy4r7" path="res://art/tile_0084.png" id="1_uaqd2"]
 [ext_resource type="Resource" uid="uid://bd874b0h1q8n1" path="res://scenes/run/run_startup.tres" id="2_4poyw"]
-[ext_resource type="Texture2D" uid="uid://cwf6dyi56tgo" path="res://art/tile_0088.png" id="2_tcnoe"]
 [ext_resource type="Texture2D" uid="uid://bc76mc7s7aqcr" path="res://art/battle_sprites/rect_active.png" id="3_fj1ke"]
-[ext_resource type="Texture2D" uid="uid://cpydvk8mq66o5" path="res://art/tile_0087.png" id="3_vcouc"]
 [ext_resource type="Texture2D" uid="uid://bsnk78cqrfcvk" path="res://art/battle_sprites/rect.png" id="4_iqvfy"]
-[ext_resource type="Texture2D" uid="uid://con6y7mc74c5a" path="res://art/tile_0120.png" id="4_snr5i"]
-[ext_resource type="Texture2D" uid="uid://1u3b3hwqd8yh" path="res://art/tile_0110.png" id="5_pintp"]
-[ext_resource type="Texture2D" uid="uid://c24y6l0ivlqp7" path="res://art/tile_0108.png" id="6_6iwyb"]
+[ext_resource type="Texture2D" uid="uid://dfwbt28ky50j" path="res://art/characters/knight.png" id="5_ctrvk"]
+[ext_resource type="Texture2D" uid="uid://jhls08pgmefe" path="res://art/characters/witch.png" id="6_vo1i3"]
+[ext_resource type="Texture2D" uid="uid://bd38ckgffjkhb" path="res://art/enemies/bat.png" id="7_q7t02"]
+[ext_resource type="Texture2D" uid="uid://bqhl5wkcl3nb7" path="res://art/enemies/lion.png" id="8_l88be"]
+[ext_resource type="Texture2D" uid="uid://bkft4qeu8xn17" path="res://art/enemies/ghost.png" id="9_oo7r1"]
 
 [sub_resource type="Gradient" id="Gradient_7af3e"]
 colors = PackedColorArray(0.2, 0.117647, 0.0509804, 1, 0.054902, 0, 0.0588235, 1)
@@ -73,8 +72,7 @@ offset_right = 105.0
 offset_bottom = -13.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "My Awesome
-Roguelike Deckbuilder"
+text = "EnHeBrar"
 label_settings = SubResource("LabelSettings_rnxpd")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -120,37 +118,29 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_l8goj")
 text = "Exit"
 
 [node name="Wizard" type="Sprite2D" parent="."]
-position = Vector2(20, 105)
-scale = Vector2(2, 2)
-texture = ExtResource("1_uaqd2")
-
-[node name="Assassin" type="Sprite2D" parent="."]
-position = Vector2(49, 100)
-scale = Vector2(2, 2)
-texture = ExtResource("2_tcnoe")
+position = Vector2(37, 112)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("5_ctrvk")
 
 [node name="Warrior" type="Sprite2D" parent="."]
-position = Vector2(37, 121)
-scale = Vector2(2, 2)
-texture = ExtResource("3_vcouc")
+position = Vector2(35, 37)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("6_vo1i3")
 
 [node name="Bat" type="Sprite2D" parent="."]
-position = Vector2(204, 105)
-scale = Vector2(2, 2)
-texture = ExtResource("4_snr5i")
-flip_h = true
+position = Vector2(192, 83)
+scale = Vector2(0.063, 0.063)
+texture = ExtResource("7_q7t02")
 
 [node name="Crab" type="Sprite2D" parent="."]
-position = Vector2(220, 125)
-scale = Vector2(2, 2)
-texture = ExtResource("5_pintp")
-flip_h = true
+position = Vector2(232, 117)
+scale = Vector2(0.063, 0.063)
+texture = ExtResource("8_l88be")
 
 [node name="Ghost" type="Sprite2D" parent="."]
-position = Vector2(233, 101)
-scale = Vector2(2, 2)
-texture = ExtResource("6_6iwyb")
-flip_h = true
+position = Vector2(232, 43)
+scale = Vector2(0.063, 0.063)
+texture = ExtResource("9_oo7r1")
 
 [connection signal="pressed" from="VBoxContainer/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="VBoxContainer/NewRun" to="." method="_on_new_run_pressed"]

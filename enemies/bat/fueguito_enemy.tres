@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=4 format=3 uid="uid://bbo24od4aavfj"]
+
+[ext_resource type="PackedScene" uid="uid://d3b23v3dpsd60" path="res://enemies/bat/bat_enemy_ai.tscn" id="1_w5jbl"]
+[ext_resource type="Texture2D" uid="uid://ckqd83b5togvh" path="res://art/characters/enemies/flame.png" id="2_f1673"]
+[ext_resource type="Script" path="res://custom_resources/enemy_stats.gd" id="3_pcmac"]
+
+[resource]
+script = ExtResource("3_pcmac")
+ai = ExtResource("1_w5jbl")
+max_health = 16
+art = ExtResource("2_f1673")

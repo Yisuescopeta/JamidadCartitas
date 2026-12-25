@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://drfie5yxs02sp" path="res://scenes/ui/marco_dropeo.tscn" id="5_8wrcu"]
 [ext_resource type="Script" path="res://scenes/ui/battle_ui.gd" id="7_18vit"]
 [ext_resource type="Script" path="res://scenes/player/player_handler.gd" id="8_3di7i"]
-[ext_resource type="Resource" uid="uid://bbo24od4aavfj" path="res://enemies/bat/bat_enemy.tres" id="8_d4c2d"]
+[ext_resource type="Resource" uid="uid://bbo24od4aavfj" path="res://enemies/bat/fueguito_enemy.tres" id="8_d4c2d"]
 [ext_resource type="Resource" uid="uid://bpmg71wyxiavh" path="res://characters/wizard/wizard.tres" id="10_t3pqh"]
 [ext_resource type="PackedScene" uid="uid://bnbwu7pkbrwox" path="res://scenes/ui/mana_ui.tscn" id="11_2vu01"]
 [ext_resource type="Theme" uid="uid://c8cqncsqlplyu" path="res://main_theme.tres" id="13_523u4"]
