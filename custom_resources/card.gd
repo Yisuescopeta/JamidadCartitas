@@ -31,6 +31,7 @@ const TYPE_STYLES := {
 
 @export_group("Card Visuals")
 @export_multiline var tooltip_text: String
+@export var usar_valor_actualizado: bool = false
 @export var sound: AudioStream
 
 var propietario: Player = null
@@ -73,19 +74,14 @@ func _get_targets(targets: Array[Node]) -> Array[Node]:
 func play(targets: Array[Node], char_stats: CharacterStats, modifiers: ModifierHandler, aliado: Player = null) -> bool:
 	propietario = null
 	aliado_ayudado = null
-	var coste_total := cost + costeExtra
-	
-
 	if aliado != null:
 		var batalla := aliado.get_parent() as Battle
-
 		if batalla != null:
 			propietario = batalla.jugador_por_propietario.get(dueno)
-
-			if aliado == propietario:
-				coste_total = cost
-			elif propietario != null:
+			if propietario != null and aliado != propietario:
 				aliado_ayudado = aliado
+
+	var coste_total := coste_para(aliado == null or aliado != propietario)
 
 	if char_stats.mana < coste_total:
 		propietario = null
@@ -108,6 +104,8 @@ func play(targets: Array[Node], char_stats: CharacterStats, modifiers: ModifierH
 func apply_effects(_targets: Array[Node], _modifiers: ModifierHandler) -> void:
 	pass
 
+func coste_para(ayuda: bool) -> int:
+	return cost + (costeExtra if ayuda else 0)
 
 func get_default_tooltip() -> Array:
 	return []

@@ -13,4 +13,5 @@ cost = 1
 costeExtra = 1
 dueno = 0
 exhausts = false
-tooltip_text = "[center]Inflige [color=#ff0000]%s[/color] de daño en area ([color=#ff0000]%s[/color] de daño en area )[/center]"
+tooltip_text = "[center]Inflige [color=#ff0000]%s[/color] de daño en area.[/center]"
+usar_valor_actualizado = false

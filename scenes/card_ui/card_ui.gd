@@ -43,6 +43,12 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	card_state_machine.on_input(event)
 
+	if event is InputEventMouseMotion:
+		var estado := card_state_machine.current_state
+
+		if estado and estado.state in [CardState.State.DRAGGING, CardState.State.AIMING]:
+			actualizar_coste()
+
 
 func animate_to_position(new_position: Vector2, duration: float) -> void:
 	tween = create_tween().set_trans(Tween.TRANS_CIRC).set_ease(Tween.EASE_OUT)
@@ -68,12 +74,12 @@ func is_hovered() -> bool:
 func actualizar_descripcion() -> String:
 	var valores: Array = card.get_default_tooltip()
 
-	var valores_actualizados: Array = card.get_updated_tooltip(
-		player_modifiers,
-		get_active_enemy_modifiers()
-	)
+	var valores_actualizados: Array = card.get_updated_tooltip(player_modifiers,get_active_enemy_modifiers())
 
-	valores.append_array(valores_actualizados)
+	if card.usar_valor_actualizado and not valores_actualizados.is_empty() and not valores.is_empty():
+		valores[0] = valores_actualizados[0]
+	else:
+		valores.append_array(valores_actualizados)
 
 	var partes := card.tooltip_text.split("%s")
 	var texto := partes[0]
@@ -87,7 +93,7 @@ func actualizar_descripcion() -> String:
 		texto += partes[i]
 
 	descripcion.text = texto
-	ajustar_texto()
+
 	return texto
 
 
@@ -150,6 +156,7 @@ func _on_card_drag_or_aiming_started(used_card: CardUI) -> void:
 func _on_card_drag_or_aim_ended(_card: CardUI) -> void:
 	disabled = false
 	playable = char_stats.can_play_card(card)
+	card_visuals.cost.text = str(card.cost)
 
 
 func _on_char_stats_changed() -> void:
@@ -205,3 +212,17 @@ func ajustar_texto() -> void:
 		tamano -= 1
 
 		descripcion.add_theme_font_size_override("normal_font_size",tamano)
+
+func actualizar_coste() -> void:
+	var aliado: Player = $CardStateMachine/CardReleasedState.aliado_bajo_el_cursor()
+
+	var coste := card.cost
+
+	if aliado != null:
+		var batalla := aliado.get_parent() as Battle
+		var propietario: Player = batalla.jugador_por_propietario.get(card.dueno)
+
+		if aliado != propietario:
+			coste += card.costeExtra
+
+	card_visuals.cost.text = str(coste)

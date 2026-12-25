@@ -61,7 +61,7 @@ func _start_run() -> void:
 	_setup_top_bar()
 	
 	map.generate_new_map()
-	map.unlock_floor(0)
+	map.unlock_floor(1)
 	
 	save_data = SaveGame.new()
 	_save_run(true)
