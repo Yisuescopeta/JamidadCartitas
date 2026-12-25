@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://d24w6bygugbhd"]
+[gd_scene load_steps=6 format=3 uid="uid://d24w6bygugbhd"]
 
 [ext_resource type="PackedScene" uid="uid://trmdo65td4t7" path="res://scenes/ui/card_menu_ui.tscn" id="1_3uc0x"]
 [ext_resource type="Script" path="res://scenes/shop/shop_card.gd" id="1_ojxkp"]
 [ext_resource type="Resource" uid="uid://c8g8a5tx1sr2p" path="res://characters/warrior/cards/warrior_true_strength.tres" id="2_k75is"]
 [ext_resource type="Texture2D" uid="uid://dhmtctwb5ymhc" path="res://art/gold.png" id="2_s11cf"]
+[ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="4_r64b7"]
 
 [node name="ShopCard" type="VBoxContainer"]
 custom_minimum_size = Vector2(40, 56)
@@ -29,6 +30,7 @@ alignment = 1
 [node name="PriceLabel" type="Label" parent="Price"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_fonts/font = ExtResource("4_r64b7")
 text = "999"
 
 [node name="GoldIcon" type="TextureRect" parent="Price"]
@@ -42,6 +44,7 @@ stretch_mode = 5
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("4_r64b7")
 text = "Buy"
 
 [connection signal="pressed" from="BuyButton" to="." method="_on_buy_button_pressed"]

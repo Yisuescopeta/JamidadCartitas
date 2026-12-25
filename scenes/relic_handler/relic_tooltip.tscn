@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://bwtke8nmynqt2"]
+[gd_scene load_steps=4 format=3 uid="uid://bwtke8nmynqt2"]
 
 [ext_resource type="Script" path="res://scenes/relic_handler/relic_tooltip.gd" id="1_qps86"]
 [ext_resource type="Texture2D" uid="uid://bxa8pkakcodgw" path="res://art/tile_0082.png" id="2_133u3"]
+[ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="3_16qr8"]
 
 [node name="RelicTooltip" type="Control"]
 layout_mode = 3
@@ -48,6 +49,11 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("3_16qr8")
+theme_override_fonts/mono_font = ExtResource("3_16qr8")
+theme_override_fonts/italics_font = ExtResource("3_16qr8")
+theme_override_fonts/bold_italics_font = ExtResource("3_16qr8")
+theme_override_fonts/bold_font = ExtResource("3_16qr8")
 bbcode_enabled = true
 text = "Relic Tooltip Relic Tooltip Relic Tooltip Relic Tooltip Relic Tooltip Relic Tooltip Relic Tooltip Relic Tooltip Relic Tooltip Relic Tooltip"
 fit_content = true
@@ -63,6 +69,7 @@ offset_top = 5.0
 offset_right = -5.0
 offset_bottom = 19.0
 grow_horizontal = 0
+theme_override_fonts/font = ExtResource("3_16qr8")
 text = "Back"
 
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]

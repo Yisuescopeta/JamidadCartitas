@@ -11,6 +11,6 @@ rarity = 0
 target = 1
 cost = 0
 costeExtra = 0
-dueno = 0
+dueno = 1
 exhausts = false
 tooltip_text = "[center]Inflige [color=\"ff0000\"]%s[/color] de daño tantas veces como ayudas realizadas este turno[/center]"

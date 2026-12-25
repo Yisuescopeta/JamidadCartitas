@@ -9,6 +9,12 @@
 [ext_resource type="Texture2D" uid="uid://bd38ckgffjkhb" path="res://art/enemies/bat.png" id="7_q7t02"]
 [ext_resource type="Texture2D" uid="uid://bqhl5wkcl3nb7" path="res://art/enemies/lion.png" id="8_l88be"]
 [ext_resource type="Texture2D" uid="uid://bkft4qeu8xn17" path="res://art/enemies/ghost.png" id="9_oo7r1"]
+[ext_resource type="Texture2D" uid="uid://cwf6dyi56tgo" path="res://art/tile_0088.png" id="2_tcnoe"]
+[ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="3_dcahf"]
+[ext_resource type="Texture2D" uid="uid://cpydvk8mq66o5" path="res://art/tile_0087.png" id="3_vcouc"]
+[ext_resource type="Texture2D" uid="uid://con6y7mc74c5a" path="res://art/tile_0120.png" id="4_snr5i"]
+[ext_resource type="Texture2D" uid="uid://1u3b3hwqd8yh" path="res://art/tile_0110.png" id="5_pintp"]
+[ext_resource type="Texture2D" uid="uid://c24y6l0ivlqp7" path="res://art/tile_0108.png" id="6_6iwyb"]
 
 [sub_resource type="Gradient" id="Gradient_7af3e"]
 colors = PackedColorArray(0.2, 0.117647, 0.0509804, 1, 0.054902, 0, 0.0588235, 1)
@@ -99,6 +105,7 @@ layout_mode = 2
 theme_override_styles/hover = SubResource("StyleBoxTexture_v2l6n")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_5mp3l")
 theme_override_styles/normal = SubResource("StyleBoxTexture_caakq")
+theme_override_fonts/font = ExtResource("3_dcahf")
 text = "Continue"
 
 [node name="NewRun" type="Button" parent="VBoxContainer"]
@@ -107,6 +114,7 @@ layout_mode = 2
 theme_override_styles/hover = SubResource("StyleBoxTexture_06tsv")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_4h6w5")
 theme_override_styles/normal = SubResource("StyleBoxTexture_l8goj")
+theme_override_fonts/font = ExtResource("3_dcahf")
 text = "New Run"
 
 [node name="Exit" type="Button" parent="VBoxContainer"]
@@ -115,6 +123,7 @@ layout_mode = 2
 theme_override_styles/hover = SubResource("StyleBoxTexture_06tsv")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_4h6w5")
 theme_override_styles/normal = SubResource("StyleBoxTexture_l8goj")
+theme_override_fonts/font = ExtResource("3_dcahf")
 text = "Exit"
 
 [node name="Wizard" type="Sprite2D" parent="."]

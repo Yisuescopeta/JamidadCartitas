@@ -8,11 +8,11 @@ func block(modifiers: ModifierHandler) -> int:
 	return base_block 
 
 func get_default_tooltip() -> Array:
-	return [base_dmg]
+	return [base_dmg,base_block]
 
 
 func get_updated_tooltip(_player_modifiers: ModifierHandler, _enemy_modifiers: ModifierHandler) -> Array:
-	return [1]
+	return [base_dmg]
 
 
 func apply_effects(targets: Array[Node], _modifiers: ModifierHandler) -> void:
