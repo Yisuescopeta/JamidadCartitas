@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://c3fu2yk5vm3qb"]
+[gd_scene load_steps=3 format=3 uid="uid://c3fu2yk5vm3qb"]
 
 [ext_resource type="Script" path="res://scenes/ui/status_view.gd" id="1_axw5w"]
+[ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="2_cgor8"]
 
 [node name="StatusView" type="Control"]
 layout_mode = 3
@@ -58,6 +59,7 @@ offset_top = 6.0
 offset_right = -6.0
 offset_bottom = 21.0
 grow_horizontal = 0
+theme_override_fonts/font = ExtResource("2_cgor8")
 text = "Back"
 
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]

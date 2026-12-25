@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://dh6d1t3b0006b"]
+[gd_scene load_steps=4 format=3 uid="uid://dh6d1t3b0006b"]
 
 [ext_resource type="Script" path="res://scenes/ui/reward_button.gd" id="1_0k6p2"]
 [ext_resource type="Texture2D" uid="uid://dhmtctwb5ymhc" path="res://art/gold.png" id="1_q1h24"]
+[ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="3_lqf8a"]
 
 [node name="RewardButton" type="Button"]
 custom_minimum_size = Vector2(0, 14)
@@ -37,6 +38,7 @@ stretch_mode = 5
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("3_lqf8a")
 text = "99 gold"
 vertical_alignment = 1
 

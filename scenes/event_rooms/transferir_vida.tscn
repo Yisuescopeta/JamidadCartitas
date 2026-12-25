@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://dvjwrmmde80af"]
+[gd_scene load_steps=4 format=3 uid="uid://dvjwrmmde80af"]
 
 [ext_resource type="Script" path="res://scenes/event_rooms/transferir_vida.gd" id="1_rj65y"]
+[ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="2_u32ac"]
 [ext_resource type="PackedScene" uid="uid://br2rpgkb7gbxr" path="res://scenes/event_rooms/event_room_button.tscn" id="3_n8adl"]
 
 [node name="GambleEvent" type="Control"]
@@ -38,6 +39,7 @@ theme_override_constants/separation = 5
 
 [node name="Label" type="Label" parent="VBoxContainer"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_u32ac")
 text = "Bet your 
 money"
 horizontal_alignment = 1

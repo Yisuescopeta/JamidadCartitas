@@ -1,8 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://br2rpgkb7gbxr"]
+[gd_scene load_steps=3 format=3 uid="uid://br2rpgkb7gbxr"]
 
 [ext_resource type="Script" path="res://scenes/event_rooms/event_room_button.gd" id="1_00x4u"]
+[ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="1_wi77u"]
 
 [node name="EventRoomButton" type="Button"]
+theme_override_fonts/font = ExtResource("1_wi77u")
 text = "ok"
 script = ExtResource("1_00x4u")
 

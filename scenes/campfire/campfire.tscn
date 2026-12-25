@@ -1,8 +1,9 @@
-[gd_scene load_steps=15 format=3 uid="uid://dfrdaou640irp"]
+[gd_scene load_steps=16 format=3 uid="uid://dfrdaou640irp"]
 
 [ext_resource type="Script" path="res://scenes/campfire/campfire.gd" id="1_i8fph"]
 [ext_resource type="Resource" uid="uid://sbkc4o401k4l" path="res://characters/warrior/warrior.tres" id="2_0gfpy"]
 [ext_resource type="Texture2D" uid="uid://djbldcvfo4swr" path="res://art/line.png" id="2_ykw02"]
+[ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="4_wqin0"]
 
 [sub_resource type="Gradient" id="Gradient_lx464"]
 offsets = PackedFloat32Array(0.2125, 1)
@@ -172,6 +173,7 @@ grow_vertical = 2
 
 [node name="Title" type="Label" parent="UILayer/UI"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("4_wqin0")
 text = "Campfire"
 label_settings = SubResource("LabelSettings_k52g7")
 horizontal_alignment = 1
@@ -184,10 +186,12 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 14)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("4_wqin0")
 text = "Rest"
 
 [node name="Description" type="Label" parent="UILayer/UI"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("4_wqin0")
 text = "+30% HP"
 horizontal_alignment = 1
 

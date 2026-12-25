@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://2ihh22mte1yc"]
+[gd_scene load_steps=5 format=3 uid="uid://2ihh22mte1yc"]
 
 [ext_resource type="Script" path="res://scenes/event_rooms/descarte_aleatorio.gd" id="1_40dt6"]
 [ext_resource type="PackedScene" uid="uid://br2rpgkb7gbxr" path="res://scenes/event_rooms/event_room_button.tscn" id="2_0ep1o"]
+[ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="2_ru2iy"]
 [ext_resource type="PackedScene" uid="uid://b362c35jf6fmy" path="res://scenes/ui/card_visuals.tscn" id="3_37bnn"]
 
 [node name="IntercambiarCartas" type="Control"]
@@ -35,18 +36,21 @@ theme_override_constants/separation = 5
 
 [node name="Label" type="Label" parent="HBoxContainer/VBoxContainer"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2iy")
 text = "Elige carta para descartar"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="CambiarButton" type="Button" parent="HBoxContainer/VBoxContainer"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2iy")
 text = "Descartar carta "
 
 [node name="DescartarButton" parent="HBoxContainer/VBoxContainer" instance=ExtResource("2_0ep1o")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 15)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2iy")
 text = "Irse"
 
 [node name="VBoxContainerCarta" type="HBoxContainer" parent="HBoxContainer"]
@@ -61,6 +65,11 @@ layout_mode = 2
 [node name="Descripcion" type="RichTextLabel" parent="HBoxContainer/VBoxContainerCarta"]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_ru2iy")
+theme_override_fonts/mono_font = ExtResource("2_ru2iy")
+theme_override_fonts/italics_font = ExtResource("2_ru2iy")
+theme_override_fonts/bold_italics_font = ExtResource("2_ru2iy")
+theme_override_fonts/bold_font = ExtResource("2_ru2iy")
 bbcode_enabled = true
 fit_content = true
 scroll_active = false

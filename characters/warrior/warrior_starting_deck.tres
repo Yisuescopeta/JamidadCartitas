@@ -3,9 +3,9 @@
 [ext_resource type="Script" path="res://custom_resources/card_pile.gd" id="1_ncslu"]
 [ext_resource type="Script" path="res://custom_resources/card.gd" id="1_tnkis"]
 [ext_resource type="Resource" uid="uid://n3va254ct6b3" path="res://characters/warrior/cards/1_ataque.tres" id="2_xt3of"]
-[ext_resource type="Resource" uid="uid://fmd30tfrbp8p" path="res://characters/warrior/cards/1_ataque_area.tres" id="3_t405s"]
+[ext_resource type="Resource" path="res://characters/warrior/cards/1_ataque_area.tres" id="3_t405s"]
 [ext_resource type="Resource" uid="uid://d4c8yfl4f4sat" path="res://characters/warrior/cards/2_bloqueo.tres" id="4_vm3q6"]
-[ext_resource type="Resource" uid="uid://ku2icfffehck" path="res://characters/warrior/cards/2_bloqueo_area.tres" id="5_weh4b"]
+[ext_resource type="Resource" path="res://characters/warrior/cards/2_bloqueo_area.tres" id="5_weh4b"]
 [ext_resource type="Resource" uid="uid://d20gx8xpmgpdi" path="res://characters/warrior/cards/3_vulnerable.tres" id="6_6jj3d"]
 [ext_resource type="Resource" uid="uid://dlb442gsrw2mh" path="res://characters/warrior/cards/4_debil.tres" id="9_5jp2f"]
 

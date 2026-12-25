@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://cahno8aso5net"]
+[gd_scene load_steps=27 format=3 uid="uid://cahno8aso5net"]
 
 [ext_resource type="Script" path="res://scenes/battle/battle.gd" id="1_4s751"]
 [ext_resource type="Texture2D" uid="uid://cp4iq5fd6j8be" path="res://art/background.png" id="1_ybkl6"]
@@ -20,6 +20,7 @@
 [ext_resource type="Script" path="res://scenes/ui/red_flash.gd" id="15_qvh8t"]
 [ext_resource type="PackedScene" uid="uid://dx377oa3pkut" path="res://scenes/ui/card_pile_opener.tscn" id="17_djv03"]
 [ext_resource type="PackedScene" uid="uid://dfig8d63ggof1" path="res://scenes/ui/battle_over_panel.tscn" id="17_xrby7"]
+[ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="18_sqdij"]
 [ext_resource type="Texture2D" uid="uid://n3b3eqrx46fu" path="res://art/battle_sprites/discard.png" id="19_xlli1"]
 [ext_resource type="PackedScene" uid="uid://d2jq2r5hb1ajk" path="res://scenes/ui/card_pile_view.tscn" id="21_rnul2"]
 [ext_resource type="PackedScene" uid="uid://c3fu2yk5vm3qb" path="res://scenes/ui/status_view.tscn" id="22_kfjwu"]
@@ -147,6 +148,7 @@ offset_bottom = -5.0
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("13_523u4")
+theme_override_fonts/font = ExtResource("18_sqdij")
 disabled = true
 text = "ACABAR
 TURNO"
@@ -169,6 +171,7 @@ offset_left = 10.0
 offset_top = 12.0
 offset_right = 20.0
 offset_bottom = 18.0
+theme_override_fonts/font = ExtResource("18_sqdij")
 text = "99"
 horizontal_alignment = 1
 
@@ -194,6 +197,7 @@ offset_left = -3.0
 offset_top = 12.0
 offset_right = 7.0
 offset_bottom = 18.0
+theme_override_fonts/font = ExtResource("18_sqdij")
 text = "99"
 horizontal_alignment = 1
 

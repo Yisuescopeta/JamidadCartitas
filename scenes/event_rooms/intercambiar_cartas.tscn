@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://b32o1lvcy257s"]
+[gd_scene load_steps=5 format=3 uid="uid://b32o1lvcy257s"]
 
 [ext_resource type="Script" path="res://scenes/event_rooms/intercambiar_cartas.gd" id="1_foe7q"]
+[ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="2_1i1ww"]
 [ext_resource type="PackedScene" uid="uid://br2rpgkb7gbxr" path="res://scenes/event_rooms/event_room_button.tscn" id="2_ahw2u"]
 [ext_resource type="PackedScene" uid="uid://d2jq2r5hb1ajk" path="res://scenes/ui/card_pile_view.tscn" id="3_aw26r"]
 
@@ -39,6 +40,7 @@ theme_override_constants/separation = 5
 
 [node name="Label" type="Label" parent="VBoxContainer"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_1i1ww")
 text = "Bet your 
 money"
 horizontal_alignment = 1
@@ -47,11 +49,13 @@ vertical_alignment = 1
 [node name="ArribaButton" type="Button" parent="VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_1i1ww")
 text = "Descartar carta mago"
 
 [node name="AbajoButton" type="Button" parent="VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_1i1ww")
 text = "descartar carta guerero"
 
 [node name="SkipButton" parent="VBoxContainer" instance=ExtResource("2_ahw2u")]
