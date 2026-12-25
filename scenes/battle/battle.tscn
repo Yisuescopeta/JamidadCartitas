@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://cahno8aso5net"]
+[gd_scene load_steps=37 format=3 uid="uid://cahno8aso5net"]
 
 [ext_resource type="Script" path="res://scenes/battle/battle.gd" id="1_4s751"]
 [ext_resource type="Texture2D" uid="uid://cp4iq5fd6j8be" path="res://art/background.png" id="1_ybkl6"]
@@ -13,13 +13,15 @@
 [ext_resource type="PackedScene" uid="uid://drfie5yxs02sp" path="res://scenes/ui/marco_dropeo.tscn" id="5_8wrcu"]
 [ext_resource type="Script" path="res://scenes/ui/battle_ui.gd" id="7_18vit"]
 [ext_resource type="Script" path="res://scenes/player/player_handler.gd" id="8_3di7i"]
-[ext_resource type="Resource" uid="uid://bbo24od4aavfj" path="res://enemies/bat/bat_enemy.tres" id="8_d4c2d"]
+[ext_resource type="Resource" uid="uid://bbo24od4aavfj" path="res://enemies/bat/fueguito_enemy.tres" id="8_d4c2d"]
 [ext_resource type="Resource" uid="uid://bpmg71wyxiavh" path="res://characters/wizard/wizard.tres" id="10_t3pqh"]
 [ext_resource type="PackedScene" uid="uid://bnbwu7pkbrwox" path="res://scenes/ui/mana_ui.tscn" id="11_2vu01"]
 [ext_resource type="Theme" uid="uid://c8cqncsqlplyu" path="res://main_theme.tres" id="13_523u4"]
 [ext_resource type="Script" path="res://scenes/ui/red_flash.gd" id="15_qvh8t"]
+[ext_resource type="Texture2D" uid="uid://bc76mc7s7aqcr" path="res://art/battle_sprites/rect_active.png" id="17_a3wej"]
 [ext_resource type="PackedScene" uid="uid://dx377oa3pkut" path="res://scenes/ui/card_pile_opener.tscn" id="17_djv03"]
 [ext_resource type="PackedScene" uid="uid://dfig8d63ggof1" path="res://scenes/ui/battle_over_panel.tscn" id="17_xrby7"]
+[ext_resource type="Texture2D" uid="uid://bsnk78cqrfcvk" path="res://art/battle_sprites/rect.png" id="19_dj2kb"]
 [ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="18_sqdij"]
 [ext_resource type="Texture2D" uid="uid://n3b3eqrx46fu" path="res://art/battle_sprites/discard.png" id="19_xlli1"]
 [ext_resource type="PackedScene" uid="uid://d2jq2r5hb1ajk" path="res://scenes/ui/card_pile_view.tscn" id="21_rnul2"]
@@ -27,6 +29,33 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xyg5u"]
 size = Vector2(256, 45.5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i0jf5"]
+texture = ExtResource("17_a3wej")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2cuds"]
+texture = ExtResource("19_dj2kb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lbb08"]
+texture = ExtResource("17_a3wej")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d586s"]
+texture = ExtResource("17_a3wej")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0fa5h"]
+texture = ExtResource("17_a3wej")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pdgnj"]
+texture = ExtResource("17_a3wej")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wgbpd"]
+texture = ExtResource("17_a3wej")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rgson"]
+texture = ExtResource("19_dj2kb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ihmrn"]
+texture = ExtResource("19_dj2kb")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_thfjv"]
 size = Vector2(255, 3)
@@ -133,6 +162,7 @@ offset_left = 22.0
 offset_top = -23.0
 offset_right = 40.0
 offset_bottom = -5.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_i0jf5")
 
 [node name="EndTurnButton" type="Button" parent="BattleUI"]
 unique_name_in_owner = true
@@ -148,6 +178,14 @@ offset_bottom = -5.0
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("13_523u4")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_2cuds")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_lbb08")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_d586s")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0fa5h")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_pdgnj")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_wgbpd")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_rgson")
+theme_override_styles/normal = SubResource("StyleBoxTexture_ihmrn")
 theme_override_fonts/font = ExtResource("18_sqdij")
 disabled = true
 text = "ACABAR

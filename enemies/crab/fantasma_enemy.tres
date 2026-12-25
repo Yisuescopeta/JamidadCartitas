@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=4 format=3 uid="uid://dwfu5jli1pbet"]
+
+[ext_resource type="PackedScene" uid="uid://dbk6y12yqgre" path="res://enemies/crab/crab_enemy_ai.tscn" id="1_u3jnm"]
+[ext_resource type="Texture2D" uid="uid://kf54mdc8iclk" path="res://art/characters/enemies/ghost.png" id="2_tc3h8"]
+[ext_resource type="Script" path="res://custom_resources/enemy_stats.gd" id="3_i11n2"]
+
+[resource]
+script = ExtResource("3_i11n2")
+ai = ExtResource("1_u3jnm")
+max_health = 40
+art = ExtResource("2_tc3h8")

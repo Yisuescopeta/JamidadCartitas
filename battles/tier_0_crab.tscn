@@ -8,3 +8,8 @@
 [node name="Enemy" parent="." instance=ExtResource("1_tkkev")]
 position = Vector2(210, 83)
 stats = ExtResource("2_f3jel")
+
+[node name="Sprite2D" parent="Enemy" index="0"]
+scale = Vector2(0.031, 0.031)
+
+[editable path="Enemy"]

@@ -32,6 +32,7 @@ func _ready() -> void:
 
 
 func start_battle() -> void:
+	char_stats_arriba.block = 0
 	get_tree().paused = false
 	MusicPlayer.play(music, true)
 	
@@ -79,6 +80,7 @@ func _on_card_played(carta: Card) -> void:
 		energia_gastada_ayudar += carta.costeExtra
 
 func _on_enemy_turn_ended() -> void:
+	char_stats_arriba.block = 0
 	player_handler.start_turn()
 	num_changes_per_turn=0
 	ayudas_por_turno = 0
