@@ -12,6 +12,47 @@ func cambiar_enemigo(enemigo: Enemy) -> void:
 	enemigo.num_changes += 1
 	cambiar_objetivo_enemigo(enemigo)
 
+func start_battle() -> void:
+	super.start_battle()
+
+	configurar_zonas_boss()
+
+
+func configurar_zonas_boss() -> void:
+	var boss := obtener_boss()
+
+	if boss == null:
+		return
+
+	var ancho := get_viewport_rect().size.x
+	var division := to_local(boss.global_position).x
+
+	var limite_superior := 9.0
+	var limite_inferior := 101.0
+
+	var alto := limite_inferior - limite_superior
+	var centro_y := limite_superior + alto / 2
+
+	var izquierda := $CardDropAreaAbajo/CollisionShape2D as CollisionShape2D
+	var derecha := $CardDropAreaArriba/CollisionShape2D as CollisionShape2D
+
+   
+	var forma_izquierda := RectangleShape2D.new()
+
+	forma_izquierda.size = Vector2(division, alto)
+
+	izquierda.shape = forma_izquierda
+	izquierda.position = Vector2(division / 2, centro_y)
+
+	var forma_derecha := RectangleShape2D.new()
+
+	forma_derecha.size = Vector2(ancho - division, alto)
+
+	derecha.shape = forma_derecha
+	derecha.position = Vector2(division + (ancho - division) / 2,centro_y)
+
+	$CardDropAreaAbajo/ZonaDropeo.adaptar_a_colision()
+	$CardDropAreaArriba/ZonaDropeo.adaptar_a_colision()
 
 func obtener_boss() -> Enemy:
 	for enemigo in enemy_handler.get_children():

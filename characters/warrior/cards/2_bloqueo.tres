@@ -4,13 +4,13 @@
 
 [resource]
 script = ExtResource("1_di0cb")
-id = 2
-name = "bloqueo basico"
+id = 0
+name = ""
 type = 0
 rarity = 0
 target = 0
-cost = 0
+cost = 1
 costeExtra = 0
-dueno = 0
+dueno = 1
 exhausts = false
-tooltip_text = "Obtiene [color=\"38bdf8\"]%s[/color] de bloqueo"
+tooltip_text = "[center]Gana [color=#38bdf8]%s[/color] de bloqueo.[/center]"

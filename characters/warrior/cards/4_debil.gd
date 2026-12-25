@@ -2,7 +2,7 @@ extends Card
 
 const WEAK_STATUS = preload("res://statuses/weak.tres")
 
-var base_damage := 4
+var base_damage := 10
 var weak_duration := 2
 
 

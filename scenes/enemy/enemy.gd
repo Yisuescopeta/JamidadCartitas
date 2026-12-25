@@ -126,7 +126,7 @@ func take_damage(damage: int, which_modifier: Modifier.Type, retiene:bool=false)
 	var tween := create_tween()
 
 	tween.tween_callback(
-		Shaker.shake.bind(sprite_2d if escudo_frontal else self, 16, 0.15)
+		Shaker.shake.bind(sprite_2d, 16, 0.15)
 	)
 
 	if not escudo_frontal:

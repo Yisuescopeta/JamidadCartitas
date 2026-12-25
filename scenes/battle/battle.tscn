@@ -10,12 +10,12 @@
 [ext_resource type="Script" path="res://scenes/enemy/enemy_handler.gd" id="4_41vpn"]
 [ext_resource type="Resource" uid="uid://sbkc4o401k4l" path="res://characters/warrior/warrior.tres" id="4_fwb8a"]
 [ext_resource type="Resource" uid="uid://bnmpwl3k8qb8n" path="res://enemies/crab/crab_enemy.tres" id="5_5flmk"]
+[ext_resource type="PackedScene" uid="uid://drfie5yxs02sp" path="res://scenes/ui/marco_dropeo.tscn" id="5_8wrcu"]
 [ext_resource type="Script" path="res://scenes/ui/battle_ui.gd" id="7_18vit"]
 [ext_resource type="Script" path="res://scenes/player/player_handler.gd" id="8_3di7i"]
 [ext_resource type="Resource" uid="uid://bbo24od4aavfj" path="res://enemies/bat/bat_enemy.tres" id="8_d4c2d"]
 [ext_resource type="Resource" uid="uid://bpmg71wyxiavh" path="res://characters/wizard/wizard.tres" id="10_t3pqh"]
 [ext_resource type="PackedScene" uid="uid://bnbwu7pkbrwox" path="res://scenes/ui/mana_ui.tscn" id="11_2vu01"]
-[ext_resource type="PackedScene" uid="uid://chry0sgk7t0yf" path="res://scenes/ui/tooltip.tscn" id="12_qx741"]
 [ext_resource type="Theme" uid="uid://c8cqncsqlplyu" path="res://main_theme.tres" id="13_523u4"]
 [ext_resource type="Script" path="res://scenes/ui/red_flash.gd" id="15_qvh8t"]
 [ext_resource type="PackedScene" uid="uid://dx377oa3pkut" path="res://scenes/ui/card_pile_opener.tscn" id="17_djv03"]
@@ -62,6 +62,9 @@ position = Vector2(128, 30)
 shape = SubResource("RectangleShape2D_xyg5u")
 debug_color = Color(0, 0.6, 0.701961, 0.117647)
 
+[node name="ZonaDropeo" parent="CardDropAreaArriba" instance=ExtResource("5_8wrcu")]
+position = Vector2(2, 9)
+
 [node name="CardDropAreaAbajo" type="Area2D" parent="."]
 collision_layer = 2
 
@@ -69,6 +72,11 @@ collision_layer = 2
 position = Vector2(128, 78.75)
 shape = SubResource("RectangleShape2D_xyg5u")
 debug_color = Color(0, 0.6, 0.701961, 0.117647)
+
+[node name="ZonaDropeo" parent="CardDropAreaAbajo" instance=ExtResource("5_8wrcu")]
+position = Vector2(2, 57.75)
+propietario = 1
+color_base = Color(0.52549, 0.835294, 0.960784, 1)
 
 [node name="EnemyHandler" type="Node2D" parent="."]
 script = ExtResource("4_41vpn")
@@ -120,14 +128,10 @@ script = ExtResource("2_uaw60")
 player = NodePath("../../Player")
 
 [node name="ManaUI" parent="BattleUI" instance=ExtResource("11_2vu01")]
-offset_top = -42.0
-offset_bottom = -24.0
-
-[node name="Tooltip" parent="BattleUI" instance=ExtResource("12_qx741")]
-offset_left = 51.0
-offset_top = 104.0
-offset_right = 124.0
-offset_bottom = 140.0
+offset_left = 22.0
+offset_top = -23.0
+offset_right = 40.0
+offset_bottom = -5.0
 
 [node name="EndTurnButton" type="Button" parent="BattleUI"]
 unique_name_in_owner = true
@@ -136,10 +140,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -226.0
-offset_top = -43.0
-offset_right = -200.0
-offset_bottom = -23.0
+offset_left = -33.0
+offset_top = -25.0
+offset_right = -7.0
+offset_bottom = -5.0
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("13_523u4")
@@ -152,10 +156,10 @@ unique_name_in_owner = true
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 7.0
-offset_top = -20.0
-offset_right = 23.0
-offset_bottom = -4.0
+offset_left = 3.0
+offset_top = -21.0
+offset_right = 19.0
+offset_bottom = -5.0
 grow_vertical = 0
 counter = NodePath("Counter")
 
@@ -175,10 +179,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -227.0
-offset_top = -20.0
-offset_right = -211.0
-offset_bottom = -4.0
+offset_left = -56.0
+offset_top = -22.0
+offset_right = -40.0
+offset_bottom = -6.0
 grow_horizontal = 0
 grow_vertical = 0
 texture_normal = ExtResource("19_xlli1")

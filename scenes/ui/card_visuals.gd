@@ -27,3 +27,19 @@ func set_card(value: Card) -> void:
 	else:
 		art.texture = null
 	cardName.text = card.name
+	ajustar_nombre()
+
+func ajustar_nombre() -> void:
+	var fuente := cardName.get_theme_font("font")
+	var tamano := 20
+	var ancho_disponible := cardName.size.x - 6
+
+	while tamano > 1:
+		var dimensiones := fuente.get_string_size(cardName.text,HORIZONTAL_ALIGNMENT_LEFT,-1,tamano)
+
+		if dimensiones.x <= ancho_disponible:
+			break
+
+		tamano -= 1
+
+	cardName.add_theme_font_size_override("font_size", tamano)

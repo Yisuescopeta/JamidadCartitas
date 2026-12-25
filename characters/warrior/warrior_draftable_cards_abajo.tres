@@ -14,8 +14,6 @@
 [ext_resource type="Resource" uid="uid://d2m0idpwph1b2" path="res://characters/warrior/cards/9_daño_con_bloqueo_por_veces_movido.tres" id="10_v3nwk"]
 [ext_resource type="Resource" uid="uid://coyby0ekjwdjy" path="res://characters/warrior/cards/16_robar_al_aplicar_vulnerable.tres" id="11_lbj4y"]
 
-
-
 [resource]
 script = ExtResource("8_58oyg")
 cards = Array[ExtResource("1_mvjqp")]([ExtResource("2_37xc1"), ExtResource("3_hyfke"), ExtResource("4_k0sjy"), ExtResource("5_1tyso"), ExtResource("6_u57im"), ExtResource("7_xhxcs"), ExtResource("8_pnyg1"), ExtResource("9_nvhlj"), ExtResource("10_v3nwk"), ExtResource("11_lbj4y"), ExtResource("3_me2gc")])

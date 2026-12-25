@@ -14,8 +14,6 @@
 [ext_resource type="Resource" uid="uid://dlb442gsrw2mh" path="res://characters/warrior/cards/4_debil.tres" id="11_h3xyx"]
 [ext_resource type="Resource" uid="uid://ddtjpn845pl28" path="res://characters/warrior/cards/24_energia_por_ayudas.tres" id="12_8ya1m"]
 
-
-
 [resource]
 script = ExtResource("1_x06dg")
-cards = Array[ExtResource("1_byq7g")]([ExtResource("2_luug1"), ExtResource("3_ewb65"), ExtResource("4_8qlxe"), ExtResource("5_qf0ta"), ExtResource("6_24nfq"), ExtResource("7_b1e1x"), ExtResource("8_3l32h"), ExtResource("9_j2w8y"), ExtResource("10_2l0q7"), ExtResource("11_h3xyx"), ExtResource("12_8ya1m"), null])
+cards = Array[ExtResource("1_byq7g")]([ExtResource("2_luug1"), ExtResource("3_ewb65"), ExtResource("4_8qlxe"), ExtResource("5_qf0ta"), ExtResource("6_24nfq"), ExtResource("7_b1e1x"), ExtResource("8_3l32h"), ExtResource("9_j2w8y"), ExtResource("10_2l0q7"), ExtResource("11_h3xyx"), ExtResource("12_8ya1m")])
