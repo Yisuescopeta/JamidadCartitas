@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://jfu1yenfdod5"]
+[gd_scene load_steps=4 format=3 uid="uid://jfu1yenfdod5"]
 
 [ext_resource type="Texture2D" uid="uid://dhmtctwb5ymhc" path="res://art/gold.png" id="1_6l7dv"]
 [ext_resource type="Script" path="res://scenes/ui/gold_ui.gd" id="1_7byab"]
+[ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="3_rprj6"]
 
 [node name="GoldUI" type="HBoxContainer"]
 offset_right = 32.0
@@ -20,5 +21,6 @@ stretch_mode = 5
 [node name="Label" type="Label" parent="."]
 layout_mode = 2
 size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("3_rprj6")
 text = "9999"
 vertical_alignment = 1

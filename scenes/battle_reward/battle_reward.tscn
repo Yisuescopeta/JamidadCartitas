@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://b6b781nbyeuds"]
+[gd_scene load_steps=9 format=3 uid="uid://b6b781nbyeuds"]
 
 [ext_resource type="Script" path="res://scenes/battle_reward/battle_reward.gd" id="1_q1rg4"]
 [ext_resource type="Texture2D" uid="uid://cp4iq5fd6j8be" path="res://art/background.png" id="2_ymhpx"]
 [ext_resource type="PackedScene" uid="uid://dh6d1t3b0006b" path="res://scenes/ui/reward_button.tscn" id="3_1u6of"]
+[ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="3_8ce4k"]
 [ext_resource type="Texture2D" uid="uid://dhmtctwb5ymhc" path="res://art/gold.png" id="4_pr1pa"]
 [ext_resource type="Texture2D" uid="uid://du7r7v1iaahuo" path="res://art/rarity.png" id="5_lc0i4"]
 
@@ -59,6 +60,7 @@ grow_vertical = 2
 
 [node name="Label" type="Label" parent="VBoxContainer"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_8ce4k")
 text = "Rewards"
 label_settings = SubResource("LabelSettings_oksol")
 horizontal_alignment = 1
@@ -81,11 +83,13 @@ layout_mode = 2
 
 [node name="GoldReward" parent="VBoxContainer/RewardContainer/MarginContainer/Rewards" instance=ExtResource("3_1u6of")]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_8ce4k")
 reward_icon = ExtResource("4_pr1pa")
 reward_text = "127 gold"
 
 [node name="CardReward" parent="VBoxContainer/RewardContainer/MarginContainer/Rewards" instance=ExtResource("3_1u6of")]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_8ce4k")
 reward_icon = ExtResource("5_lc0i4")
 reward_text = "Add New Card"
 
@@ -93,6 +97,7 @@ reward_text = "Add New Card"
 custom_minimum_size = Vector2(50, 14)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("3_8ce4k")
 text = "Continue"
 
 [connection signal="pressed" from="VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
