@@ -1,8 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://dvjwrmmde80af"]
+[gd_scene load_steps=4 format=3 uid="uid://uftd6att6wct"]
 
-[ext_resource type="Script" path="res://scenes/event_rooms/transferir_vida.gd" id="1_rj65y"]
-[ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="2_u32ac"]
-[ext_resource type="PackedScene" uid="uid://br2rpgkb7gbxr" path="res://scenes/event_rooms/event_room_button.tscn" id="3_n8adl"]
+[ext_resource type="Script" path="res://scenes/event_rooms/5_cambiar_vida_por_oro.gd" id="1_kb3bl"]
+[ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="2_1du22"]
+[ext_resource type="PackedScene" uid="uid://br2rpgkb7gbxr" path="res://scenes/event_rooms/event_room_button.tscn" id="3_qy8th"]
 
 [node name="GambleEvent" type="Control"]
 layout_mode = 3
@@ -11,7 +11,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_rj65y")
+script = ExtResource("1_kb3bl")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 layout_mode = 1
@@ -39,27 +39,27 @@ theme_override_constants/separation = 5
 
 [node name="Label" type="Label" parent="VBoxContainer"]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_u32ac")
+theme_override_fonts/font = ExtResource("2_1du22")
 text = "Bet your 
 money"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ArribaButton" parent="VBoxContainer" instance=ExtResource("3_n8adl")]
+[node name="ArribaButton" parent="VBoxContainer" instance=ExtResource("3_qy8th")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(110, 20)
 layout_mode = 2
 text = "El mago sacrifica 5
- de vida para curar 10"
+ de vida para ganar 100 de oro "
 
-[node name="AbajoButton" parent="VBoxContainer" instance=ExtResource("3_n8adl")]
+[node name="AbajoButton" parent="VBoxContainer" instance=ExtResource("3_qy8th")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
-text = "El guerrero sacrifica 5 
-de vida para curar 10"
+text = "El guerrero sacrifica 5
+ de vida para ganar 100 de oro "
 
-[node name="SkipButton" parent="VBoxContainer" instance=ExtResource("3_n8adl")]
+[node name="SkipButton" parent="VBoxContainer" instance=ExtResource("3_qy8th")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 15)
 layout_mode = 2

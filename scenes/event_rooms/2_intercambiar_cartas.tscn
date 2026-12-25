@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://b32o1lvcy257s"]
 
-[ext_resource type="Script" path="res://scenes/event_rooms/intercambiar_cartas.gd" id="1_foe7q"]
+[ext_resource type="Script" path="res://scenes/event_rooms/2_intercambiar_cartas.gd" id="1_foe7q"]
 [ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="2_1i1ww"]
 [ext_resource type="PackedScene" uid="uid://br2rpgkb7gbxr" path="res://scenes/event_rooms/event_room_button.tscn" id="2_ahw2u"]
 [ext_resource type="PackedScene" uid="uid://d2jq2r5hb1ajk" path="res://scenes/ui/card_pile_view.tscn" id="3_aw26r"]
