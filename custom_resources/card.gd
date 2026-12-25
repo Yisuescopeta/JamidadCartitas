@@ -62,21 +62,7 @@ func _get_targets(targets: Array[Node]) -> Array[Node]:
 			
 			return targets
 		Target.ENEMIGOS_ZONA_DROPEADA:
-			var enemies=tree.get_nodes_in_group("enemies")
-			var enemies_in_a:Array[Node]=[]
-			var enemies_in_b:Array[Node]=[]
-			for enemy in enemies:
-				if enemy.esta_en_b:
-					enemies_in_b.append(enemy)
-					
-				else:
-					enemies_in_a.append(enemy)
-					
-			if targets[0].name == "CardDropAreaArriba":
-				
-				return enemies_in_b
-			else:
-				return enemies_in_a
+			return targets
 			
 		Target.EVERYONE:
 			return tree.get_nodes_in_group("player") + tree.get_nodes_in_group("enemies")

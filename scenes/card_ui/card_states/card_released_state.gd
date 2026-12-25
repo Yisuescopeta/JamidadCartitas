@@ -11,10 +11,7 @@ func enter() -> void:
 		batalla_boss = capa_batalla.get_parent() as BossBattle
 
 	
-	if batalla_boss != null and card_ui.card.target in [
-		Card.Target.SINGLE_ENEMY,
-		Card.Target.ALL_ENEMIES
-	]:
+	if batalla_boss != null and card_ui.card.target in [Card.Target.SINGLE_ENEMY,Card.Target.ALL_ENEMIES,Card.Target.ENEMIGOS_ZONA_DROPEADA]:
 		var boss := batalla_boss.obtener_boss()
 		aliado = batalla_boss.obtener_atacante()
 
@@ -23,6 +20,18 @@ func enter() -> void:
 
 		card_ui.targets.clear()
 		card_ui.targets.append(boss)
+
+	elif card_ui.card.target == Card.Target.ENEMIGOS_ZONA_DROPEADA:
+		if aliado == null:
+			return
+
+		card_ui.targets.clear()
+
+		var arriba := aliado == capa_batalla.get_parent().get_node("Player2")
+
+		for enemigo in get_tree().get_nodes_in_group("enemies"):
+			if enemigo.esta_en_b == arriba and enemigo.stats.health > 0:
+				card_ui.targets.append(enemigo)
 
 	
 	if card_ui.card.target == Card.Target.ALIADO_CARTA_DROPEADA:

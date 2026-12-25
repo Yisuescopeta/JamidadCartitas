@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://cahno8aso5net"]
+[gd_scene load_steps=27 format=3 uid="uid://cahno8aso5net"]
 
 [ext_resource type="Script" path="res://scenes/battle/battle.gd" id="1_4s751"]
 [ext_resource type="Texture2D" uid="uid://cp4iq5fd6j8be" path="res://art/background.png" id="1_ybkl6"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scenes/enemy/enemy_handler.gd" id="4_41vpn"]
 [ext_resource type="Resource" uid="uid://sbkc4o401k4l" path="res://characters/warrior/warrior.tres" id="4_fwb8a"]
 [ext_resource type="Resource" uid="uid://bnmpwl3k8qb8n" path="res://enemies/crab/crab_enemy.tres" id="5_5flmk"]
+[ext_resource type="PackedScene" uid="uid://drfie5yxs02sp" path="res://scenes/ui/marco_dropeo.tscn" id="5_8wrcu"]
 [ext_resource type="Script" path="res://scenes/ui/battle_ui.gd" id="7_18vit"]
 [ext_resource type="Script" path="res://scenes/player/player_handler.gd" id="8_3di7i"]
 [ext_resource type="Resource" uid="uid://bbo24od4aavfj" path="res://enemies/bat/bat_enemy.tres" id="8_d4c2d"]
@@ -62,6 +63,9 @@ position = Vector2(128, 30)
 shape = SubResource("RectangleShape2D_xyg5u")
 debug_color = Color(0, 0.6, 0.701961, 0.117647)
 
+[node name="ZonaDropeo" parent="CardDropAreaArriba" instance=ExtResource("5_8wrcu")]
+position = Vector2(2, 9)
+
 [node name="CardDropAreaAbajo" type="Area2D" parent="."]
 collision_layer = 2
 
@@ -69,6 +73,11 @@ collision_layer = 2
 position = Vector2(128, 78.75)
 shape = SubResource("RectangleShape2D_xyg5u")
 debug_color = Color(0, 0.6, 0.701961, 0.117647)
+
+[node name="ZonaDropeo" parent="CardDropAreaAbajo" instance=ExtResource("5_8wrcu")]
+position = Vector2(2, 57.75)
+propietario = 1
+color_base = Color(0.52549, 0.835294, 0.960784, 1)
 
 [node name="EnemyHandler" type="Node2D" parent="."]
 script = ExtResource("4_41vpn")

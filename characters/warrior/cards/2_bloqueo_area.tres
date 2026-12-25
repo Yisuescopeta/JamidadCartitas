@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://ku2icfffehck"]
+
+[ext_resource type="Script" path="res://characters/warrior/cards/2_bloqueo_area.gd" id="1_omiff"]
+
+[resource]
+script = ExtResource("1_omiff")
+id = 0
+name = ""
+type = 0
+rarity = 0
+target = 0
+cost = 1
+costeExtra = 0
+dueno = 0
+exhausts = false
+tooltip_text = "[center]Gana [color=#38bdf8]%s[/color] de bloqueo en area.[/center]"

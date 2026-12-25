@@ -14,28 +14,18 @@ func enter() -> void:
 	if ui_layer:
 		card_ui.reparent(ui_layer)
 
-		if card_ui.card.target in [
-			Card.Target.SINGLE_ENEMY,
-			Card.Target.ALL_ENEMIES
-		]:
+		if card_ui.card.target in [Card.Target.SINGLE_ENEMY,Card.Target.ALL_ENEMIES,Card.Target.ENEMIGOS_ZONA_DROPEADA]:
 			batalla_boss = ui_layer.get_parent() as BossBattle
 
-	card_ui.card_visuals.panel.set(
-		"theme_override_styles/panel",
-		card_ui.DRAG_STYLEBOX
-	)
+	card_ui.card_visuals.panel.set("theme_override_styles/panel",card_ui.DRAG_STYLEBOX)
 
 	Events.card_drag_started.emit(card_ui)
 
 	minimum_drag_time_elapsed = false
 
-	var threshold_timer := get_tree().create_timer(
-		DRAG_MINIMUM_THRESHOLD, false
-	)
+	var threshold_timer := get_tree().create_timer(DRAG_MINIMUM_THRESHOLD, false)
 
-	threshold_timer.timeout.connect(
-		func(): minimum_drag_time_elapsed = true
-	)
+	threshold_timer.timeout.connect(func(): minimum_drag_time_elapsed = true)
 
 
 func exit() -> void:
