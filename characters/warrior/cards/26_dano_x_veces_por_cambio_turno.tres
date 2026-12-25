@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://ib7ece6xyvon"]
+
+[ext_resource type="Script" path="res://characters/warrior/cards/26_dano_x_veces_por_cambio_turno.gd" id="1_2lveu"]
+
+[resource]
+script = ExtResource("1_2lveu")
+id = 26
+name = "dano x veces por cambio_turno"
+type = 0
+rarity = 0
+target = 1
+cost = 0
+costeExtra = 0
+dueno = 0
+exhausts = false
+tooltip_text = "[center]Inflige [color=\"ff0000\"]%s[/color] de daño tantas veces como ayudas realizadas este turno[/center]"

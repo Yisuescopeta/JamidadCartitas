@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://dldo44xqlvrt6"]
+
+[ext_resource type="Script" path="res://characters/warrior/cards/25_bloqueo_y_cambio_enemigo.gd" id="1_l8k3r"]
+
+[resource]
+script = ExtResource("1_l8k3r")
+id = 25
+name = "bloqueo y cambio enemigo"
+type = 1
+rarity = 0
+target = 1
+cost = 1
+costeExtra = 1
+dueno = 0
+exhausts = false
+tooltip_text = "Obtiene [color=\"38bdf8\"]%s[/color] de bloqueo"

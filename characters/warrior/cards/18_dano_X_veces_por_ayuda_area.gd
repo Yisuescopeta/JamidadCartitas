@@ -17,7 +17,12 @@ func get_updated_tooltip(player_modifiers: ModifierHandler, enemy_modifiers: Mod
 	if enemy_modifiers:
 		modified_dmg = enemy_modifiers.get_modified_value(modified_dmg, Modifier.Type.DMG_TAKEN)
 		
-	return [base_damage, "veces"]
+	var battle := player_modifiers.get_parent().get_parent() as Battle
+	var enemies= player_modifiers.get_tree().get_nodes_in_group("enemies")
+	if enemies.size()>=1:
+		return [base_damage]
+	else:
+		return [modified_dmg, battle.ayudas_por_turno]
 
 
 func apply_effects(targets: Array[Node], modifiers: ModifierHandler) -> void:

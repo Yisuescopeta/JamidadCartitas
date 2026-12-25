@@ -4,6 +4,7 @@ var base_damage := 2
 
 func numero_de_golpes(modifiers: ModifierHandler) -> int:
 	var battle := modifiers.get_parent().get_parent() as Battle
+	
 	return battle.ayudas_por_turno
 
 
@@ -16,8 +17,10 @@ func get_updated_tooltip(player_modifiers: ModifierHandler, enemy_modifiers: Mod
 
 	if enemy_modifiers:
 		modified_dmg = enemy_modifiers.get_modified_value(modified_dmg, Modifier.Type.DMG_TAKEN)
-		
-	return [modified_dmg, "veces"]
+	
+	var battle := player_modifiers.get_parent().get_parent() as Battle
+	
+	return [modified_dmg, battle.ayudas_por_turno]
 
 func apply_effects(targets: Array[Node], modifiers: ModifierHandler) -> void:
 	if targets.is_empty():
