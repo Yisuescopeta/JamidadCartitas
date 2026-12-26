@@ -1,4 +1,4 @@
-[gd_scene load_steps=37 format=3 uid="uid://cahno8aso5net"]
+[gd_scene load_steps=38 format=3 uid="uid://cahno8aso5net"]
 
 [ext_resource type="Script" path="res://scenes/battle/battle.gd" id="1_4s751"]
 [ext_resource type="Texture2D" uid="uid://cp4iq5fd6j8be" path="res://art/background.png" id="1_ybkl6"]
@@ -21,11 +21,12 @@
 [ext_resource type="Texture2D" uid="uid://bc76mc7s7aqcr" path="res://art/battle_sprites/rect_active.png" id="17_a3wej"]
 [ext_resource type="PackedScene" uid="uid://dx377oa3pkut" path="res://scenes/ui/card_pile_opener.tscn" id="17_djv03"]
 [ext_resource type="PackedScene" uid="uid://dfig8d63ggof1" path="res://scenes/ui/battle_over_panel.tscn" id="17_xrby7"]
-[ext_resource type="Texture2D" uid="uid://bsnk78cqrfcvk" path="res://art/battle_sprites/rect.png" id="19_dj2kb"]
 [ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="18_sqdij"]
+[ext_resource type="Texture2D" uid="uid://bsnk78cqrfcvk" path="res://art/battle_sprites/rect.png" id="19_dj2kb"]
 [ext_resource type="Texture2D" uid="uid://n3b3eqrx46fu" path="res://art/battle_sprites/discard.png" id="19_xlli1"]
 [ext_resource type="PackedScene" uid="uid://d2jq2r5hb1ajk" path="res://scenes/ui/card_pile_view.tscn" id="21_rnul2"]
 [ext_resource type="PackedScene" uid="uid://c3fu2yk5vm3qb" path="res://scenes/ui/status_view.tscn" id="22_kfjwu"]
+[ext_resource type="Texture2D" uid="uid://ddenvovhw5nic" path="res://art/battle_sprites/rope.png" id="27_uf38w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xyg5u"]
 size = Vector2(256, 45.5)
@@ -57,9 +58,6 @@ texture = ExtResource("19_dj2kb")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ihmrn"]
 texture = ExtResource("19_dj2kb")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_thfjv"]
-size = Vector2(255, 3)
-
 [node name="Battle" type="Node2D"]
 script = ExtResource("1_4s751")
 char_stats = ExtResource("4_fwb8a")
@@ -67,20 +65,23 @@ music = ExtResource("3_nuoky")
 metadata/_edit_lock_ = true
 
 [node name="PosicionEnemigoA" type="Marker2D" parent="."]
+position = Vector2(0, 15)
 
 [node name="PosicionEnemigoB" type="Marker2D" parent="."]
-position = Vector2(0, -41)
+position = Vector2(0, -31)
 
 [node name="Background" type="Sprite2D" parent="."]
 modulate = Color(0.321569, 0.321569, 0.321569, 1)
-scale = Vector2(1, 0.368056)
+z_index = -2
+scale = Vector2(1, 0.388889)
 texture = ExtResource("1_ybkl6")
 centered = false
 
 [node name="Background2" type="Sprite2D" parent="."]
 modulate = Color(0.321569, 0.321569, 0.321569, 1)
+z_index = -2
 position = Vector2(0, 56)
-scale = Vector2(1, 0.368056)
+scale = Vector2(1, 0.583333)
 texture = ExtResource("1_ybkl6")
 centered = false
 
@@ -109,6 +110,7 @@ propietario = 1
 color_base = Color(0.52549, 0.835294, 0.960784, 1)
 
 [node name="EnemyHandler" type="Node2D" parent="."]
+position = Vector2(0, 15)
 script = ExtResource("4_41vpn")
 
 [node name="BatEnemy" parent="EnemyHandler" instance=ExtResource("2_02s5s")]
@@ -124,11 +126,11 @@ position = Vector2(226, 68)
 stats = ExtResource("8_d4c2d")
 
 [node name="Player" parent="." instance=ExtResource("3_dpj45")]
-position = Vector2(43, 77)
+position = Vector2(43, 95)
 stats = ExtResource("4_fwb8a")
 
 [node name="Player2" parent="." instance=ExtResource("3_dpj45")]
-position = Vector2(43, 30)
+position = Vector2(43, 40)
 stats = ExtResource("10_t3pqh")
 
 [node name="CardTargetSelector" parent="." instance=ExtResource("3_vyv1n")]
@@ -178,6 +180,7 @@ offset_bottom = -5.0
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("13_523u4")
+theme_override_fonts/font = ExtResource("18_sqdij")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_2cuds")
 theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_lbb08")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_d586s")
@@ -186,7 +189,6 @@ theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_pdgnj")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_wgbpd")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_rgson")
 theme_override_styles/normal = SubResource("StyleBoxTexture_ihmrn")
-theme_override_fonts/font = ExtResource("18_sqdij")
 disabled = true
 text = "ACABAR
 TURNO"
@@ -282,9 +284,44 @@ layer = 4
 [node name="StatusView" parent="StatusViewLayer" instance=ExtResource("22_kfjwu")]
 visible = false
 
-[node name="Separacion" type="Node2D" parent="."]
-position = Vector2(106, 120)
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(19.2, 61.2)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("27_uf38w")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Separacion"]
-position = Vector2(22, -65.5)
-shape = SubResource("RectangleShape2D_thfjv")
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(201.2, 61.2)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("27_uf38w")
+
+[node name="Sprite2D7" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(237.2, 61.2)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("27_uf38w")
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(165.2, 61.2)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("27_uf38w")
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(128.2, 61.2)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("27_uf38w")
+
+[node name="Sprite2D5" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(92.2, 61.2)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("27_uf38w")
+
+[node name="Sprite2D6" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(56.2, 61.2)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("27_uf38w")

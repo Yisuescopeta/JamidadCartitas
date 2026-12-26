@@ -1,12 +1,23 @@
-[gd_scene load_steps=6 format=3 uid="uid://d2jq2r5hb1ajk"]
+[gd_scene load_steps=11 format=3 uid="uid://d2jq2r5hb1ajk"]
 
 [ext_resource type="Script" path="res://scenes/ui/card_pile_view.gd" id="1_b4itw"]
 [ext_resource type="PackedScene" uid="uid://trmdo65td4t7" path="res://scenes/ui/card_menu_ui.tscn" id="1_yhny2"]
 [ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="2_vmjya"]
 [ext_resource type="PackedScene" uid="uid://c743ur8hoxsn5" path="res://scenes/ui/card_tooltip_popup.tscn" id="3_0v1cn"]
+[ext_resource type="Texture2D" uid="uid://bc76mc7s7aqcr" path="res://art/battle_sprites/rect_active.png" id="4_xudqj"]
+[ext_resource type="Texture2D" uid="uid://bsnk78cqrfcvk" path="res://art/battle_sprites/rect.png" id="5_tffnh"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_tpixj"]
 font_size = 12
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r8vyp"]
+texture = ExtResource("4_xudqj")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nxewh"]
+texture = ExtResource("4_xudqj")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fy3ba"]
+texture = ExtResource("5_tffnh")
 
 [node name="CardPileView" type="Control"]
 process_mode = 3
@@ -48,7 +59,7 @@ theme_override_constants/separation = 10
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_vmjya")
-text = "Discard Pile"
+text = "Pila de Descarte"
 label_settings = SubResource("LabelSettings_tpixj")
 horizontal_alignment = 1
 
@@ -64,7 +75,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/h_separation = 0
+theme_override_constants/h_separation = 2
 theme_override_constants/v_separation = 8
 columns = 6
 
@@ -152,6 +163,9 @@ offset_right = -10.0
 offset_bottom = 21.0
 grow_horizontal = 0
 theme_override_fonts/font = ExtResource("2_vmjya")
+theme_override_styles/hover = SubResource("StyleBoxTexture_r8vyp")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_nxewh")
+theme_override_styles/normal = SubResource("StyleBoxTexture_fy3ba")
 text = "Back"
 
 [node name="CardTooltipPopup" parent="." instance=ExtResource("3_0v1cn")]

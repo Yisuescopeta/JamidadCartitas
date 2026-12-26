@@ -72,6 +72,7 @@ func _show_cards(new_title: String, available_cards: Array[Card]) -> void:
 	for card: Card in available_cards:
 		var new_card := CARD_MENU_UI_SCENE.instantiate() as CardMenuUI
 		cards.add_child(new_card)
+		new_card.custom_minimum_size = Vector2(35, 46)
 		new_card.card = card
 		new_card.tooltip_requested.connect(_on_card_pressed)
 
