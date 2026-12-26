@@ -2,13 +2,15 @@ extends EventRoom
 
 const COSTE_VIDA := 3
 
-@onready var titulo: Label = $HBoxContainer/VBoxContainer/Label
-@onready var cambiar_button: Button = $HBoxContainer/VBoxContainer/CambiarButton
-@onready var descartar_button: EventRoomButton = $HBoxContainer/VBoxContainer/DescartarButton
+@onready var titulo: Label = $ColorRect/VBoxContainer/Label
 
-@onready var contenedor_carta: HBoxContainer = $HBoxContainer/VBoxContainerCarta
-@onready var carta_ui: CardVisuals = $HBoxContainer/VBoxContainerCarta/CenterContainer/CardVisuals
-@onready var descripcion: RichTextLabel = $HBoxContainer/VBoxContainerCarta/Descripcion
+@onready var cambiar_button: Button = $ColorRect/VBoxContainer/HBoxContainer/CambiarButton
+
+@onready var descartar_button: EventRoomButton = %DescartarButton
+
+@onready var contenedor_carta: CenterContainer = $ColorRect/VBoxContainer/HBoxContainer/CenterContainer
+
+@onready var carta_ui: CardMenuUI = $ColorRect/VBoxContainer/HBoxContainer/CenterContainer/CardMenuUI
 
 var carta_actual: Card
 var personaje_que_paga: CharacterStats
@@ -47,11 +49,7 @@ func _sortear_carta() -> void:
 
 func _actualizar_carta() -> void:
 	carta_ui.card = carta_actual
-	print("entra")
-	print(carta_actual.get_default_tooltip())
-	print(carta_actual.id)
-	print(carta_actual.tooltip_text)
-	descripcion.text = carta_actual.tooltip_text
+	
 	
 
 
@@ -61,11 +59,9 @@ func _actualizar_personaje() -> void:
 	if carta_actual.dueno == Card.Propietario.ARRIBA:
 		personaje_que_paga = character_stats
 		nombre_pagador = "Guerrero"
-		titulo.text = "Descarta una carta\ndel mago"
 	else:
 		personaje_que_paga = character_stats_arriba
 		nombre_pagador = "Mago"
-		titulo.text = "Descarta una carta\ndel guerrero"
 
 	cambiar_button.text = "%s pierde %d de vida\nVolver a sortear" % [nombre_pagador,COSTE_VIDA]
 

@@ -1,9 +1,20 @@
-[gd_scene load_steps=5 format=3 uid="uid://2ihh22mte1yc"]
+[gd_scene load_steps=10 format=3 uid="uid://2ihh22mte1yc"]
 
 [ext_resource type="Script" path="res://scenes/event_rooms/descarte_aleatorio.gd" id="1_40dt6"]
 [ext_resource type="PackedScene" uid="uid://br2rpgkb7gbxr" path="res://scenes/event_rooms/event_room_button.tscn" id="2_0ep1o"]
 [ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="2_ru2iy"]
-[ext_resource type="PackedScene" uid="uid://b362c35jf6fmy" path="res://scenes/ui/card_visuals.tscn" id="3_37bnn"]
+[ext_resource type="PackedScene" uid="uid://trmdo65td4t7" path="res://scenes/ui/card_menu_ui.tscn" id="3_itjql"]
+[ext_resource type="Texture2D" uid="uid://bc76mc7s7aqcr" path="res://art/battle_sprites/rect_active.png" id="4_on7ea"]
+[ext_resource type="Texture2D" uid="uid://bsnk78cqrfcvk" path="res://art/battle_sprites/rect.png" id="5_mgh3y"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3gyq0"]
+texture = ExtResource("4_on7ea")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l8tlx"]
+texture = ExtResource("4_on7ea")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pixin"]
+texture = ExtResource("5_mgh3y")
 
 [node name="IntercambiarCartas" type="Control"]
 layout_mode = 3
@@ -21,58 +32,60 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.041418, 0.0917935, 0.0344075, 0.815686)
+color = Color(0.129412, 0.105882, 0.172549, 1)
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
-layout_mode = 0
-offset_left = 10.0
-offset_top = 5.0
-offset_right = 249.0
-offset_bottom = 136.0
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
-layout_mode = 2
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -77.5
+offset_right = 77.5
+offset_bottom = 131.0
+grow_horizontal = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 5
 
-[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer"]
+[node name="Label" type="Label" parent="ColorRect/VBoxContainer"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_ru2iy")
-text = "Entras en una sala oscura dividida por la mitad, en la otra mitad ves a tu compañero pero no puedes llegar. En el centro se alza una estatua de un monstruo sombrío. Al acercarse abre los ojos y  te quita una de tus cartas. Con una voz profunda dice:
+text = "
+
+Entras en una sala oscura dividida por la mitad, en la otra mitad ves a tu compañero pero no puedes llegar. En el centro se alza una estatua de un monstruo sombrío. Al acercarse abre los ojos y  te quita una de tus cartas. Con una voz profunda dice:
 “La sangre es vida, si quieres recuperar lo tuyo exijo un sacrificio de tu compañero”
 "
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="CambiarButton" type="Button" parent="HBoxContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect/VBoxContainer"]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_ru2iy")
-text = "Descartar carta "
+size_flags_horizontal = 4
+size_flags_vertical = 0
+alignment = 1
 
-[node name="DescartarButton" parent="HBoxContainer/VBoxContainer" instance=ExtResource("2_0ep1o")]
+[node name="VBoxContainerCarta" type="HBoxContainer" parent="ColorRect/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="DescartarButton" parent="ColorRect/VBoxContainer/HBoxContainer" instance=ExtResource("2_0ep1o")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 15)
 layout_mode = 2
+theme_override_styles/hover = SubResource("StyleBoxTexture_3gyq0")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_l8tlx")
+theme_override_styles/normal = SubResource("StyleBoxTexture_pixin")
 text = "Irse"
 
-[node name="VBoxContainerCarta" type="HBoxContainer" parent="HBoxContainer"]
+[node name="CambiarButton" type="Button" parent="ColorRect/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ru2iy")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3gyq0")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_l8tlx")
+theme_override_styles/normal = SubResource("StyleBoxTexture_pixin")
+text = "Descartar carta "
+
+[node name="CenterContainer" type="CenterContainer" parent="ColorRect/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 
-[node name="CenterContainer" type="CenterContainer" parent="HBoxContainer/VBoxContainerCarta"]
+[node name="CardMenuUI" parent="ColorRect/VBoxContainer/HBoxContainer/CenterContainer" instance=ExtResource("3_itjql")]
 layout_mode = 2
-
-[node name="CardVisuals" parent="HBoxContainer/VBoxContainerCarta/CenterContainer" instance=ExtResource("3_37bnn")]
-layout_mode = 2
-
-[node name="Descripcion" type="RichTextLabel" parent="HBoxContainer/VBoxContainerCarta"]
-custom_minimum_size = Vector2(80, 0)
-layout_mode = 2
-theme_override_fonts/normal_font = ExtResource("2_ru2iy")
-theme_override_fonts/mono_font = ExtResource("2_ru2iy")
-theme_override_fonts/italics_font = ExtResource("2_ru2iy")
-theme_override_fonts/bold_italics_font = ExtResource("2_ru2iy")
-theme_override_fonts/bold_font = ExtResource("2_ru2iy")
-bbcode_enabled = true
-fit_content = true
-scroll_active = false
