@@ -29,10 +29,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -125.0
+offset_top = -59.0
+offset_right = 125.0
+offset_bottom = 79.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 5
@@ -40,10 +40,14 @@ theme_override_constants/separation = 5
 [node name="Label" type="Label" parent="VBoxContainer"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_38rhp")
-text = "Habéis caído en una trampa
+text = "Entras en una sala vacía dividida por la mitad, en la otra mitad ves a tu compañero pero no puedes llegar. 
+Entre ambas hay una persona desmayada en el suelo. Parece estar ya muerta y         avanzas dejándola de lado. 
+Pero al pasar junto a ella escuchas una leve respiración y te paras a ayudarle. 
+En ese momento salta como activada por un resorte. Aprovechando un cuchillo        escondido te apuñala y de un tirón se lleva tu monedero. Ves a tu compañero caerse del susto.
 Ambos pierden 5 de vida\\ny perdéis 30 de oro"
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 1
 
 [node name="SkipButton" parent="VBoxContainer" instance=ExtResource("2_rw2en")]
 unique_name_in_owner = true

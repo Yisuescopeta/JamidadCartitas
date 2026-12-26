@@ -47,7 +47,12 @@ func _sortear_carta() -> void:
 
 func _actualizar_carta() -> void:
 	carta_ui.card = carta_actual
-	descripcion.text = carta_actual.get_default_tooltip()
+	print("entra")
+	print(carta_actual.get_default_tooltip())
+	print(carta_actual.id)
+	print(carta_actual.tooltip_text)
+	descripcion.text = carta_actual.tooltip_text
+	
 
 
 func _actualizar_personaje() -> void:

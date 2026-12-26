@@ -29,10 +29,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -104.0
+offset_top = -70.0
+offset_right = 99.0
+offset_bottom = 85.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 5
@@ -40,16 +40,17 @@ theme_override_constants/separation = 5
 [node name="Label" type="Label" parent="VBoxContainer"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_ek1yx")
-text = "Bet your 
-money"
+text = "Entras en una sala oscura dividida por la mitad, en la otra mitad ves a tu compañero pero no puedes llegar. Un hombre con apariencia  de vampiro se encuentra recostado contra la pared entre ambas    mitades. Tiene los ojos cerrados y apenas respira. Al pasar junto a   él ,abre los ojos de golpe.
+“Un sorbo, solo un sorbo de tu sangre. Por favor te pagaré bien ”
+"
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 1
 
 [node name="ArribaButton" parent="VBoxContainer" instance=ExtResource("2_d71om")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(110, 20)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_ek1yx")
 text = "El mago sacrifica 5
  de vida para ganar 100 de oro "
 
@@ -57,7 +58,6 @@ text = "El mago sacrifica 5
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_ek1yx")
 text = "El guerrero sacrifica 5
  de vida para ganar 100 de oro "
 
@@ -65,5 +65,4 @@ text = "El guerrero sacrifica 5
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 15)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_ek1yx")
 text = "Irse"

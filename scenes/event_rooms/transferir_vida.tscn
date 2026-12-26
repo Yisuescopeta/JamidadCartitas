@@ -29,10 +29,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -98.0
+offset_top = -69.0
+offset_right = 96.0
+offset_bottom = 108.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 5
@@ -40,10 +40,13 @@ theme_override_constants/separation = 5
 [node name="Label" type="Label" parent="VBoxContainer"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_u32ac")
-text = "Bet your 
-money"
+text = "Entras en una sala oscura dividida por la mitad, en la otra mitad ves a tu compañero pero no puedes llegar. En el centro se alza una estatua de un monstruo sombrío. Al acercarse abre los ojos y con una voz profunda dice:
+“La sangre es vida y todo tiene un precio. A cambio de la sangre 
+de uno curaré al otro. Decidid ” 
+"
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 1
 
 [node name="ArribaButton" parent="VBoxContainer" instance=ExtResource("3_n8adl")]
 unique_name_in_owner = true

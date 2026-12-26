@@ -30,10 +30,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -99.0
+offset_top = -67.0
+offset_right = 99.0
+offset_bottom = 68.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 5
@@ -41,10 +41,12 @@ theme_override_constants/separation = 5
 [node name="Label" type="Label" parent="VBoxContainer"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_1i1ww")
-text = "Bet your 
-money"
+text = "Entras en una sala bien iluminada dividida por la mitad, en la       otra mitad ves a tu compañero pero no puedes llegar. En el centro se alza una estatua angelical. Al acercarte abre los ojos y dice:
+“Las relaciones implican sacrificio. Si uno de vosotros Sacrifica     uno de sus poderes el otro recibirá su recompensa. Decidid” 
+"
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 1
 
 [node name="ArribaButton" type="Button" parent="VBoxContainer"]
 unique_name_in_owner = true
@@ -66,4 +68,5 @@ text = "Irse"
 
 [node name="CardPileView" parent="." instance=ExtResource("3_aw26r")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1

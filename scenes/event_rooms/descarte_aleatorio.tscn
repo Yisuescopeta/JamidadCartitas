@@ -25,21 +25,25 @@ color = Color(0.041418, 0.0917935, 0.0344075, 0.815686)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 0
-offset_left = 26.0
-offset_top = 51.0
-offset_right = 241.0
-offset_bottom = 91.0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 249.0
+offset_bottom = 136.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 5
 
 [node name="Label" type="Label" parent="HBoxContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_ru2iy")
-text = "Elige carta para descartar"
+text = "Entras en una sala oscura dividida por la mitad, en la otra mitad ves a tu compañero pero no puedes llegar. En el centro se alza una estatua de un monstruo sombrío. Al acercarse abre los ojos y  te quita una de tus cartas. Con una voz profunda dice:
+“La sangre es vida, si quieres recuperar lo tuyo exijo un sacrificio de tu compañero”
+"
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="CambiarButton" type="Button" parent="HBoxContainer/VBoxContainer"]
 layout_mode = 2
@@ -50,7 +54,6 @@ text = "Descartar carta "
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 15)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_ru2iy")
 text = "Irse"
 
 [node name="VBoxContainerCarta" type="HBoxContainer" parent="HBoxContainer"]
