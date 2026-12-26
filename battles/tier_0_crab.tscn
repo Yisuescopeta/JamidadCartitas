@@ -6,10 +6,10 @@
 [node name="Tier0Crab" type="Node2D"]
 
 [node name="Enemy" parent="." instance=ExtResource("1_tkkev")]
-position = Vector2(210, 83)
+position = Vector2(210, 75)
 stats = ExtResource("2_f3jel")
 
 [node name="Sprite2D" parent="Enemy" index="0"]
-scale = Vector2(0.031, 0.031)
+scale = Vector2(0.075, 0.075)
 
 [editable path="Enemy"]

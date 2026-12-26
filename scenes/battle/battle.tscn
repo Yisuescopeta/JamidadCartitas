@@ -1,7 +1,6 @@
 [gd_scene load_steps=39 format=3 uid="uid://cahno8aso5net"]
 
 [ext_resource type="Script" path="res://scenes/battle/battle.gd" id="1_4s751"]
-[ext_resource type="Texture2D" uid="uid://cp4iq5fd6j8be" path="res://art/background.png" id="1_ybkl6"]
 [ext_resource type="PackedScene" uid="uid://d0efyathkfg74" path="res://scenes/enemy/enemy.tscn" id="2_02s5s"]
 [ext_resource type="Script" path="res://scenes/ui/hand.gd" id="2_uaw60"]
 [ext_resource type="PackedScene" uid="uid://2n4lap6w3pde" path="res://scenes/player/player.tscn" id="3_dpj45"]
@@ -9,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dwt63vvppukag" path="res://scenes/card_target_selector/card_target_selector.tscn" id="3_vyv1n"]
 [ext_resource type="Script" path="res://scenes/enemy/enemy_handler.gd" id="4_41vpn"]
 [ext_resource type="Resource" uid="uid://sbkc4o401k4l" path="res://characters/warrior/warrior.tres" id="4_fwb8a"]
+[ext_resource type="Texture2D" uid="uid://c67yqybtyercp" path="res://art/battle_sprites/bg2.png" id="4_wum6r"]
 [ext_resource type="Resource" uid="uid://bnmpwl3k8qb8n" path="res://enemies/crab/crab_enemy.tres" id="5_5flmk"]
 [ext_resource type="PackedScene" uid="uid://drfie5yxs02sp" path="res://scenes/ui/marco_dropeo.tscn" id="5_8wrcu"]
 [ext_resource type="Script" path="res://scenes/ui/battle_ui.gd" id="7_18vit"]
@@ -70,22 +70,24 @@ metadata/_edit_lock_ = true
 position = Vector2(0, 15)
 
 [node name="PosicionEnemigoB" type="Marker2D" parent="."]
-position = Vector2(0, -31)
+position = Vector2(0, -35)
 
 [node name="Background" type="Sprite2D" parent="."]
-modulate = Color(0.321569, 0.321569, 0.321569, 1)
 z_index = -2
-scale = Vector2(1, 0.388889)
-texture = ExtResource("1_ybkl6")
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4_wum6r")
 centered = false
+region_enabled = true
+region_rect = Rect2(0, 176, 1024, 224)
 
 [node name="Background2" type="Sprite2D" parent="."]
-modulate = Color(0.321569, 0.321569, 0.321569, 1)
 z_index = -2
 position = Vector2(0, 56)
-scale = Vector2(1, 0.583333)
-texture = ExtResource("1_ybkl6")
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4_wum6r")
 centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 1024, 352)
 
 [node name="CardDropAreaArriba" type="Area2D" parent="."]
 collision_layer = 2
@@ -291,43 +293,43 @@ visible = false
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 z_index = -1
-position = Vector2(19.2, 61.2)
+position = Vector2(19.2, 54.2)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("27_uf38w")
 
 [node name="Sprite2D2" type="Sprite2D" parent="."]
 z_index = -1
-position = Vector2(201.2, 61.2)
+position = Vector2(201.2, 54.2)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("27_uf38w")
 
 [node name="Sprite2D7" type="Sprite2D" parent="."]
 z_index = -1
-position = Vector2(237.2, 61.2)
+position = Vector2(237.2, 54.2)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("27_uf38w")
 
 [node name="Sprite2D3" type="Sprite2D" parent="."]
 z_index = -1
-position = Vector2(165.2, 61.2)
+position = Vector2(165.2, 54.2)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("27_uf38w")
 
 [node name="Sprite2D4" type="Sprite2D" parent="."]
 z_index = -1
-position = Vector2(128.2, 61.2)
+position = Vector2(128.2, 54.2)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("27_uf38w")
 
 [node name="Sprite2D5" type="Sprite2D" parent="."]
 z_index = -1
-position = Vector2(92.2, 61.2)
+position = Vector2(92.2, 54.2)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("27_uf38w")
 
 [node name="Sprite2D6" type="Sprite2D" parent="."]
 z_index = -1
-position = Vector2(56.2, 61.2)
+position = Vector2(56.2, 54.2)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("27_uf38w")
 

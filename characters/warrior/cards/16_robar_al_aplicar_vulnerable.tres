@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_tb1ww")
-id = 0
+id = 16
 name = ""
 type = 2
 rarity = 2

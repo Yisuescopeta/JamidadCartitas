@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_di0cb")
-id = 0
+id = 2
 name = ""
 type = 0
 rarity = 0

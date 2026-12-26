@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_jw8al")
-id = 0
+id = 1
 name = ""
 type = 0
 rarity = 0

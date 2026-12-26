@@ -7,14 +7,18 @@
 [node name="Tier1BatCrab" type="Node2D"]
 
 [node name="Enemy" parent="." instance=ExtResource("1_6doa3")]
-position = Vector2(182, 80)
+position = Vector2(182, 75)
 stats = ExtResource("3_g6mns")
 
+[node name="Sprite2D" parent="Enemy" index="0"]
+scale = Vector2(0.045, 0.045)
+
 [node name="Enemy2" parent="." instance=ExtResource("1_6doa3")]
-position = Vector2(216, 61)
+position = Vector2(216, 72)
 stats = ExtResource("3_u6sn8")
 
 [node name="Sprite2D" parent="Enemy2" index="0"]
-scale = Vector2(0.031, 0.031)
+scale = Vector2(0.075, 0.075)
 
+[editable path="Enemy"]
 [editable path="Enemy2"]
