@@ -53,25 +53,28 @@ func _on_enemies_child_order_changed() -> void:
 
 func cambiar_enemigo(enemigo: Enemy) -> void:
 	var destino: Marker2D = $PosicionEnemigoB
+
 	if enemigo.esta_en_b:
 		destino = $PosicionEnemigoA
 
 	enemigo.global_position = destino.global_position + enemigo.posicion_inicial
 	enemigo.esta_en_b = not enemigo.esta_en_b
-	enemigo.num_changes+=1
-	if player.status_handler._has_status("Daño_por_cambio"):
-		var modifier: Modifier.Type
-		enemigo.take_damage(4, modifier,true)
+
 	cambiar_objetivo_enemigo(enemigo)
 
 func cambiar_objetivo_enemigo(enemigo: Enemy) -> void:
+	enemigo.num_changes += 1
 	num_changes += 1
-	num_changes_per_turn +=1
+	num_changes_per_turn += 1
+
+	if player.status_handler._has_status("Daño_por_cambio"):
+		enemigo.take_damage(4, Modifier.Type.NO_MODIFIER, true)
+
 	if enemigo.esta_en_b:
 		enemigo.enemy_action_picker.target = $Player2
 	else:
 		enemigo.enemy_action_picker.target = $Player
-	
+
 	enemigo.update_intent()
 
 func _on_card_played(carta: Card) -> void:

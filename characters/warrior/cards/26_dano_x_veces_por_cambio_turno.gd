@@ -35,7 +35,7 @@ func apply_effects(targets: Array[Node], modifiers: ModifierHandler) -> void:
 	for i in range(golpes):
 		if not is_instance_valid(enemigo) or enemigo.stats.health <= 0:
 			break
-
+		efecto.retiene = i < golpes - 1
 		efecto.execute([enemigo])
 
 		if i < golpes - 1:

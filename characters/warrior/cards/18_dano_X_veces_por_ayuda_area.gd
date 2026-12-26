@@ -27,9 +27,12 @@ func get_updated_tooltip(player_modifiers: ModifierHandler, enemy_modifiers: Mod
 
 func apply_effects(targets: Array[Node], modifiers: ModifierHandler) -> void:
 	
-	for i in range(damage(modifiers)):
+	var golpes := damage(modifiers)
+
+	for i in range(golpes):
 		var damage_effect := DamageEffect.new()
 		damage_effect.amount = modifiers.get_modified_value(base_damage, Modifier.Type.DMG_DEALT)
 		damage_effect.sound = sound
+		damage_effect.retiene = i < golpes - 1
 		damage_effect.execute(targets)
 	

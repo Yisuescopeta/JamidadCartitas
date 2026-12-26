@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3 uid="uid://cahno8aso5net"]
+[gd_scene load_steps=39 format=3 uid="uid://cahno8aso5net"]
 
 [ext_resource type="Script" path="res://scenes/battle/battle.gd" id="1_4s751"]
 [ext_resource type="Texture2D" uid="uid://cp4iq5fd6j8be" path="res://art/background.png" id="1_ybkl6"]
@@ -57,6 +57,8 @@ texture = ExtResource("19_dj2kb")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ihmrn"]
 texture = ExtResource("19_dj2kb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pidbg"]
 
 [node name="Battle" type="Node2D"]
 script = ExtResource("1_4s751")
@@ -263,9 +265,12 @@ one_shot = true
 
 [node name="BattleOverLayer" type="CanvasLayer" parent="."]
 layer = 2
+visible = false
 
 [node name="BattleOverPanel" parent="BattleOverLayer" instance=ExtResource("17_xrby7")]
-visible = false
+
+[node name="ContinueButton" parent="BattleOverLayer/BattleOverPanel/VBoxContainer" index="1"]
+theme_override_styles/normal = SubResource("StyleBoxTexture_pidbg")
 
 [node name="CardPileViews" type="CanvasLayer" parent="."]
 layer = 4
@@ -325,3 +330,5 @@ z_index = -1
 position = Vector2(56.2, 61.2)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("27_uf38w")
+
+[editable path="BattleOverLayer/BattleOverPanel"]
