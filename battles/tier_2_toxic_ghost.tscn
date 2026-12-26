@@ -9,3 +9,8 @@
 position = Vector2(207, 76)
 stats = ExtResource("2_nawdm")
 escudo_frontal = true
+
+[node name="Sprite2D" parent="Enemy" index="0"]
+scale = Vector2(0.15, 0.15)
+
+[editable path="Enemy"]

@@ -265,9 +265,9 @@ one_shot = true
 
 [node name="BattleOverLayer" type="CanvasLayer" parent="."]
 layer = 2
-visible = false
 
 [node name="BattleOverPanel" parent="BattleOverLayer" instance=ExtResource("17_xrby7")]
+visible = false
 
 [node name="ContinueButton" parent="BattleOverLayer/BattleOverPanel/VBoxContainer" index="1"]
 theme_override_styles/normal = SubResource("StyleBoxTexture_pidbg")

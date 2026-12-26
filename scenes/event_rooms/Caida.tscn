@@ -1,8 +1,19 @@
-[gd_scene load_steps=4 format=3 uid="uid://dpmro1nwjk8qd"]
+[gd_scene load_steps=9 format=3 uid="uid://dpmro1nwjk8qd"]
 
 [ext_resource type="Script" path="res://scenes/event_rooms/Caida.gd" id="1_jch6v"]
 [ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="2_38rhp"]
 [ext_resource type="PackedScene" uid="uid://br2rpgkb7gbxr" path="res://scenes/event_rooms/event_room_button.tscn" id="2_rw2en"]
+[ext_resource type="Texture2D" uid="uid://bc76mc7s7aqcr" path="res://art/battle_sprites/rect_active.png" id="4_inqgy"]
+[ext_resource type="Texture2D" uid="uid://bsnk78cqrfcvk" path="res://art/battle_sprites/rect.png" id="5_r3xjw"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_66qhr"]
+texture = ExtResource("4_inqgy")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cgoy3"]
+texture = ExtResource("4_inqgy")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2k7xe"]
+texture = ExtResource("5_r3xjw")
 
 [node name="GambleEvent" type="Control"]
 layout_mode = 3
@@ -20,7 +31,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.041418, 0.0917935, 0.0344075, 0.815686)
+color = Color(0.12238, 0.0361871, 0.0115083, 0.815686)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 1
@@ -51,6 +62,11 @@ autowrap_mode = 1
 
 [node name="SkipButton" parent="VBoxContainer" instance=ExtResource("2_rw2en")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 15)
+custom_minimum_size = Vector2(20, 15)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxTexture_66qhr")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cgoy3")
+theme_override_styles/normal = SubResource("StyleBoxTexture_2k7xe")
 text = "Irse"
