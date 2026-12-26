@@ -38,3 +38,4 @@ position = Vector2(218, 77)
 flip_h = true
 
 [editable path="Player2"]
+[editable path="BattleOverLayer/BattleOverPanel"]
