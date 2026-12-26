@@ -14,7 +14,7 @@ func execute(targets: Array[Node]) -> void:
 			continue
 
 		if target is Enemy and target.escudo_frontal:
-			if is_instance_valid(atacante) and atacante == target.enemy_action_picker.target:
+			if is_instance_valid(atacante) and atacante != target.enemy_action_picker.target:
 				continue
 
 		if target is Enemy:
