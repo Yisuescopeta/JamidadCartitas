@@ -1,6 +1,7 @@
-[gd_resource type="Resource" load_steps=2 format=3 uid="uid://ddtjpn845pl28"]
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://ddtjpn845pl28"]
 
 [ext_resource type="Script" path="res://characters/warrior/cards/24_energia_por_ayudas.gd" id="1_hwo7u"]
+[ext_resource type="AudioStream" uid="uid://cnqve7dtqjghp" path="res://art/true_strength.ogg" id="2_bfuuu"]
 
 [resource]
 script = ExtResource("1_hwo7u")
@@ -14,3 +15,4 @@ costeExtra = 0
 dueno = 0
 exhausts = false
 tooltip_text = "[center]Recupera [color=#ffdf00]1 de energía[/color] por cada 3 ayudas realizadas.[/center]"
+sound = ExtResource("2_bfuuu")

@@ -1,6 +1,7 @@
-[gd_resource type="Resource" load_steps=2 format=3 uid="uid://crqci45ocjfug"]
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://crqci45ocjfug"]
 
 [ext_resource type="Script" path="res://characters/warrior/cards/22_debil_si_ayuda.gd" id="1_018yr"]
+[ext_resource type="AudioStream" uid="uid://dixklg6g4jnsq" path="res://art/slash.ogg" id="2_4rnw6"]
 
 [resource]
 script = ExtResource("1_018yr")
@@ -14,3 +15,4 @@ costeExtra = 1
 dueno = 0
 exhausts = false
 tooltip_text = "[center]Inflige [color=#ff0000]6[/color] de daño. Si ayudas a tu compañero, aplica [color=#22c55e]Débil[/color] durante 1 turno.[/center]"
+sound = ExtResource("2_4rnw6")

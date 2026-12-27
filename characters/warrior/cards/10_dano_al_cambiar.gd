@@ -7,6 +7,7 @@ func get_default_tooltip() -> Array:
 	
 
 func apply_effects(_targets: Array[Node], modifiers: ModifierHandler) -> void:
+	SFXPlayer.play(sound)
 	var jugador := modifiers.get_parent() as Player
 	var poder := DañoPorCambio.new()
 	poder.id = "Daño_por_cambio"

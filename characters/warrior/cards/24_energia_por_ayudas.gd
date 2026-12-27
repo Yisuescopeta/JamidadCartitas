@@ -8,12 +8,13 @@ func get_default_tooltip() -> Array:
 	
 
 func apply_effects(_targets: Array[Node], modifiers: ModifierHandler) -> void:
+	SFXPlayer.play(sound)
 	var jugador := modifiers.get_parent() as Player
 	var poder := EnergiaPorAyudas.new()
 	poder.id = "energia_por_ayudas"
 	poder.type = Status.Type.EVENT_BASED
 	
-	#TODO modificar al tener arte
+	
 	if ResourceLoader.exists("res://art/powers/"+str(id)+".png"):
 		poder.icon = load("res://art/powers/"+str(id)+".png")
 	else:

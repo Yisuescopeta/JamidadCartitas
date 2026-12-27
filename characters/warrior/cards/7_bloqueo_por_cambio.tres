@@ -1,6 +1,7 @@
-[gd_resource type="Resource" load_steps=2 format=3 uid="uid://clgij30s62hvl"]
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://clgij30s62hvl"]
 
 [ext_resource type="Script" path="res://characters/warrior/cards/7_bloqueo_por_cambio.gd" id="1_lifmo"]
+[ext_resource type="AudioStream" uid="uid://df64e7qat73gs" path="res://art/block.ogg" id="2_c4672"]
 
 [resource]
 script = ExtResource("1_lifmo")
@@ -14,3 +15,4 @@ costeExtra = 0
 dueno = 0
 exhausts = false
 tooltip_text = "[center]Otorga [color=#38bdf8]7[/color] de bloqueo más [color=#38bdf8]1[/color] por cada cambio realizado este turno.[/center]"
+sound = ExtResource("2_c4672")

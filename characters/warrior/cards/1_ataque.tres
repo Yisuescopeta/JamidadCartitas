@@ -1,5 +1,6 @@
-[gd_resource type="Resource" load_steps=2 format=3 uid="uid://n3va254ct6b3"]
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://n3va254ct6b3"]
 
+[ext_resource type="AudioStream" uid="uid://dixklg6g4jnsq" path="res://art/slash.ogg" id="2_cq2ps"]
 [ext_resource type="Script" path="res://characters/warrior/cards/1_ataque.gd" id="2_gd8rg"]
 
 [resource]
@@ -14,3 +15,4 @@ costeExtra = 0
 dueno = 0
 exhausts = false
 tooltip_text = "[center]Inflige [color=#ff0000]6[/color] de daño.[/center]"
+sound = ExtResource("2_cq2ps")

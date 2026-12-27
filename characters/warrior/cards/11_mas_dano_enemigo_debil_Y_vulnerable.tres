@@ -1,6 +1,7 @@
-[gd_resource type="Resource" load_steps=2 format=3 uid="uid://cnvi1dg4ya203"]
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://cnvi1dg4ya203"]
 
 [ext_resource type="Script" path="res://characters/warrior/cards/11_mas_dano_enemigo_debil_Y_vulnerable .gd" id="2_qlvh3"]
+[ext_resource type="AudioStream" uid="uid://dixklg6g4jnsq" path="res://art/slash.ogg" id="2_w7yop"]
 
 [resource]
 script = ExtResource("2_qlvh3")
@@ -14,3 +15,4 @@ costeExtra = 0
 dueno = 1
 exhausts = false
 tooltip_text = "[center]Inflige [color=#ff0000]6[/color] de daño. Si el enemigo está [color=#22c55e]Débil y Vulnerable[/color], inflige [color=#ff0000]4[/color] de daño adicional.[/center]"
+sound = ExtResource("2_w7yop")
