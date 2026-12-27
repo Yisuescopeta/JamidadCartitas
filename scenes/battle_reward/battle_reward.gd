@@ -4,7 +4,7 @@ extends Control
 const CARD_REWARDS = preload("res://scenes/ui/card_rewards.tscn")
 const REWARD_BUTTON = preload("res://scenes/ui/reward_button.tscn")
 const GOLD_ICON := preload("res://art/gold.png")
-const GOLD_TEXT := "%s gold"
+const GOLD_TEXT := "%s de oro"
 const CARD_ICON := preload("res://art/rarity.png")
 const CARD_TEXT := "Add New Card"
 
@@ -40,12 +40,12 @@ func add_card_reward(lista: CardPile, dueno: Card.Propietario) -> void:
 		return
 
 	var card_reward := REWARD_BUTTON.instantiate() as RewardButton
-	card_reward.reward_icon = CARD_ICON
-
 	if dueno == Card.Propietario.ARRIBA:
-		card_reward.reward_text = "Carta de arriba"
+		card_reward.reward_text = "Carta de la maga"
+		card_reward.reward_icon = preload("res://art/cards/witch.png")
 	else:
-		card_reward.reward_text = "Carta de abajo"
+		card_reward.reward_text = "Carta del caballero"
+		card_reward.reward_icon = preload("res://art/cards/knight.png")
 
 	card_reward.pressed.connect(_show_card_rewards.bind(lista, dueno))
 	rewards.add_child.call_deferred(card_reward)

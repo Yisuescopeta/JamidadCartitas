@@ -1,34 +1,41 @@
-[gd_resource type="Theme" load_steps=7 format=3 uid="uid://c8cqncsqlplyu"]
+[gd_resource type="Theme" load_steps=10 format=3 uid="uid://c8cqncsqlplyu"]
 
 [ext_resource type="StyleBox" uid="uid://b4b3e0d14kvmi" path="res://scenes/card_ui/card_base_stylebox.tres" id="1_cof14"]
-[ext_resource type="StyleBox" uid="uid://15046auw6h2r" path="res://scenes/card_ui/card_hover_stylebox.tres" id="1_lro6f"]
+[ext_resource type="Texture2D" uid="uid://bsnk78cqrfcvk" path="res://art/battle_sprites/rect.png" id="1_t0huj"]
+[ext_resource type="Texture2D" uid="uid://bc76mc7s7aqcr" path="res://art/battle_sprites/rect_active.png" id="2_0es0s"]
 [ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="3_w1a15"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r8u4k"]
-bg_color = Color(0.631373, 0.34902, 0.321569, 0.501961)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.701961, 0.701961, 0.701961, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_80tsu"]
+texture = ExtResource("1_t0huj")
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dmy1r"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nyqa3"]
+texture = ExtResource("2_0es0s")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6ipyv"]
-bg_color = Color(0.631373, 0.34902, 0.321569, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.615686, 0.576471, 0.282353, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qs6og"]
+texture = ExtResource("2_0es0s")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h1e88"]
+texture = ExtResource("1_t0huj")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_of5bk"]
+texture = ExtResource("2_0es0s")
 
 [resource]
 default_font = ExtResource("3_w1a15")
 default_font_size = 6
-Button/styles/disabled = SubResource("StyleBoxFlat_r8u4k")
-Button/styles/focus = SubResource("StyleBoxEmpty_dmy1r")
-Button/styles/hover = ExtResource("1_lro6f")
-Button/styles/normal = ExtResource("1_cof14")
-Button/styles/pressed = SubResource("StyleBoxFlat_6ipyv")
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_outline_color = Color(0.14902, 0.0509804, 0.160784, 1)
+Button/constants/outline_size = 1
+Button/styles/disabled = SubResource("StyleBoxTexture_80tsu")
+Button/styles/focus = SubResource("StyleBoxTexture_nyqa3")
+Button/styles/hover = SubResource("StyleBoxTexture_qs6og")
+Button/styles/normal = SubResource("StyleBoxTexture_h1e88")
+Button/styles/pressed = SubResource("StyleBoxTexture_of5bk")
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0.14902, 0.0509804, 0.160784, 1)
+Label/constants/outline_size = 1
 Panel/styles/panel = ExtResource("1_cof14")
 PanelContainer/styles/panel = ExtResource("1_cof14")
+RichTextLabel/colors/default_color = Color(1, 1, 1, 1)
+RichTextLabel/colors/font_outline_color = Color(0.14902, 0.0509804, 0.160784, 1)
+RichTextLabel/constants/outline_size = 2
