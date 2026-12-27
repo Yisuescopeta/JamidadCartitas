@@ -1,5 +1,6 @@
-[gd_resource type="Resource" load_steps=2 format=3 uid="uid://cuwvyjo3768o0"]
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://cuwvyjo3768o0"]
 
+[ext_resource type="Texture2D" uid="uid://d25s3aieijsao" path="res://art/relics/icono_reliquias_ayudas_bloque_DV.png" id="1_gbbqc"]
 [ext_resource type="Script" path="res://relics/Bloque_DV.gd" id="1_s62lf"]
 
 [resource]
@@ -10,5 +11,6 @@ id = "Bloque_DV"
 type = 4
 character_type = 0
 starter_relic = false
+icon = ExtResource("1_gbbqc")
 tooltip = "[color=#ffdf00]Defensa oportunista[/color]
 Cuando un enemigo queda Débil y Vulnerable a la vez, ambos aliados ganan 3 de bloqueo."
