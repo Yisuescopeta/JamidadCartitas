@@ -11,6 +11,7 @@ const RUN_SCENE = preload("res://scenes/run/run.tscn")
 func _ready() -> void:
 	get_tree().paused = false
 	continue_button.disabled = SaveGame.load_data() == null
+	MusicPlayer.play_main_menu_music()
 
 
 func _on_continue_pressed() -> void:

@@ -56,6 +56,7 @@ func _ready() -> void:
 
 func _start_run() -> void:
 	stats = RunStats.new()
+	MusicPlayer.play_game_music()
 	
 	_setup_event_connections()
 	_setup_top_bar()
