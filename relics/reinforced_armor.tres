@@ -12,5 +12,5 @@ type = 2
 character_type = 2
 starter_relic = false
 icon = ExtResource("1_af34x")
-tooltip = "[color=\"ffdf00\"]Reinforced Armor[/color]
+tooltip = "Reinforced Armor
 At the end of your turn, gain 3 block."
