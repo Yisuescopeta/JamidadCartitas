@@ -6,6 +6,7 @@ extends Control
 @onready var panel: Panel = $Panel
 @onready var cost: Label = $Cost
 @onready var rarity: TextureRect = $Rarity
+@onready var coste_extra: Label = $Rarity/CosteExtra
 @onready var base: TextureRect = $Base
 @onready var art: TextureRect = $Art
 @onready var cardName: Label = $Name
@@ -23,6 +24,8 @@ func set_card(value: Card) -> void:
 	var es_toxina := card.id == 27
 
 	cost.text = str(card.cost)
+	rarity.self_modulate = Color("#FFD43B")
+	coste_extra.text = "+" + str(card.costeExtra)
 	base.texture = Card.TYPE_STYLES[card.type]
 
 	var material_carta := base.material as ShaderMaterial
@@ -44,7 +47,7 @@ func set_card(value: Card) -> void:
 		art.size = Vector2(10, 10)
 		art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
-		rarity.modulate = Color("#83ff38")
+		
 
 		cardName.add_theme_color_override(
 			"font_color",
@@ -63,7 +66,7 @@ func set_card(value: Card) -> void:
 		else:
 			art.texture = null
 
-		rarity.modulate = Card.RARITY_COLORS[card.rarity]
+		
 
 		cardName.remove_theme_color_override("font_color")
 
