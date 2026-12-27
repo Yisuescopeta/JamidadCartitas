@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3 uid="uid://cahno8aso5net"]
+[gd_scene load_steps=38 format=3 uid="uid://cahno8aso5net"]
 
 [ext_resource type="Script" path="res://scenes/battle/battle.gd" id="1_4s751"]
 [ext_resource type="PackedScene" uid="uid://d0efyathkfg74" path="res://scenes/enemy/enemy.tscn" id="2_02s5s"]
@@ -57,8 +57,6 @@ texture = ExtResource("19_dj2kb")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ihmrn"]
 texture = ExtResource("19_dj2kb")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pidbg"]
 
 [node name="Battle" type="Node2D"]
 script = ExtResource("1_4s751")
@@ -134,8 +132,14 @@ position = Vector2(43, 95)
 stats = ExtResource("4_fwb8a")
 
 [node name="Player2" parent="." instance=ExtResource("3_dpj45")]
-position = Vector2(43, 40)
+position = Vector2(43, 35)
 stats = ExtResource("10_t3pqh")
+
+[node name="IdleAnimation" parent="Player2/Sprite2D" index="0"]
+tipo = 2
+duracion = 2.5
+intensidad = 0.03
+rotacion = 2.0
 
 [node name="CardTargetSelector" parent="." instance=ExtResource("3_vyv1n")]
 
@@ -185,6 +189,7 @@ grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("13_523u4")
 theme_override_fonts/font = ExtResource("18_sqdij")
+theme_override_font_sizes/font_size = 5
 theme_override_styles/disabled = SubResource("StyleBoxTexture_2cuds")
 theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_lbb08")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_d586s")
@@ -271,9 +276,6 @@ layer = 2
 [node name="BattleOverPanel" parent="BattleOverLayer" instance=ExtResource("17_xrby7")]
 visible = false
 
-[node name="ContinueButton" parent="BattleOverLayer/BattleOverPanel/VBoxContainer" index="1"]
-theme_override_styles/normal = SubResource("StyleBoxTexture_pidbg")
-
 [node name="CardPileViews" type="CanvasLayer" parent="."]
 layer = 4
 
@@ -333,4 +335,5 @@ position = Vector2(56.2, 54.2)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("27_uf38w")
 
+[editable path="Player2"]
 [editable path="BattleOverLayer/BattleOverPanel"]

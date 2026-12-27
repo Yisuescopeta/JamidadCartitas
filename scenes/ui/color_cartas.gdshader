@@ -25,6 +25,9 @@ void fragment() {
 
         vec3 energia = es_maga ? energia_maga.rgb : energia_caballero.rgb;
         color.rgb = energia * (color.r / 0.86);
+		if (distance(UV, vec2(0.225, 0.122)) < 0.064) {
+    	color.rgb = energia;
+}
     }
 
     COLOR = color;

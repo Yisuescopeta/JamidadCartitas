@@ -12,12 +12,24 @@ stats = ExtResource("2_b1caj")
 [node name="Sprite2D" parent="Enemy" index="0"]
 scale = Vector2(0.04, 0.04)
 
+[node name="IdleAnimation" parent="Enemy/Sprite2D" index="0"]
+tipo = 1
+duracion = 1.2
+altura = 1.7
+rotacion = 4.0
+
 [node name="Enemy2" parent="." instance=ExtResource("1_3y7rr")]
 position = Vector2(226, 75)
 stats = ExtResource("2_b1caj")
 
 [node name="Sprite2D" parent="Enemy2" index="0"]
 scale = Vector2(0.04, 0.04)
+
+[node name="IdleAnimation" parent="Enemy2/Sprite2D" index="0"]
+tipo = 1
+duracion = 1.2
+altura = 1.7
+rotacion = 4.0
 
 [editable path="Enemy"]
 [editable path="Enemy2"]

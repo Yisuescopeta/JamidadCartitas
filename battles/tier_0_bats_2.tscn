@@ -9,6 +9,15 @@
 position = Vector2(179, 60)
 stats = ExtResource("2_esfsd")
 
+[node name="IdleAnimation" parent="Enemy/Sprite2D" index="0"]
+tipo = 1
+
 [node name="Enemy2" parent="." instance=ExtResource("1_rdpy3")]
 position = Vector2(224, 60)
 stats = ExtResource("2_esfsd")
+
+[node name="IdleAnimation" parent="Enemy2/Sprite2D" index="0"]
+tipo = 1
+
+[editable path="Enemy"]
+[editable path="Enemy2"]

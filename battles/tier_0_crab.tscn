@@ -12,4 +12,8 @@ stats = ExtResource("2_f3jel")
 [node name="Sprite2D" parent="Enemy" index="0"]
 scale = Vector2(0.075, 0.075)
 
+[node name="IdleAnimation" parent="Enemy/Sprite2D" index="0"]
+duracion = 2.4
+intensidad = 0.06
+
 [editable path="Enemy"]
