@@ -1,6 +1,7 @@
-[gd_resource type="Resource" load_steps=2 format=3 uid="uid://dlb442gsrw2mh"]
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://dlb442gsrw2mh"]
 
 [ext_resource type="Script" path="res://characters/warrior/cards/4_debil.gd" id="1_bfcmd"]
+[ext_resource type="AudioStream" uid="uid://dixklg6g4jnsq" path="res://art/slash.ogg" id="2_cqr3y"]
 
 [resource]
 script = ExtResource("1_bfcmd")
@@ -13,4 +14,5 @@ cost = 2
 costeExtra = 0
 dueno = 0
 exhausts = true
-tooltip_text = "[center]Inflige [color=\"ff0000\"]%s[/color] de daño y aplica [color=\"22c55e\"]%s[/color] de débil. ([color=\\\"ff0000\\\"]%s[/color] de daño)[/center]"
+tooltip_text = "[center]Inflige [color=#ff0000]10[/color] de daño y aplica [color=#22c55e]Débil[/color] durante 2 turnos.[/center]"
+sound = ExtResource("2_cqr3y")

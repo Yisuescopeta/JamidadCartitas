@@ -9,7 +9,7 @@ func get_default_tooltip() -> Array:
 	return [exposed_duration]
 
 func apply_effects(targets: Array[Node], modifiers: ModifierHandler) -> void:
-	
+	SFXPlayer.play(sound)
 	var status_effect := StatusEffect.new()
 	var exposed := EXPOSED_STATUS.duplicate()
 	var enemigo := targets[0] as Enemy

@@ -1,6 +1,7 @@
-[gd_resource type="Resource" load_steps=2 format=3 uid="uid://dldo44xqlvrt6"]
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://dldo44xqlvrt6"]
 
 [ext_resource type="Script" path="res://characters/warrior/cards/25_bloqueo_y_cambio_enemigo.gd" id="1_l8k3r"]
+[ext_resource type="AudioStream" uid="uid://df64e7qat73gs" path="res://art/block.ogg" id="2_v2e8v"]
 
 [resource]
 script = ExtResource("1_l8k3r")
@@ -13,4 +14,5 @@ cost = 1
 costeExtra = 1
 dueno = 0
 exhausts = false
-tooltip_text = "Obtiene [color=\"38bdf8\"]%s[/color] de bloqueo"
+tooltip_text = "[center]Cambia de posición al enemigo y otorga [color=#38bdf8]5[/color] de bloqueo a ambos aliados.[/center]"
+sound = ExtResource("2_v2e8v")

@@ -14,6 +14,13 @@ func set_status(new_status: Status) -> void:
 	
 	status = new_status
 	icon.texture = status.icon
+	if status.id == "weak":
+		var menos := ColorRect.new()
+		menos.color = Color.RED
+		menos.size = Vector2(6, 2)
+		menos.position = Vector2(0, 0)
+		menos.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		icon.add_child(menos)
 	duration.visible = status.stack_type == Status.StackType.DURATION
 	stacks.visible = status.stack_type == Status.StackType.INTENSITY
 	custom_minimum_size = icon.size
