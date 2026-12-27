@@ -6,12 +6,12 @@
 [resource]
 script = ExtResource("1_eftf4")
 id = 18
-name = "ataque x veces por ayuda area"
+name = ""
 type = 0
 rarity = 0
 target = 2
-cost = 0
-costeExtra = 0
+cost = 1
+costeExtra = 1
 dueno = 0
 exhausts = false
 tooltip_text = "[center]Inflige [color=#ff0000]5[/color] de daño a todos los enemigos por cada ayuda realizada este turno.[/center]"

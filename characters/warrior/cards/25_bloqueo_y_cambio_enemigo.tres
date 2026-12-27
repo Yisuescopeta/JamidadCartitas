@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_l8k3r")
 id = 25
-name = "bloqueo y cambio enemigo"
+name = "Nudo defensivo"
 type = 1
 rarity = 0
 target = 1

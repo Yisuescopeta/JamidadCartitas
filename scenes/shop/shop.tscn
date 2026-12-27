@@ -135,7 +135,7 @@ offset_bottom = -37.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("12_2a7dm")
-text = "Shop"
+text = "Tienda"
 label_settings = SubResource("LabelSettings_cywyj")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -153,7 +153,7 @@ offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("12_2a7dm")
-text = "Leave"
+text = "Salir"
 
 [node name="ShopContent" type="VBoxContainer" parent="UILayer"]
 anchors_preset = 8

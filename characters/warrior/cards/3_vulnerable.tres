@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("2_hh2ps")
 id = 3
-name = "vulnerable"
+name = "corte vulnerable"
 type = 0
 rarity = 1
 target = 1

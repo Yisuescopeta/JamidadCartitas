@@ -1,9 +1,7 @@
 [gd_resource type="Resource" load_steps=3 format=3 uid="uid://dn6frpxqh1o7"]
 
+[ext_resource type="Texture2D" uid="uid://psr6xk3k26oh" path="res://art/tile_0114.png" id="1_mrjag"]
 [ext_resource type="Script" path="res://relics/mana_potion.gd" id="2_nmepq"]
-
-[sub_resource type="Resource" id="Resource_dtqa8"]
-metadata/__load_path__ = "res://art/tile_0116.png"
 
 [resource]
 script = ExtResource("2_nmepq")
@@ -12,6 +10,6 @@ id = "mana_potion"
 type = 1
 character_type = 0
 starter_relic = false
-icon = SubResource("Resource_dtqa8")
-tooltip = "[color=#ffdf00]Poción de energía[/color]
+icon = ExtResource("1_mrjag")
+tooltip = "Poción de energía
 Comienza cada combate con 1 de energía adicional."

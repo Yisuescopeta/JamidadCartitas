@@ -165,7 +165,7 @@ theme_override_constants/separation = 15
 [node name="Label" type="Label" parent="PauseMenu/VBoxContainer"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_fjj3h")
-text = "Paused"
+text = "Pausa"
 label_settings = SubResource("LabelSettings_68deg")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -179,15 +179,16 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 14)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_fjj3h")
-text = "Back"
+text = "Volver"
 
 [node name="SaveAndQuitButton" type="Button" parent="PauseMenu/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_fjj3h")
-text = "Main Menu"
+text = "	Menú principal"
 
 [connection signal="mouse_entered" from="PauseMenu/VBoxContainer/HBoxContainer/BackToGameButton" to="PauseMenu" method="_on_back_to_game_button_mouse_entered"]
 [connection signal="pressed" from="PauseMenu/VBoxContainer/HBoxContainer/BackToGameButton" to="PauseMenu" method="_on_back_to_game_button_pressed"]
 [connection signal="mouse_entered" from="PauseMenu/VBoxContainer/HBoxContainer/SaveAndQuitButton" to="PauseMenu" method="_on_save_and_quit_button_mouse_entered"]
+

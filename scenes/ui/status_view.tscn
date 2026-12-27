@@ -60,7 +60,7 @@ offset_right = -6.0
 offset_bottom = 21.0
 grow_horizontal = 0
 theme_override_fonts/font = ExtResource("2_cgor8")
-text = "Back"
+text = "Volver"
 
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]
 [connection signal="mouse_entered" from="BackButton" to="." method="_on_back_button_mouse_entered"]

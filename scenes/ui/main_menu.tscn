@@ -289,7 +289,7 @@ theme_override_fonts/font = ExtResource("3_dcahf")
 theme_override_styles/hover = SubResource("StyleBoxTexture_v2l6n")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_5mp3l")
 theme_override_styles/normal = SubResource("StyleBoxTexture_caakq")
-text = "Continue"
+text = "Continuar"
 
 [node name="NewRun" type="Button" parent="VBoxContainer"]
 custom_minimum_size = Vector2(0, 14)
@@ -298,7 +298,7 @@ theme_override_fonts/font = ExtResource("3_dcahf")
 theme_override_styles/hover = SubResource("StyleBoxTexture_06tsv")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_4h6w5")
 theme_override_styles/normal = SubResource("StyleBoxTexture_l8goj")
-text = "New Run"
+text = "	Nueva partida"
 
 [node name="Exit" type="Button" parent="VBoxContainer"]
 custom_minimum_size = Vector2(0, 14)
@@ -307,7 +307,7 @@ theme_override_fonts/font = ExtResource("3_dcahf")
 theme_override_styles/hover = SubResource("StyleBoxTexture_06tsv")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_4h6w5")
 theme_override_styles/normal = SubResource("StyleBoxTexture_l8goj")
-text = "Exit"
+text = "	Salir"
 
 [node name="Wizard" type="Sprite2D" parent="."]
 position = Vector2(37, 112)

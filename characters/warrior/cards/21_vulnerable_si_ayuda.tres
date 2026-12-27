@@ -6,12 +6,12 @@
 [resource]
 script = ExtResource("1_gd5kn")
 id = 21
-name = "vulnerable si ayuda"
+name = "Embestida al rescate"
 type = 0
 rarity = 0
 target = 1
 cost = 1
-costeExtra = 1
+costeExtra = 0
 dueno = 1
 exhausts = false
 tooltip_text = "[center]Inflige [color=#ff0000]6[/color] de daño. Si ayudas a tu compañero, aplica [color=#22c55e]Vulnerable[/color] durante 1 turno.[/center]"

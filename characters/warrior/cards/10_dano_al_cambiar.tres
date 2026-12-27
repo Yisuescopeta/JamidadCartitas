@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_m0h42")
 id = 10
-name = "dano al cambiar"
+name = "poder del cambio"
 type = 2
 rarity = 2
 target = 0

@@ -20,4 +20,22 @@ intensidad = 0.045
 textura_enfadada = ExtResource("3_niafy")
 velocidad_enfadada = 2.5
 
+[node name="StatsUI" parent="Enemy" index="3"]
+offset_left = -72.0
+offset_top = -54.0
+offset_right = 18.0
+offset_bottom = -38.0
+
+[node name="IntentUI" parent="Enemy" index="4"]
+offset_left = 5.0
+offset_top = -53.0
+offset_right = 45.0
+offset_bottom = -35.0
+
+[node name="StatusHandler" parent="Enemy" index="5"]
+offset_left = 40.0
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = -20.0
+
 [editable path="Enemy"]

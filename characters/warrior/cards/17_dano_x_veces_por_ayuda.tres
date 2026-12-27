@@ -6,12 +6,12 @@
 [resource]
 script = ExtResource("1_2fgo6")
 id = 17
-name = "dano x veces por ayuda"
+name = "magia al rescate"
 type = 0
 rarity = 0
 target = 1
-cost = 0
-costeExtra = 0
+cost = 1
+costeExtra = 1
 dueno = 1
 exhausts = false
 tooltip_text = "[center]Inflige [color=#ff0000]2[/color] de daño por cada ayuda realizada este turno.[/center]"

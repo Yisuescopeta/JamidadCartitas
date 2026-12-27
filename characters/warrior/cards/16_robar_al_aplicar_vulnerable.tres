@@ -6,13 +6,13 @@
 [resource]
 script = ExtResource("1_tb1ww")
 id = 16
-name = ""
+name = "vulbilidad veloz"
 type = 2
 rarity = 2
 target = 0
-cost = 1
+cost = 0
 costeExtra = 0
 dueno = 1
-exhausts = false
+exhausts = true
 tooltip_text = "[center]Roba [color=#ffdf00]1 carta[/color] cada vez que apliques Vulnerable a un enemigo que no tenga ese estado.[/center]"
 sound = ExtResource("2_t0awd")

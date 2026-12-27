@@ -53,22 +53,22 @@ autowrap_mode = 1
 unique_name_in_owner = true
 custom_minimum_size = Vector2(110, 20)
 layout_mode = 2
-text = "bet 50g: 50% chance
-to win 100g"
+text = "Apostar 50 de oro
+50% de ganar 100"
 
 [node name="ThirtyButton" parent="VBoxContainer" instance=ExtResource("2_xqbom")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
-text = "bet 50g: 30% chance
-to win 200g"
+text = "Apostar 50 de oro
+30% de ganar 200"
 
 [node name="SkipButton" parent="VBoxContainer" instance=ExtResource("2_xqbom")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 15)
 layout_mode = 2
-text = "Skip the bet"
-
+text = "No apostar"
 [connection signal="mouse_entered" from="VBoxContainer/FiftyButton" to="VBoxContainer/FiftyButton" method="_on_mouse_entered"]
 [connection signal="mouse_entered" from="VBoxContainer/ThirtyButton" to="VBoxContainer/ThirtyButton" method="_on_mouse_entered"]
 [connection signal="mouse_entered" from="VBoxContainer/SkipButton" to="VBoxContainer/SkipButton" method="_on_mouse_entered"]
+

@@ -6,6 +6,7 @@ extends Control
 @onready var panel: Panel = $Panel
 @onready var cost: Label = $Cost
 @onready var rarity: TextureRect = $Rarity
+@onready var coste_extra: Label = $Rarity/CosteExtra
 @onready var base: TextureRect = $Base
 @onready var art: TextureRect = $Art
 @onready var cardName: Label = $Name
@@ -16,18 +17,59 @@ func set_card(value: Card) -> void:
 		await ready
 
 	card = value
-	cost.text = str(card.cost)
-	rarity.modulate = Card.RARITY_COLORS[card.rarity]
-	base.texture = Card.TYPE_STYLES[card.type]
-	var material_carta := base.material as ShaderMaterial
-	material_carta.set_shader_parameter("es_maga", card.dueno == Card.Propietario.ARRIBA)
-	var art_path := "res://art/cards/" + str(card.id) + ".png"
 
-	
-	if ResourceLoader.exists(art_path):
-		art.texture = load(art_path)
+	if card == null:
+		return
+
+	var es_toxina := card.id == 27
+
+	cost.text = str(card.cost)
+	rarity.self_modulate = Color("#FFD43B")
+	coste_extra.text = "+" + str(card.costeExtra)
+	base.texture = Card.TYPE_STYLES[card.type]
+
+	var material_carta := base.material as ShaderMaterial
+
+	material_carta.set_shader_parameter(
+		"es_maga",
+		card.dueno == Card.Propietario.ARRIBA
+	)
+
+	material_carta.set_shader_parameter(
+		"es_toxina",
+		es_toxina
+	)
+
+	if es_toxina:
+		art.texture = preload("res://art/tile_0114.png")
+
+		art.position = Vector2(7.5, 1)
+		art.size = Vector2(10, 10)
+		art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+
+		
+
+		cardName.add_theme_color_override(
+			"font_color",
+			Color("#adff63")
+		)
+
 	else:
-		art.texture = null
+		var art_path := "res://art/cards/" + str(card.id) + ".png"
+
+		art.position = Vector2(-8, -6)
+		art.size = Vector2(40, 40)
+		art.texture_filter = CanvasItem.TEXTURE_FILTER_PARENT_NODE
+
+		if ResourceLoader.exists(art_path):
+			art.texture = load(art_path)
+		else:
+			art.texture = null
+
+		
+
+		cardName.remove_theme_color_override("font_color")
+
 	cardName.text = card.name
 	ajustar_nombre()
 

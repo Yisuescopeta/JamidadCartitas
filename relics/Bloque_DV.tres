@@ -12,5 +12,5 @@ type = 4
 character_type = 0
 starter_relic = false
 icon = ExtResource("1_gbbqc")
-tooltip = "[color=#ffdf00]Defensa oportunista[/color]
+tooltip = "Defensa oportunista
 Cuando un enemigo queda Débil y Vulnerable a la vez, ambos aliados ganan 3 de bloqueo."
