@@ -12,7 +12,7 @@ func apply_effects(targets: Array[Node], _modifiers: ModifierHandler) -> void:
 	var enemigo := targets[0] as Enemy
 	if enemigo == null or enemigo.status_handler == null:
 		return
-
+	SFXPlayer.play(sound)
 	var status_effect := StatusEffect.new()
 	var weak := WEAK_STATUS.duplicate()
 	weak.duration = weak_duration

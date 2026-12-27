@@ -1,6 +1,7 @@
 extends Card
 
 func apply_effects(_targets: Array[Node], modifiers: ModifierHandler) -> void:
+	SFXPlayer.play(sound)
 	var jugador := modifiers.get_parent() as Player
 	var poder := RobarPorVulnerable.new()
 	poder.id = "Robar_por_vulnerable"

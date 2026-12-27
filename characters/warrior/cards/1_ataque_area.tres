@@ -1,6 +1,7 @@
-[gd_resource type="Resource" load_steps=2 format=3 uid="uid://i45dtnvfvio8"]
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://i45dtnvfvio8"]
 
 [ext_resource type="Script" path="res://characters/warrior/cards/1_ataque_area.gd" id="1_jw8al"]
+[ext_resource type="AudioStream" uid="uid://de2ryat1pxq6" path="res://art/enemy_attack.ogg" id="2_u6oqu"]
 
 [resource]
 script = ExtResource("1_jw8al")
@@ -14,3 +15,4 @@ costeExtra = 1
 dueno = 0
 exhausts = false
 tooltip_text = "[center]Inflige [color=#ff0000]%s[/color] de daño en area.[/center]"
+sound = ExtResource("2_u6oqu")

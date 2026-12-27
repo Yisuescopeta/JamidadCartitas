@@ -1,6 +1,7 @@
-[gd_resource type="Resource" load_steps=2 format=3 uid="uid://7khtp6rtldf5"]
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://7khtp6rtldf5"]
 
 [ext_resource type="Script" path="res://characters/warrior/cards/2_bloqueo_area.gd" id="1_omiff"]
+[ext_resource type="AudioStream" uid="uid://df64e7qat73gs" path="res://art/block.ogg" id="2_oc52q"]
 
 [resource]
 script = ExtResource("1_omiff")
@@ -14,3 +15,4 @@ costeExtra = 0
 dueno = 0
 exhausts = false
 tooltip_text = "[center]Otorga [color=#38bdf8]3[/color] de bloqueo a ambos aliados.[/center]"
+sound = ExtResource("2_oc52q")

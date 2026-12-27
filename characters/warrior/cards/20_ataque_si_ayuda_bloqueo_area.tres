@@ -1,6 +1,7 @@
-[gd_resource type="Resource" load_steps=2 format=3 uid="uid://e2mkhbevkbdp"]
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://e2mkhbevkbdp"]
 
 [ext_resource type="Script" path="res://characters/warrior/cards/20_ataque_si_ayuda_bloqueo_area.gd" id="1_l7m1f"]
+[ext_resource type="AudioStream" uid="uid://dixklg6g4jnsq" path="res://art/slash.ogg" id="2_6myl0"]
 
 [resource]
 script = ExtResource("1_l7m1f")
@@ -14,3 +15,4 @@ costeExtra = 1
 dueno = 0
 exhausts = false
 tooltip_text = "[center]Inflige [color=#ff0000]3[/color] de daño a todos los enemigos. Si ayudas a tu compañero, ganas [color=#38bdf8]5[/color] de bloqueo.[/center]"
+sound = ExtResource("2_6myl0")

@@ -1,6 +1,7 @@
-[gd_resource type="Resource" load_steps=2 format=3 uid="uid://ch0yjaq4v3y8p"]
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://ch0yjaq4v3y8p"]
 
 [ext_resource type="Script" path="res://characters/warrior/cards/5_ dano_extra_por_cambio.gd" id="1_56iio"]
+[ext_resource type="AudioStream" uid="uid://dixklg6g4jnsq" path="res://art/slash.ogg" id="2_qwmsb"]
 
 [resource]
 script = ExtResource("1_56iio")
@@ -14,3 +15,4 @@ costeExtra = 0
 dueno = 1
 exhausts = false
 tooltip_text = "[center]Inflige [color=#ff0000]6[/color] de daño más [color=#ff0000]1[/color] por cada cambio realizado durante el combate.[/center]"
+sound = ExtResource("2_qwmsb")

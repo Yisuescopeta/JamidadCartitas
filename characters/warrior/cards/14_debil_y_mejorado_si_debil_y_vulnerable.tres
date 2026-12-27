@@ -1,6 +1,7 @@
-[gd_resource type="Resource" load_steps=2 format=3 uid="uid://cjrv50c5tvvwk"]
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://cjrv50c5tvvwk"]
 
 [ext_resource type="Script" path="res://characters/warrior/cards/14_debil_y_mejorado_si_debil_y_vulnerable.gd" id="1_cdt3l"]
+[ext_resource type="AudioStream" uid="uid://cnqve7dtqjghp" path="res://art/true_strength.ogg" id="2_rsn42"]
 
 [resource]
 script = ExtResource("1_cdt3l")
@@ -14,3 +15,4 @@ costeExtra = 1
 dueno = 0
 exhausts = false
 tooltip_text = "[center]Aplica [color=#22c55e]Débil[/color] durante 3 turnos. Si el enemigo también está Vulnerable, inflige un 50% menos de daño este turno.[/center]"
+sound = ExtResource("2_rsn42")

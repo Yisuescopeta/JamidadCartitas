@@ -1,6 +1,7 @@
-[gd_resource type="Resource" load_steps=2 format=3 uid="uid://bfaxvueinm7wg"]
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://bfaxvueinm7wg"]
 
 [ext_resource type="Script" path="res://characters/warrior/cards/6_cambiar_enemigo.gd" id="1_y6oyd"]
+[ext_resource type="AudioStream" uid="uid://de2ryat1pxq6" path="res://art/enemy_attack.ogg" id="2_xcgx5"]
 
 [resource]
 script = ExtResource("1_y6oyd")
@@ -14,3 +15,4 @@ costeExtra = 1
 dueno = 0
 exhausts = false
 tooltip_text = "[center]Mueve al enemigo seleccionado al otro lado del campo de batalla.[/center]"
+sound = ExtResource("2_xcgx5")
