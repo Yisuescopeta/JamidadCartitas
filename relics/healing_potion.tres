@@ -1,9 +1,7 @@
 [gd_resource type="Resource" load_steps=3 format=3 uid="uid://dgsppvwlatlhw"]
 
+[ext_resource type="Texture2D" uid="uid://c2xhttrclo1r7" path="res://art/tile_0116.png" id="1_1l4yg"]
 [ext_resource type="Script" path="res://relics/healing_potion.gd" id="2_yauxr"]
-
-[sub_resource type="Resource" id="Resource_18bvt"]
-metadata/__load_path__ = "res://art/tile_0115.png"
 
 [resource]
 script = ExtResource("2_yauxr")
@@ -13,6 +11,6 @@ id = "healing_potion"
 type = 3
 character_type = 2
 starter_relic = true
-icon = SubResource("Resource_18bvt")
-tooltip = "[color=#ffdf00]Poción eterna[/color]
+icon = ExtResource("1_1l4yg")
+tooltip = "Poción eterna
 Al finalizar cada combate, recupera 6 de vida."
