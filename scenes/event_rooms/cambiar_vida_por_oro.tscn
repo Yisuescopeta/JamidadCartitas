@@ -66,3 +66,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 15)
 layout_mode = 2
 text = "Irse"
+
+[connection signal="mouse_entered" from="VBoxContainer/ArribaButton" to="VBoxContainer/ArribaButton" method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="VBoxContainer/AbajoButton" to="VBoxContainer/AbajoButton" method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="VBoxContainer/SkipButton" to="VBoxContainer/SkipButton" method="_on_mouse_entered"]

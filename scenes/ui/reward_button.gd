@@ -27,4 +27,5 @@ func set_reward_text(new_text: String) -> void:
 
 
 func _on_pressed() -> void:
+	MusicPlayer.play_reward_effect()
 	queue_free()

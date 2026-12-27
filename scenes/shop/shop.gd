@@ -113,7 +113,12 @@ func _get_updated_shop_cost(original_cost: int) -> int:
 
 
 func _on_back_button_pressed() -> void:
+	MusicPlayer.play_confirm_effect()
 	Events.shop_exited.emit()
+
+
+func _on_back_button_mouse_entered() -> void:
+	MusicPlayer.play_hover_effect()
 
 
 func _on_shop_card_bought(card: Card, gold_cost: int) -> void:

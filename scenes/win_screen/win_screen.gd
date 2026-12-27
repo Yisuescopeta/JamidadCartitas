@@ -17,4 +17,9 @@ func set_character(new_character: CharacterStats) -> void:
 
 
 func _on_main_menu_button_pressed() -> void:
+	MusicPlayer.play_confirm_effect()
 	get_tree().change_scene_to_file(MAIN_MENU_PATH)
+
+
+func _on_main_menu_button_mouse_entered() -> void:
+	MusicPlayer.play_hover_effect()

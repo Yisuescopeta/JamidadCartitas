@@ -68,3 +68,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 15)
 layout_mode = 2
 text = "No apostar"
+[connection signal="mouse_entered" from="VBoxContainer/FiftyButton" to="VBoxContainer/FiftyButton" method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="VBoxContainer/ThirtyButton" to="VBoxContainer/ThirtyButton" method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="VBoxContainer/SkipButton" to="VBoxContainer/SkipButton" method="_on_mouse_entered"]
+

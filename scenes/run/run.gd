@@ -56,6 +56,7 @@ func _ready() -> void:
 
 func _start_run() -> void:
 	stats = RunStats.new()
+	MusicPlayer.play_game_music()
 	
 	_setup_event_connections()
 	_setup_top_bar()
@@ -86,6 +87,8 @@ func _save_run(was_on_map: bool) -> void:
 func _load_run() -> void:
 	save_data = SaveGame.load_data()
 	assert(save_data, "Couldn't load last save")
+	
+	MusicPlayer.play_game_music()
 	
 	RNG.set_from_save_data(save_data.rng_seed, save_data.rng_state)
 	stats = save_data.run_stats

@@ -141,4 +141,9 @@ func _on_relic_reward_taken(relic: Relic) -> void:
 
 
 func _on_back_button_pressed() -> void: 
+	MusicPlayer.play_confirm_effect()
 	Events.battle_reward_exited.emit()
+
+
+func _on_back_button_mouse_entered() -> void:
+	MusicPlayer.play_hover_effect()

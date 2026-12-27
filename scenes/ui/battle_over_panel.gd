@@ -22,3 +22,11 @@ func show_screen(text: String, type: Type) -> void:
 	main_menu_button.visible = type == Type.LOSE
 	show()
 	get_tree().paused = true
+
+
+func _on_button_pressed() -> void:
+	MusicPlayer.play_confirm_effect()
+
+
+func _on_button_mouse_entered() -> void:
+	MusicPlayer.play_hover_effect()

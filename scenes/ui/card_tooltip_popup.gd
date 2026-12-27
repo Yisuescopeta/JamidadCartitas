@@ -39,3 +39,11 @@ func hide_tooltip() -> void:
 func _on_gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("left_mouse"):
 		hide_tooltip()
+
+
+func _on_confirm_button_pressed() -> void:
+	MusicPlayer.play_confirm_effect()
+
+
+func _on_confirm_button_mouse_entered() -> void:
+	MusicPlayer.play_hover_effect()

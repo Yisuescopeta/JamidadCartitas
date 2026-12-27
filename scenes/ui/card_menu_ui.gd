@@ -49,6 +49,8 @@ func _on_visuals_mouse_entered() -> void:
 	hover_tween.set_ease(Tween.EASE_OUT)
 
 	hover_tween.tween_property(visuals, "scale", Vector2(1.7, 1.7), 0.15)
+	
+	MusicPlayer.play_hover_card_effect()
 
 
 func set_card(value: Card) -> void:

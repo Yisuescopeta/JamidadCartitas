@@ -73,3 +73,6 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_0pbu5")
 flip_h = true
+
+[connection signal="mouse_entered" from="VBoxContainer/DuplicateLastCardButton" to="VBoxContainer/DuplicateLastCardButton" method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="VBoxContainer/PlusMaxHPButton" to="VBoxContainer/PlusMaxHPButton" method="_on_mouse_entered"]

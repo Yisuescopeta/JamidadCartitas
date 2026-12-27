@@ -38,4 +38,9 @@ func _on_player_hand_drawn() -> void:
 
 func _on_end_turn_button_pressed() -> void:
 	end_turn_button.disabled = true
+	MusicPlayer.play_confirm_effect()
 	Events.player_turn_ended.emit()
+
+
+func _on_end_turn_button_mouse_entered() -> void:
+	MusicPlayer.play_hover_effect()
