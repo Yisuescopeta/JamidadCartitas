@@ -34,7 +34,7 @@ func _ready() -> void:
 func start_battle() -> void:
 	char_stats_arriba.block = 0
 	get_tree().paused = false
-	MusicPlayer.play(music, true)
+	
 	
 	battle_ui.char_stats = char_stats
 	$Player2.stats = char_stats_arriba

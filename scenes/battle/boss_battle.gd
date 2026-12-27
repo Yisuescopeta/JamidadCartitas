@@ -129,19 +129,32 @@ func mostrar_ataque(ui: CardUI) -> void:
 		flecha.default_color = Color.RED
 
 func comprobar_fase(boss: Enemy) -> void:
-	if segunda_fase or boss.stats.health <= 0:
-		if boss.stats.health <= 0:
-			get_tree().change_scene_to_file("res://scenes/battle/Boss_battle_animacion.tscn")
+	if boss.stats.health <= 0:
+		get_tree().change_scene_to_file.call_deferred(
+			"res://scenes/battle/Boss_battle_animacion.tscn"
+		)
+		return
+
+	if segunda_fase:
 		return
 
 	if boss.stats.health <= boss.stats.max_health * 0.5:
 		segunda_fase = true
 
-		boss.sprite_2d.texture = preload("res://art/frog/frog_enraged.png")
+		boss.sprite_2d.texture = preload(
+			"res://art/frog/frog_enraged.png"
+		)
 
-		var bonus := ModifierValue.create_new_modifier("fase2", ModifierValue.Type.FLAT)
+		var bonus := ModifierValue.create_new_modifier(
+			"fase2",
+			ModifierValue.Type.FLAT
+		)
+
 		bonus.flat_value = 5
-		boss.modifier_handler.get_modifier(Modifier.Type.DMG_DEALT).add_new_value(bonus)
+
+		boss.modifier_handler.get_modifier(
+			Modifier.Type.DMG_DEALT
+		).add_new_value(bonus)
 
 func limpiar_ataque(ui: CardUI) -> void:
 	flecha.clear_points()
