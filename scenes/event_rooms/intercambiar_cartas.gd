@@ -72,3 +72,7 @@ func _mostrar_recompensa(lista: CardPile, propietario: Card.Propietario) -> void
 
 func _on_selection_cancelled() -> void:
 	opciones.show()
+
+
+func _on_mouse_entered() -> void:
+	pass # Replace with function body.

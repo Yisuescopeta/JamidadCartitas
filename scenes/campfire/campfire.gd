@@ -10,6 +10,8 @@ extends Control
 
 func _on_rest_button_pressed() -> void:
 	rest_button.disabled = true
+	
+	MusicPlayer.play_confirm_effect()
 
 	char_stats.heal(ceili(char_stats.max_health * 0.3))
 	char_stats_arriba.heal(ceili(char_stats_arriba.max_health * 0.3))

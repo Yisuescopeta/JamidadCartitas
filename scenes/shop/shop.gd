@@ -113,6 +113,7 @@ func _get_updated_shop_cost(original_cost: int) -> int:
 
 
 func _on_back_button_pressed() -> void:
+	MusicPlayer.play_confirm_effect()
 	Events.shop_exited.emit()
 
 

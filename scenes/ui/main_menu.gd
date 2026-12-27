@@ -16,13 +16,27 @@ func _ready() -> void:
 
 func _on_continue_pressed() -> void:
 	run_startup.type = RunStartup.Type.CONTINUED_RUN
+	MusicPlayer.play_confirm_effect()
 	get_tree().change_scene_to_packed(RUN_SCENE)
 
 
 func _on_new_run_pressed() -> void:
 	run_startup.type = RunStartup.Type.NEW_RUN
+	MusicPlayer.play_confirm_effect()
 	get_tree().change_scene_to_packed(RUN_SCENE)
 
 
 func _on_exit_pressed() -> void:
 	get_tree().quit()
+
+
+func _on_continue_mouse_entered() -> void:
+	MusicPlayer.play_hover_effect()
+
+
+func _on_new_run_mouse_entered() -> void:
+	MusicPlayer.play_hover_effect()
+
+
+func _on_exit_mouse_entered() -> void:
+	MusicPlayer.play_hover_effect()

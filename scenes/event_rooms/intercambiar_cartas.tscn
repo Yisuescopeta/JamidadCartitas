@@ -70,3 +70,5 @@ text = "Irse"
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
+
+[connection signal="mouse_entered" from="VBoxContainer/SkipButton" to="VBoxContainer/SkipButton" method="_on_mouse_entered"]

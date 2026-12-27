@@ -89,3 +89,5 @@ layout_mode = 2
 
 [node name="CardMenuUI" parent="ColorRect/VBoxContainer/HBoxContainer/CenterContainer" instance=ExtResource("3_itjql")]
 layout_mode = 2
+
+[connection signal="mouse_entered" from="ColorRect/VBoxContainer/HBoxContainer/DescartarButton" to="ColorRect/VBoxContainer/HBoxContainer/DescartarButton" method="_on_mouse_entered"]
