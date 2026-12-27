@@ -13,4 +13,4 @@ cost = 1
 costeExtra = 0
 dueno = 0
 exhausts = false
-tooltip_text = "[center]Gana [color=#38bdf8]%s[/color] de bloqueo en area.[/center]"
+tooltip_text = "[center]Otorga [color=#38bdf8]3[/color] de bloqueo a ambos aliados.[/center]"

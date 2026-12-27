@@ -13,4 +13,4 @@ cost = 1
 costeExtra = 0
 dueno = 0
 exhausts = false
-tooltip_text = "[center]Roba una carta cada vez que apliques débil[/center]"
+tooltip_text = "[center]Roba [color=#ffdf00]1 carta[/color] cada vez que apliques Débil a un enemigo que no tenga ese estado.[/center]"

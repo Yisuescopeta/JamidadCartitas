@@ -13,4 +13,4 @@ cost = 1
 costeExtra = 0
 dueno = 0
 exhausts = false
-tooltip_text = "[center]Recupera la energía gastada en ayudar este turno[/center]"
+tooltip_text = "[center]Recupera toda la [color=#ffdf00]energía adicional[/color] gastada en ayudar a tu compañero este turno.[/center]"

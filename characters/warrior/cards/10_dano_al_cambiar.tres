@@ -13,4 +13,4 @@ cost = 1
 costeExtra = 0
 dueno = 0
 exhausts = false
-tooltip_text = "[center]Inflinge [color=\"ff0000\"]%s[/color] de daño por cada cambio al enemigo[/center]"
+tooltip_text = "[center]Cada vez que un enemigo cambia de posición, recibe [color=#ff0000]4[/color] de daño.[/center]"

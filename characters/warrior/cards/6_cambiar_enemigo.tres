@@ -13,4 +13,4 @@ cost = 0
 costeExtra = 1
 dueno = 0
 exhausts = false
-tooltip_text = "[center]Mueve al enemigo al otro lado[/center]"
+tooltip_text = "[center]Mueve al enemigo seleccionado al otro lado del campo de batalla.[/center]"
