@@ -1,5 +1,6 @@
-[gd_resource type="Resource" load_steps=2 format=3 uid="uid://ds78780bprv4q"]
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://ds78780bprv4q"]
 
+[ext_resource type="Texture2D" uid="uid://behsrljm4yncx" path="res://art/relics/icono_reliquia_cambios_cartas.png" id="1_63pi0"]
 [ext_resource type="Script" path="res://relics/Cambios_cartas.gd" id="1_sslmh"]
 
 [resource]
@@ -11,5 +12,6 @@ id = "Cambios_cartas"
 type = 4
 character_type = 0
 starter_relic = false
+icon = ExtResource("1_63pi0")
 tooltip = "[color=#ffdf00]Hilo del destino[/color]
 Roba 1 carta cada vez que cambias de posición a un enemigo."
