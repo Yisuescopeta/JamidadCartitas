@@ -13,4 +13,4 @@ cost = 1
 costeExtra = 0
 dueno = 0
 exhausts = false
-tooltip_text = "[center]Recupera [color=\"c084fc\"]%s[/color] de energía cada [color=\"ff9900\"]%s [/color] ayudas[/center]"
+tooltip_text = "[center]Recupera [color=#ffdf00]1 de energía[/color] por cada 3 ayudas realizadas.[/center]"

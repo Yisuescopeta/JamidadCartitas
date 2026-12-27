@@ -13,4 +13,4 @@ cost = 1
 costeExtra = 1
 dueno = 0
 exhausts = false
-tooltip_text = "[center]Deal [color=\"ff0000\"]%s[/color] damage.[/center]"
+tooltip_text = "[center]Aplica [color=#22c55e]Débil[/color] durante 3 turnos. Si el enemigo también está Vulnerable, inflige un 50% menos de daño este turno.[/center]"
