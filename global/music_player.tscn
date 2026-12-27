@@ -1,12 +1,16 @@
-[gd_scene load_steps=2 format=3 uid="uid://bw0xtnxqno3he"]
+[gd_scene load_steps=3 format=3 uid="uid://bw0xtnxqno3he"]
 
 [ext_resource type="Script" path="res://global/sound_player.gd" id="1_g1hbw"]
+[ext_resource type="AudioStream" uid="uid://och7xap25ywq" path="res://art/musica/musica_enhebrar.mp3" id="2_aea2q"]
 
 [node name="MusicPlayer" type="Node"]
 process_mode = 3
 script = ExtResource("1_g1hbw")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_aea2q")
+volume_db = -5.0
+autoplay = true
 bus = &"Music"
 
 [node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="."]
