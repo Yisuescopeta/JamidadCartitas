@@ -203,6 +203,7 @@ func _on_treasure_room_exited(relic: Relic) -> void:
 func _on_campfire_entered() -> void:
 	var campfire := _change_view(CAMPFIRE_SCENE) as Campfire
 	campfire.char_stats = character
+	campfire.char_stats_arriba = character_arriba
 
 
 func _on_shop_entered() -> void:
