@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/musica_enhebrar.mp3-de7fe971da5bff1243f8016ab
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0
