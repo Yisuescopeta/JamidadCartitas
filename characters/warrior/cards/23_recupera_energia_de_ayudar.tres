@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ybm4k")
 id = 23
-name = "recupera energia de ayudar"
+name = "poción de ayuda"
 type = 1
 rarity = 0
 target = 4

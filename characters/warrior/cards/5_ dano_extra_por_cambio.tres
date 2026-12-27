@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_56iio")
 id = 5
-name = "dano extra por cambio"
+name = "a cambio de que"
 type = 0
 rarity = 0
 target = 1

@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_y6oyd")
 id = 6
-name = "cambiar enemigo"
+name = "hasta la vista"
 type = 1
 rarity = 1
 target = 1

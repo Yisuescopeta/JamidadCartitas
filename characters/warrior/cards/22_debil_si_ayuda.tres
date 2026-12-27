@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_018yr")
 id = 22
-name = "debil si ayuda"
+name = "bombardeo al rescate"
 type = 0
 rarity = 0
 target = 1

@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_lifmo")
 id = 7
-name = "bloqueo por cambio"
+name = "protección al cambio"
 type = 1
 rarity = 0
 target = 4

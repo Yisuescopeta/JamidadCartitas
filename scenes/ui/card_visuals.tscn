@@ -15,10 +15,14 @@
 resource_local_to_scene = true
 shader = ExtResource("5_meivf")
 shader_parameter/es_maga = false
+shader_parameter/es_toxina = false
 shader_parameter/fondo_caballero = Color(0.5, 0.08, 0.16, 1)
 shader_parameter/fondo_maga = Color(0.28, 0.12, 0.47, 1)
 shader_parameter/energia_caballero = Color(0.89, 0.14, 0.22, 1)
 shader_parameter/energia_maga = Color(0.64, 0.26, 0.91, 1)
+shader_parameter/fondo_toxina = Color(0.025, 0.085, 0.045, 1)
+shader_parameter/energia_toxina = Color(0.35, 0.9, 0.08, 1)
+shader_parameter/marco_toxina = Color(0.12, 0.48, 0.15, 1)
 
 [node name="CardVisuals" type="Control"]
 self_modulate = Color(1, 1, 1, 0)

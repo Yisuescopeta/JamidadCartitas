@@ -83,7 +83,7 @@ func update_enemy() -> void:
 	
 	sprite_2d.texture = stats.art
 	if escudo_frontal:
-		sprite_2d.flip_h = not esta_en_b
+		sprite_2d.flip_h = esta_en_b
 	
 	arrow.position = Vector2.RIGHT * (sprite_2d.get_rect().size.x / 2 + ARROW_OFFSET)
 	setup_ai()
