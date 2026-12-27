@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://bop0f81r4j8bp"]
+[gd_scene load_steps=6 format=3 uid="uid://bop0f81r4j8bp"]
 
 [ext_resource type="PackedScene" uid="uid://cahno8aso5net" path="res://scenes/battle/battle.tscn" id="1_ee0ls"]
 [ext_resource type="Script" path="res://scenes/battle/boss_battle.gd" id="2_3cvg5"]
+[ext_resource type="Texture2D" uid="uid://dalbwagcb2ut7" path="res://art/battle_sprites/bg_boss.png" id="3_ddnwh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0iwwo"]
 size = Vector2(135.5, 90.75)
@@ -15,7 +16,8 @@ char_stats = null
 music = null
 
 [node name="Background" parent="." index="2"]
-scale = Vector2(1, 1)
+texture = ExtResource("3_ddnwh")
+region_enabled = false
 
 [node name="Background2" parent="." index="3"]
 visible = false
@@ -36,6 +38,27 @@ position = Vector2(218, 77)
 
 [node name="Sprite2D" parent="Player2" index="0"]
 flip_h = true
+
+[node name="Sprite2D" parent="." index="16"]
+visible = false
+
+[node name="Sprite2D2" parent="." index="17"]
+visible = false
+
+[node name="Sprite2D7" parent="." index="18"]
+visible = false
+
+[node name="Sprite2D3" parent="." index="19"]
+visible = false
+
+[node name="Sprite2D4" parent="." index="20"]
+visible = false
+
+[node name="Sprite2D5" parent="." index="21"]
+visible = false
+
+[node name="Sprite2D6" parent="." index="22"]
+visible = false
 
 [editable path="Player2"]
 [editable path="BattleOverLayer/BattleOverPanel"]

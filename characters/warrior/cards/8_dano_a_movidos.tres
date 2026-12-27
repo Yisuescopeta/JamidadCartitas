@@ -1,6 +1,7 @@
-[gd_resource type="Resource" load_steps=2 format=3 uid="uid://6bw6ecr5kxla"]
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://6bw6ecr5kxla"]
 
 [ext_resource type="Script" path="res://characters/warrior/cards/8_dano_a_movidos.gd" id="1_dnxi4"]
+[ext_resource type="AudioStream" uid="uid://dixklg6g4jnsq" path="res://art/slash.ogg" id="2_qpa5d"]
 
 [resource]
 script = ExtResource("1_dnxi4")
@@ -13,4 +14,5 @@ cost = 1
 costeExtra = 1
 dueno = 1
 exhausts = false
-tooltip_text = "[center]Inflige [color=\"ff0000\"]%s [/color]de daño a todos los enemigos cambiados[/center]"
+tooltip_text = "[center]Inflige [color=#ff0000]6[/color] de daño a todos los enemigos que hayan cambiado de posición durante el combate.[/center]"
+sound = ExtResource("2_qpa5d")

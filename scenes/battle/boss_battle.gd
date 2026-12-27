@@ -4,7 +4,7 @@ extends Battle
 @onready var flecha: Line2D = $CardTargetSelector/CanvasLayer/CardArc
 
 var jugador_iluminado: Player
-
+var segunda_fase := false
 
 func cambiar_enemigo(enemigo: Enemy) -> void:
 	enemigo.esta_en_b = not enemigo.esta_en_b
@@ -22,7 +22,7 @@ func configurar_zonas_boss() -> void:
 
 	if boss == null:
 		return
-
+	boss.stats.stats_changed.connect(comprobar_fase.bind(boss))
 	var ancho := get_viewport_rect().size.x
 	var division := to_local(boss.global_position).x
 
@@ -128,6 +128,20 @@ func mostrar_ataque(ui: CardUI) -> void:
 	if coste > ui.char_stats.mana:
 		flecha.default_color = Color.RED
 
+func comprobar_fase(boss: Enemy) -> void:
+	if segunda_fase or boss.stats.health <= 0:
+		if boss.stats.health <= 0:
+			get_tree().change_scene_to_file("res://scenes/battle/Boss_battle_animacion.tscn")
+		return
+
+	if boss.stats.health <= boss.stats.max_health * 0.5:
+		segunda_fase = true
+
+		boss.sprite_2d.texture = preload("res://art/frog/frog_enraged.png")
+
+		var bonus := ModifierValue.create_new_modifier("fase2", ModifierValue.Type.FLAT)
+		bonus.flat_value = 5
+		boss.modifier_handler.get_modifier(Modifier.Type.DMG_DEALT).add_new_value(bonus)
 
 func limpiar_ataque(ui: CardUI) -> void:
 	flecha.clear_points()

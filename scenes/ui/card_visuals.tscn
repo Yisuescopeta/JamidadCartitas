@@ -1,14 +1,24 @@
-[gd_scene load_steps=9 format=3 uid="uid://b362c35jf6fmy"]
+[gd_scene load_steps=11 format=3 uid="uid://b362c35jf6fmy"]
 
 [ext_resource type="Theme" uid="uid://c8cqncsqlplyu" path="res://main_theme.tres" id="1_hiimn"]
 [ext_resource type="Script" path="res://scenes/ui/card_visuals.gd" id="2_uk7ay"]
 [ext_resource type="Resource" uid="uid://n3va254ct6b3" path="res://characters/warrior/cards/1_ataque.tres" id="3_t04tx"]
 [ext_resource type="Texture2D" uid="uid://do2lw36ell1ub" path="res://art/cards/1.png" id="4_b1sh3"]
 [ext_resource type="Texture2D" uid="uid://du7r7v1iaahuo" path="res://art/rarity.png" id="4_w0uhs"]
+[ext_resource type="Shader" path="res://scenes/ui/color_cartas.gdshader" id="5_meivf"]
 [ext_resource type="Texture2D" uid="uid://bpvubcwge2tij" path="res://art/marco_attack.png" id="5_o4tw4"]
 [ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="6_6qdy2"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2n13i"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cvfkn"]
+resource_local_to_scene = true
+shader = ExtResource("5_meivf")
+shader_parameter/es_maga = false
+shader_parameter/fondo_caballero = Color(0.5, 0.08, 0.16, 1)
+shader_parameter/fondo_maga = Color(0.28, 0.12, 0.47, 1)
+shader_parameter/energia_caballero = Color(0.89, 0.14, 0.22, 1)
+shader_parameter/energia_maga = Color(0.64, 0.26, 0.91, 1)
 
 [node name="CardVisuals" type="Control"]
 self_modulate = Color(1, 1, 1, 0)
@@ -45,6 +55,7 @@ expand_mode = 1
 
 [node name="Base" type="TextureRect" parent="."]
 texture_filter = 4
+material = SubResource("ShaderMaterial_cvfkn")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -61,11 +72,15 @@ expand_mode = 1
 
 [node name="Cost" type="Label" parent="."]
 layout_mode = 0
-offset_left = -1.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 2.0
+offset_left = -2.0
+offset_top = -4.5
+offset_right = 22.0
+offset_bottom = 22.5
+scale = Vector2(0.25, 0.25)
+theme_override_colors/font_outline_color = Color(0.14902, 0.0509804, 0.160784, 1)
+theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("6_6qdy2")
+theme_override_font_sizes/font_size = 24
 text = "2"
 horizontal_alignment = 1
 vertical_alignment = 1

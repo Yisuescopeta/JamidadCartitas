@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://cg6eqhe0t3dv2"]
+[gd_scene load_steps=8 format=3 uid="uid://cg6eqhe0t3dv2"]
 
 [ext_resource type="Script" path="res://scenes/win_screen/win_screen.gd" id="1_n40vj"]
-[ext_resource type="Texture2D" uid="uid://cpydvk8mq66o5" path="res://art/tile_0087.png" id="3_13ibh"]
+[ext_resource type="Texture2D" uid="uid://dfwbt28ky50j" path="res://art/characters/knight.png" id="2_nwpte"]
+[ext_resource type="Texture2D" uid="uid://jhls08pgmefe" path="res://art/characters/witch.png" id="3_f527p"]
 [ext_resource type="FontFile" uid="uid://bhhnt767202jj" path="res://fonts/Super Bopstar.ttf" id="3_mt8ub"]
 
 [sub_resource type="Gradient" id="Gradient_7af3e"]
@@ -44,15 +45,35 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -87.0
-offset_top = -30.0
-offset_right = -27.0
-offset_bottom = 30.0
+offset_left = -119.0
+offset_top = -27.0
+offset_right = -59.0
+offset_bottom = 33.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_13ibh")
+texture = ExtResource("2_nwpte")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="CharacterPortrait2" type="TextureRect" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 48.0
+offset_top = -33.0
+offset_right = 108.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_f527p")
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
 
 [node name="VboxContainer" type="VBoxContainer" parent="."]
 layout_mode = 1
@@ -61,10 +82,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 3.0
-offset_top = -32.0
-offset_right = 97.0
-offset_bottom = 32.0
+offset_left = -50.0
+offset_top = -38.0
+offset_right = 44.0
+offset_bottom = 30.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 20
@@ -73,8 +94,8 @@ theme_override_constants/separation = 20
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_mt8ub")
-text = "The Warrior
-is victorious!"
+text = "You are 
+victorious!"
 label_settings = SubResource("LabelSettings_aveil")
 horizontal_alignment = 1
 vertical_alignment = 1

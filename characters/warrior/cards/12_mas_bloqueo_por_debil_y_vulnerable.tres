@@ -1,6 +1,7 @@
-[gd_resource type="Resource" load_steps=2 format=3 uid="uid://de5hmkd8fkkpy"]
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://de5hmkd8fkkpy"]
 
 [ext_resource type="Script" path="res://characters/warrior/cards/12_mas_bloqueo_por_debil_y_vulnerable.gd" id="1_eqlws"]
+[ext_resource type="AudioStream" uid="uid://df64e7qat73gs" path="res://art/block.ogg" id="2_mpxfy"]
 
 [resource]
 script = ExtResource("1_eqlws")
@@ -13,4 +14,5 @@ cost = 1
 costeExtra = 1
 dueno = 0
 exhausts = false
-tooltip_text = "[center]Ganas [color=\"38bdf8\"]%s[/color] de bloqueo, [color=\"38bdf8\"]4[/color] extra si está débil y vulnerable. ([color=\"38bdf8\"]%s[/color] de bloqueo)[/center]"
+tooltip_text = "[center]Otorga [color=#38bdf8]7[/color] de bloqueo. Si algún enemigo está [color=#22c55e]Débil y Vulnerable[/color], otorga [color=#38bdf8]4[/color] adicionales.[/center]"
+sound = ExtResource("2_mpxfy")

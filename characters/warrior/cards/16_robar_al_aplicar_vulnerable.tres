@@ -1,10 +1,11 @@
-[gd_resource type="Resource" load_steps=2 format=3 uid="uid://coyby0ekjwdjy"]
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://coyby0ekjwdjy"]
 
 [ext_resource type="Script" path="res://characters/warrior/cards/16_robar_al_aplicar_vulnerable.gd" id="1_tb1ww"]
+[ext_resource type="AudioStream" uid="uid://cnqve7dtqjghp" path="res://art/true_strength.ogg" id="2_t0awd"]
 
 [resource]
 script = ExtResource("1_tb1ww")
-id = 0
+id = 16
 name = ""
 type = 2
 rarity = 2
@@ -13,4 +14,5 @@ cost = 1
 costeExtra = 0
 dueno = 1
 exhausts = false
-tooltip_text = "[center]Roba una carta cada vez que apliques vulnerable[/center]"
+tooltip_text = "[center]Roba [color=#ffdf00]1 carta[/color] cada vez que apliques Vulnerable a un enemigo que no tenga ese estado.[/center]"
+sound = ExtResource("2_t0awd")

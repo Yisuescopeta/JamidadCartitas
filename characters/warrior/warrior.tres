@@ -6,7 +6,7 @@
 [ext_resource type="Resource" uid="uid://cno2mmhf4bjci" path="res://characters/warrior/warrior_draftable_cards.tres" id="2_jojs0"]
 [ext_resource type="Resource" uid="uid://cvtaueeo0j5q0" path="res://characters/warrior/warrior_draftable_cards_abajo.tres" id="2_rweue"]
 [ext_resource type="Resource" uid="uid://dyyfi3rcfxyug" path="res://characters/warrior/warrior_starting_deck.tres" id="3_d68oj"]
-[ext_resource type="Resource" uid="uid://43tq6s3in8j6" path="res://relics/ayudas_cartas.tres" id="6_twhrg"]
+[ext_resource type="Resource" uid="uid://dgsppvwlatlhw" path="res://relics/healing_potion.tres" id="7_8l4iw"]
 
 [resource]
 script = ExtResource("1_d8ou5")
@@ -18,6 +18,6 @@ draftable_cardsArriba = ExtResource("2_jojs0")
 draftable_cardsAbajo = ExtResource("2_rweue")
 cards_per_turn = 4
 max_mana = 3
-starting_relic = ExtResource("6_twhrg")
+starting_relic = ExtResource("7_8l4iw")
 max_health = 35
 art = ExtResource("1_pehf8")

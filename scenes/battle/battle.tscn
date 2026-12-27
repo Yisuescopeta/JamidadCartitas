@@ -1,7 +1,6 @@
-[gd_scene load_steps=39 format=3 uid="uid://cahno8aso5net"]
+[gd_scene load_steps=38 format=3 uid="uid://cahno8aso5net"]
 
 [ext_resource type="Script" path="res://scenes/battle/battle.gd" id="1_4s751"]
-[ext_resource type="Texture2D" uid="uid://cp4iq5fd6j8be" path="res://art/background.png" id="1_ybkl6"]
 [ext_resource type="PackedScene" uid="uid://d0efyathkfg74" path="res://scenes/enemy/enemy.tscn" id="2_02s5s"]
 [ext_resource type="Script" path="res://scenes/ui/hand.gd" id="2_uaw60"]
 [ext_resource type="PackedScene" uid="uid://2n4lap6w3pde" path="res://scenes/player/player.tscn" id="3_dpj45"]
@@ -9,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dwt63vvppukag" path="res://scenes/card_target_selector/card_target_selector.tscn" id="3_vyv1n"]
 [ext_resource type="Script" path="res://scenes/enemy/enemy_handler.gd" id="4_41vpn"]
 [ext_resource type="Resource" uid="uid://sbkc4o401k4l" path="res://characters/warrior/warrior.tres" id="4_fwb8a"]
+[ext_resource type="Texture2D" uid="uid://c67yqybtyercp" path="res://art/battle_sprites/bg2.png" id="4_wum6r"]
 [ext_resource type="Resource" uid="uid://bnmpwl3k8qb8n" path="res://enemies/crab/crab_enemy.tres" id="5_5flmk"]
 [ext_resource type="PackedScene" uid="uid://drfie5yxs02sp" path="res://scenes/ui/marco_dropeo.tscn" id="5_8wrcu"]
 [ext_resource type="Script" path="res://scenes/ui/battle_ui.gd" id="7_18vit"]
@@ -58,8 +58,6 @@ texture = ExtResource("19_dj2kb")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ihmrn"]
 texture = ExtResource("19_dj2kb")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pidbg"]
-
 [node name="Battle" type="Node2D"]
 script = ExtResource("1_4s751")
 char_stats = ExtResource("4_fwb8a")
@@ -70,22 +68,24 @@ metadata/_edit_lock_ = true
 position = Vector2(0, 15)
 
 [node name="PosicionEnemigoB" type="Marker2D" parent="."]
-position = Vector2(0, -31)
+position = Vector2(0, -35)
 
 [node name="Background" type="Sprite2D" parent="."]
-modulate = Color(0.321569, 0.321569, 0.321569, 1)
 z_index = -2
-scale = Vector2(1, 0.388889)
-texture = ExtResource("1_ybkl6")
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4_wum6r")
 centered = false
+region_enabled = true
+region_rect = Rect2(0, 176, 1024, 224)
 
 [node name="Background2" type="Sprite2D" parent="."]
-modulate = Color(0.321569, 0.321569, 0.321569, 1)
 z_index = -2
 position = Vector2(0, 56)
-scale = Vector2(1, 0.583333)
-texture = ExtResource("1_ybkl6")
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4_wum6r")
 centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 1024, 352)
 
 [node name="CardDropAreaArriba" type="Area2D" parent="."]
 collision_layer = 2
@@ -132,8 +132,14 @@ position = Vector2(43, 95)
 stats = ExtResource("4_fwb8a")
 
 [node name="Player2" parent="." instance=ExtResource("3_dpj45")]
-position = Vector2(43, 40)
+position = Vector2(43, 35)
 stats = ExtResource("10_t3pqh")
+
+[node name="IdleAnimation" parent="Player2/Sprite2D" index="0"]
+tipo = 2
+duracion = 2.5
+intensidad = 0.03
+rotacion = 2.0
 
 [node name="CardTargetSelector" parent="." instance=ExtResource("3_vyv1n")]
 
@@ -183,6 +189,7 @@ grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("13_523u4")
 theme_override_fonts/font = ExtResource("18_sqdij")
+theme_override_font_sizes/font_size = 5
 theme_override_styles/disabled = SubResource("StyleBoxTexture_2cuds")
 theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_lbb08")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_d586s")
@@ -265,12 +272,9 @@ one_shot = true
 
 [node name="BattleOverLayer" type="CanvasLayer" parent="."]
 layer = 2
-visible = false
 
 [node name="BattleOverPanel" parent="BattleOverLayer" instance=ExtResource("17_xrby7")]
-
-[node name="ContinueButton" parent="BattleOverLayer/BattleOverPanel/VBoxContainer" index="1"]
-theme_override_styles/normal = SubResource("StyleBoxTexture_pidbg")
+visible = false
 
 [node name="CardPileViews" type="CanvasLayer" parent="."]
 layer = 4
@@ -291,44 +295,45 @@ visible = false
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 z_index = -1
-position = Vector2(19.2, 61.2)
+position = Vector2(19.2, 54.2)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("27_uf38w")
 
 [node name="Sprite2D2" type="Sprite2D" parent="."]
 z_index = -1
-position = Vector2(201.2, 61.2)
+position = Vector2(201.2, 54.2)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("27_uf38w")
 
 [node name="Sprite2D7" type="Sprite2D" parent="."]
 z_index = -1
-position = Vector2(237.2, 61.2)
+position = Vector2(237.2, 54.2)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("27_uf38w")
 
 [node name="Sprite2D3" type="Sprite2D" parent="."]
 z_index = -1
-position = Vector2(165.2, 61.2)
+position = Vector2(165.2, 54.2)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("27_uf38w")
 
 [node name="Sprite2D4" type="Sprite2D" parent="."]
 z_index = -1
-position = Vector2(128.2, 61.2)
+position = Vector2(128.2, 54.2)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("27_uf38w")
 
 [node name="Sprite2D5" type="Sprite2D" parent="."]
 z_index = -1
-position = Vector2(92.2, 61.2)
+position = Vector2(92.2, 54.2)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("27_uf38w")
 
 [node name="Sprite2D6" type="Sprite2D" parent="."]
 z_index = -1
-position = Vector2(56.2, 61.2)
+position = Vector2(56.2, 54.2)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("27_uf38w")
 
+[editable path="Player2"]
 [editable path="BattleOverLayer/BattleOverPanel"]
