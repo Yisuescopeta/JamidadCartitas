@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_bfcmd")
 id = 4
-name = "debil"
+name = "rayo debilitante"
 type = 0
 rarity = 1
 target = 1

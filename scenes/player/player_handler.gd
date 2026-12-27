@@ -46,6 +46,10 @@ func end_turn() -> void:
 
 func draw_card() -> void:
 	reshuffle_deck_from_discard()
+
+	if character.draw_pile.empty():
+		return
+
 	hand.add_card(character.draw_pile.draw_card())
 	reshuffle_deck_from_discard()
 

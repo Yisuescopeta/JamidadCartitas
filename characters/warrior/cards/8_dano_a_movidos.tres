@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_dnxi4")
 id = 8
-name = "dano a movidos"
+name = "daño al cambio"
 type = 0
 rarity = 0
 target = 2

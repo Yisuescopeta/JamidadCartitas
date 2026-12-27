@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ntcue")
 id = 19
-name = "dano si ayuda bloqueo"
+name = "golpe al rescate"
 type = 0
 rarity = 0
 target = 1

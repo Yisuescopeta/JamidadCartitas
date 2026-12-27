@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_omiff")
 id = 2
-name = ""
+name = "bloqueo magico"
 type = 0
 rarity = 0
 target = 0

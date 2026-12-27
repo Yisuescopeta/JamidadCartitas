@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_2lveu")
 id = 26
-name = "dano x veces por cambio_turno"
+name = "lluvia al cambio"
 type = 0
 rarity = 0
 target = 1

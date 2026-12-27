@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_gd5kn")
 id = 21
-name = "vulnerable si ayuda"
+name = "Embestida al rescate"
 type = 0
 rarity = 0
 target = 1

@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_djx4w")
 id = 9
-name = "bloque y dano por veces movido"
+name = "golpe protector"
 type = 0
 rarity = 0
 target = 1
