@@ -200,4 +200,5 @@ libraries = {
 "": SubResource("AnimationLibrary_ikhwv")
 }
 
+[connection signal="mouse_entered" from="UILayer/UI/RestButton" to="." method="_on_rest_button_mouse_entered"]
 [connection signal="pressed" from="UILayer/UI/RestButton" to="." method="_on_rest_button_pressed"]

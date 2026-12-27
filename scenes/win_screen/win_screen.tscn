@@ -107,4 +107,5 @@ size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("3_mt8ub")
 text = "Main Menu"
 
+[connection signal="mouse_entered" from="VboxContainer/MainMenuButton" to="." method="_on_main_menu_button_mouse_entered"]
 [connection signal="pressed" from="VboxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]

@@ -38,4 +38,9 @@ func _on_gui_input(event: InputEvent) -> void:
 
 
 func _on_back_button_pressed() -> void:
+	MusicPlayer.play_confirm_effect()
 	hide_view()
+
+
+func _on_back_button_mouse_entered() -> void:
+	MusicPlayer.play_hover_effect()

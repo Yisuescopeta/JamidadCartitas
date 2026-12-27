@@ -117,6 +117,10 @@ func _on_back_button_pressed() -> void:
 	Events.shop_exited.emit()
 
 
+func _on_back_button_mouse_entered() -> void:
+	MusicPlayer.play_hover_effect()
+
+
 func _on_shop_card_bought(card: Card, gold_cost: int) -> void:
 	char_stats.deck.add_card(card)
 	run_stats.gold -= gold_cost

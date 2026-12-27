@@ -335,5 +335,7 @@ position = Vector2(56.2, 54.2)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("27_uf38w")
 
+[connection signal="mouse_entered" from="BattleUI/EndTurnButton" to="BattleUI" method="_on_end_turn_button_mouse_entered"]
+
 [editable path="Player2"]
 [editable path="BattleOverLayer/BattleOverPanel"]

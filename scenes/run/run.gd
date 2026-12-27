@@ -88,6 +88,8 @@ func _load_run() -> void:
 	save_data = SaveGame.load_data()
 	assert(save_data, "Couldn't load last save")
 	
+	MusicPlayer.play_game_music()
+	
 	RNG.set_from_save_data(save_data.rng_seed, save_data.rng_state)
 	stats = save_data.run_stats
 	character_arriba = preload("res://characters/wizard/wizard.tres").create_instance()

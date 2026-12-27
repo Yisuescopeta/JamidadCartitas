@@ -34,4 +34,17 @@ func _unpause() -> void:
 
 func _on_save_and_quit_button_pressed() -> void:
 	get_tree().paused = false
+	MusicPlayer.play_confirm_effect()
 	save_and_quit.emit()
+
+
+func _on_save_and_quit_button_mouse_entered() -> void:
+	MusicPlayer.play_hover_effect()
+
+
+func _on_back_to_game_button_pressed() -> void:
+	MusicPlayer.play_confirm_effect()
+
+
+func _on_back_to_game_button_mouse_entered() -> void:
+	MusicPlayer.play_hover_effect()

@@ -21,3 +21,7 @@ func _on_rest_button_pressed() -> void:
 
 func _on_fade_out_finished() -> void:
 	Events.campfire_exited.emit()
+
+
+func _on_rest_button_mouse_entered() -> void:
+	MusicPlayer.play_hover_effect()

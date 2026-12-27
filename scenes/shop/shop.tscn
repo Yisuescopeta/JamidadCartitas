@@ -205,4 +205,5 @@ visible = false
 [node name="ShopCostModifier" parent="ModifierHandler" instance=ExtResource("12_xf6l8")]
 type = 3
 
+[connection signal="mouse_entered" from="UILayer/BackButton" to="." method="_on_back_button_mouse_entered"]
 [connection signal="pressed" from="UILayer/BackButton" to="." method="_on_back_button_pressed"]

@@ -109,3 +109,11 @@ func _on_back_pressed() -> void:
 
 	if was_selecting:
 		selection_cancelled.emit()
+
+
+func _on_back_button_pressed() -> void:
+	MusicPlayer.play_confirm_effect()
+
+
+func _on_back_button_mouse_entered() -> void:
+	MusicPlayer.play_hover_effect()
