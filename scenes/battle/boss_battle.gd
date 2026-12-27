@@ -130,6 +130,8 @@ func mostrar_ataque(ui: CardUI) -> void:
 
 func comprobar_fase(boss: Enemy) -> void:
 	if segunda_fase or boss.stats.health <= 0:
+		if boss.stats.health <= 0:
+			get_tree().change_scene_to_file("res://scenes/battle/Boss_battle_animacion.tscn")
 		return
 
 	if boss.stats.health <= boss.stats.max_health * 0.5:

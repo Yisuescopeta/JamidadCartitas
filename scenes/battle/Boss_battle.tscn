@@ -16,7 +16,6 @@ char_stats = null
 music = null
 
 [node name="Background" parent="." index="2"]
-modulate = Color(1, 1, 1, 1)
 texture = ExtResource("3_ddnwh")
 region_enabled = false
 
