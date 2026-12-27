@@ -191,4 +191,3 @@ text = "	Menú principal"
 [connection signal="mouse_entered" from="PauseMenu/VBoxContainer/HBoxContainer/BackToGameButton" to="PauseMenu" method="_on_back_to_game_button_mouse_entered"]
 [connection signal="pressed" from="PauseMenu/VBoxContainer/HBoxContainer/BackToGameButton" to="PauseMenu" method="_on_back_to_game_button_pressed"]
 [connection signal="mouse_entered" from="PauseMenu/VBoxContainer/HBoxContainer/SaveAndQuitButton" to="PauseMenu" method="_on_save_and_quit_button_mouse_entered"]
-
