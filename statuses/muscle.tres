@@ -12,4 +12,4 @@ can_expire = false
 duration = 0
 stacks = 2
 icon = ExtResource("1_ljs4c")
-tooltip = "Muscle: attacks deal %s more damage."
+tooltip = "Los ataques infligen %s de daño adicional."
